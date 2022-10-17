@@ -161,3 +161,68 @@ EXAMPLE
 `000` ( unknown )
 
 ***
+
+### Navigates to the people that you liked page
+Navigates to the people that you liked page
+#### URL
+`GET /youliked`
+
+#### query params
+PARAMS
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| give_to_user_id | String | User id of people that you have given heart to |
+| isSkipped | Boolean | Determine if the you has skipped another person
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| user_id | String | User id |
+| give_to_user_id | String | User id of the user that you give a heart |
+| Fname | String | Firstname of the user that you give the heart |
+| Lname | String | Lastname of the user that you give the heart |
+| age | Int | Age of the user that you give the heart |
+| gender | String | Gender of the user that you give the heart |
+| faculty | String | Faculty of the user that you give the heart |
+| interest_id | Int | Tags of interest ID of the user that you give the heart |
+| interest_name | String | Tags of interest of the user that you give the heart |
+| heart_create_at | DateTime | Time that another user you give a heart |
+
+EXAMPLE 
+```
+{ User_id: “2”,
+  give_to_user_id: “1”,
+  Fname: “Narongrit”,
+  Lname: “Waraporn”,
+  age: “20”,
+  gender: “male”,
+  faculty: “School of Information Technology”,
+  { 
+  interest_id: “2”,
+	  interest_name: “Animal”,
+  },
+  { 
+  interest_id: “3”,
+	  interest_name: “Book”,
+  },
+  { 
+  interest_id: “5”,
+ 	  interest_name: “Hot Pot”,
+  },
+  { 
+  interest_id: “7”,
+	  interest_name: “Swim”,
+  },
+  { 
+  interest_id: “11”,
+	  interest_name: “T-Pop”,
+  },
+  heart_created_at: “2022-02-20T13:00:35.1232”
+}
+```
+#### fail
+
+`000` ( unknown )
+
+***
