@@ -657,3 +657,46 @@ EXAMPLE
 
 `000` ( unknown )
 
+***
+
+### Search for the interest tag
+Search a word for the interest tag
+#### URL
+`GET /query`
+
+#### REQUEST BODY
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| interest_id | String[] | The user chose 5 tags of interest |
+
+EXAMPLE 
+```
+{  
+  { interest_id: “1” },
+  { interest_id: “9” },
+}
+```
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| interest_id | Int[] | All tags of interest id |
+| interest_name | String[] | All tags of interest name |
+
+EXAMPLE 
+```
+{
+    { interest_id: “1” ,
+    interest_name: “Computer” },
+    { interest_id: “9” ,
+    interest_name: “Computer Science” }
+}
+```
+
+#### fail
+
+`000` ( unknown )
+
+***
