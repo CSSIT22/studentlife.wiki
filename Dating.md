@@ -867,3 +867,24 @@ This page does not require a response from database.
 `000` ( unknown )
 
 ***
+
+### Gets the next tutorial page
+Gets the next tutorial page
+#### URL
+`GET /tutorial/:id`
+
+#### REQUEST BODY
+REQUEST BODY
+
+This page does not require a request from the database. Only the .gif image is required.
+
+#### success
+RESPONSE
+
+This page does not require a response from the database. Only the .gif image is required.
+
+#### fail
+
+`000` ( unknown )
+
+***
