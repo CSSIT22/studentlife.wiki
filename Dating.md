@@ -287,8 +287,45 @@ EXAMPLE
 
 ***
 
-### Submit the randomization criteria
-Submit the randomization criteria
+### Navigates to the dating option page
+Navigates to the dating option page
+#### URL
+`GET /option`
+
+#### REQUEST BODY
+REQUEST BODY
+
+Only user_id is used in this case.
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| user_id | String | User id |
+| age_min | String | Minimum age preference |
+| age_max | Boolean | Maximum age preference |
+| gender_pref | String | Gender preference |
+| useAge | Boolean | Determine whether you want to use age preference |
+| faculty_pref | String[] | Faculty preference |
+
+EXAMPLE 
+```
+{ User_id: “2”,
+  age_min: “19”
+  age_max : “30”
+  gender_pref : “m”
+  useAge: “true”
+  { faculty_pref: “School of Information Technology” }
+}
+```
+#### fail
+
+`000` ( unknown )
+
+***
+
+### Submit dating option
+Submit dating option
 #### URL
 `POST /option`
 
