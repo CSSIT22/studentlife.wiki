@@ -6,12 +6,18 @@ Navigate to the profile randomization page
 #### URL
 `GET /`
 
-#### query params
-PARAMS
+#### REQUEST BODY
+REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | front_user_id | String | User id of the user in the front |
 | back_user_id | String | User id of the user in the back |
+
+EXAMPLE
+```
+{ front_user_id: “1”,
+  back_user_id: “3” }
+```
 
 #### success
 RESPONSE
@@ -103,11 +109,16 @@ Navigates to the people that liked you page
 #### URL
 `GET /likedyou`
 
-#### query params
-PARAMS
+#### REQUEST BODY
+REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | isSkipped | Boolean | Determine if the user has skipped another person
+
+EXAMPLE
+```
+{ isSkipped: “false” }
+```
 
 #### success
 RESPONSE
@@ -167,12 +178,18 @@ Navigates to the people that you liked page
 #### URL
 `GET /youliked`
 
-#### query params
-PARAMS
+#### REQUEST BODY
+REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | give_to_user_id | String | User id of people that you have given heart to |
 | isSkipped | Boolean | Determine if the you has skipped another person
+
+EXAMPLE
+```
+{ give_to_user_id: “1”
+  isSkipped: “false” }
+```
 
 #### success
 RESPONSE
@@ -232,12 +249,18 @@ Navigates to the you are match with page
 #### URL
 `GET /match`
 
-#### query params
-PARAMS
+#### REQUEST BODY
+REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | give_to_user_id | String | User id of people that you have given heart to |
 | isSkipped | Boolean | Determine if the you has skipped another person
+
+EXAMPLE
+```
+{ give_to_user_id: “1”
+  isSkipped: “false” }
+```
 
 #### success
 RESPONSE
