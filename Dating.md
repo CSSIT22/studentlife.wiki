@@ -393,3 +393,48 @@ EXAMPLE
 #### fail
 
 `000` ( unknown )
+
+***
+
+### Navigate to the interest page
+Get all tag of interest
+#### URL
+`GET /interest`
+
+#### REQUEST BODY
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| interest_id | Int[] | All tags of interest id |
+
+EXAMPLE 
+```
+{ 
+  { interest_id: “1” }
+  { interest_id: “2” }
+}
+```
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| User_id | String | User id |
+| interest_id | Int[] | All tags of interest id |
+| interest_name | String[] | All tags of interest name |
+
+EXAMPLE 
+```
+{ User_id: “2”,
+    { interest_id: “1” ,
+    interest_name: “Computer” },
+    { interest_id: “2” ,
+    interest_name: “Animal” }
+}
+```
+
+#### fail
+
+`000` ( unknown )
+
+***
