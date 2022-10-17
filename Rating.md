@@ -17,6 +17,7 @@ PARAMS
 RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
+| User_id | String | User id |
 | Another_user_id | String | Your friend’s user id |
 | Status | Boolean | Status between you and your friend |
 | Fname | String | Your friend first name |
