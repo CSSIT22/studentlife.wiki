@@ -96,6 +96,8 @@ EXAMPLE
 
 `000` ( unknown )
 
+***
+
 ### Navigates to the people that liked you page
 Navigates to the people that liked you page
 #### URL
@@ -159,3 +161,4 @@ EXAMPLE
 
 `000` ( unknown )
 
+***
