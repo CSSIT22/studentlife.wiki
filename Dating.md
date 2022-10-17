@@ -258,7 +258,7 @@ REQUEST BODY
 
 EXAMPLE
 ```
-{ give_to_user_id: “1”
+{ give_to_user_id: “1”,
   isSkipped: “false” }
 ```
 
@@ -311,10 +311,10 @@ RESPONSE
 EXAMPLE 
 ```
 { User_id: “2”,
-  age_min: “19”
-  age_max : “30”
-  gender_pref : “m”
-  useAge: “true”
+  age_min: “19”,
+  age_max : “30”,
+  gender_pref : “m”,
+  useAge: “true”,
   { faculty_pref: “School of Information Technology” }
 }
 ```
@@ -559,7 +559,7 @@ REQUEST BODY
 EXAMPLE 
 ```
 { 
-  { interest_id: “1” }
+  { interest_id: “1” },
   { interest_id: “2” }
 }
 ```
@@ -985,7 +985,8 @@ EXAMPLE
  {
   	  back_interest_id: “5”,
   	  back_interest_name: “Hot Pot”,
- } }
+ } 
+}
 ```
 
 #### fail
