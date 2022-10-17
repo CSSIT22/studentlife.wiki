@@ -145,23 +145,23 @@ EXAMPLE
   gender: “male”,
   faculty: “School of Information Technology”,
   { 
-  interest_id: “2”,
+	  interest_id: “2”,
 	  interest_name: “Animal”,
   },
   { 
-  interest_id: “3”,
+	  interest_id: “3”,
 	  interest_name: “Book”,
   },
   { 
-  interest_id: “5”,
+	  interest_id: “5”,
  	  interest_name: “Hot Pot”,
   },
   { 
-  interest_id: “7”,
+	  interest_id: “7”,
 	  interest_name: “Swim”,
   },
   { 
-  interest_id: “11”,
+	  interest_id: “11”,
 	  interest_name: “T-Pop”,
   },
   heart_created_at: “2022-02-20T13:00:35.1232”
@@ -216,23 +216,23 @@ EXAMPLE
   gender: “male”,
   faculty: “School of Information Technology”,
   { 
-  interest_id: “2”,
+	  interest_id: “2”,
 	  interest_name: “Animal”,
   },
   { 
-  interest_id: “3”,
+	  interest_id: “3”,
 	  interest_name: “Book”,
   },
   { 
-  interest_id: “5”,
+	  interest_id: “5”,
  	  interest_name: “Hot Pot”,
   },
   { 
-  interest_id: “7”,
+	  interest_id: “7”,
 	  interest_name: “Swim”,
   },
   { 
-  interest_id: “11”,
+	  interest_id: “11”,
 	  interest_name: “T-Pop”,
   },
   heart_created_at: “2022-02-20T13:00:35.1232”
@@ -350,23 +350,23 @@ EXAMPLE
   front_faculty: “School of Information Technology”,
   back_faculty: “School of Information Technology”,
   { 
-  front_interest_id: “2”,
+	  front_interest_id: “2”,
 	  front_interest_name: “Animal”,
   },
   { 
-  front_interest_id: “3”,
+	  front_interest_id: “3”,
 	  front_interest_name: “Book”,
   },
   { 
-  front_interest_id: “5”,
+	  front_interest_id: “5”,
  	  front_interest_name: “Hot Pot”,
   },
   { 
-  front_interest_id: “7”,
+	  front_interest_id: “7”,
 	  front_interest_name: “Swim”,
   },
   { 
-  front_interest_id: “11”,
+	  front_interest_id: “11”,
 	  front_interest_name: “T-Pop”,
   },
  {
@@ -388,7 +388,8 @@ EXAMPLE
  {
   	  back_interest_id: “5”,
   	  back_interest_name: “Hot Pot”,
- } }
+ } 
+}
 ```
 #### fail
 
@@ -438,3 +439,111 @@ EXAMPLE
 `000` ( unknown )
 
 ***
+
+### Sets tags of interest page for the first time
+Sets tags of interest for the first time
+
+#### URL
+`POST /interest`
+
+#### REQUEST BODY
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| interest_id | String[] | The user chose 5 tags of interest |
+
+EXAMPLE 
+```
+{  
+  { interest_id: “1” },
+  { interest_id: “2” },
+  { interest_id: “3” },
+  { interest_id: “4” },
+  { interest_id: “5” }
+}
+```
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| User_id | String | User id |
+| front_user_id | String | User id of the user in the front |
+| back_user_id | String | User id of the user in the back |
+| front_Fname | String | Firstname of the user in the front |
+| back_Fname | String | Firstname of the user in the back |
+| front_Lname | String | Lastname of the user in the front |
+| back_Lname | String | Lastname of the user in the back |
+| front_age | Int | Age of the user in the front |
+| back_age | Int | Age of the user in the back |
+| front_gender | String | Gender of the user in the front |
+| back_gender | String | Gender of the user in the back |
+| front_faculty | String | Faculty of the user in the front |
+| back_faculty | String | Faculty of the user in the back |
+| front_interest_id | Int[] | Tags of interest ID of the user in the front |
+| back_interest_id | Int[] | Tags of interest ID of the user in the back |
+| front_interest_name | String[] | Tags of interest of the user in the front |
+| back_interest_name | String[] | Tags of interest of the user in the back |
+
+EXAMPLE 
+```
+{ User_id: “2”,
+  front_user_id: “1”,
+  Back_user_id: “3”,
+  front_Fname: “Narongrit”,
+  back_Fname: “Chonlatarn”,
+  front_Lname: “Waraporn”,
+  back_Lname: “Arpnam”,
+  front_age: “20”,
+  Back_age: “14”,
+  Front_gender: “male”,
+  back_gender: “male”,
+  front_faculty: “School of Information Technology”,
+  back_faculty: “School of Information Technology”,
+  { 
+	  front_interest_id: “2”,
+	  front_interest_name: “Animal”,
+  },
+  { 
+	  front_interest_id: “3”,
+	  front_interest_name: “Book”,
+  },
+  { 
+	  front_interest_id: “5”,
+ 	  front_interest_name: “Hot Pot”,
+  },
+  { 
+	  front_interest_id: “7”,
+	  front_interest_name: “Swim”,
+  },
+  { 
+	  front_interest_id: “11”,
+	  front_interest_name: “T-Pop”,
+  },
+ {
+  	  back_interest_id: “1”,
+  	  back_interest_name: “Computer”, 
+  },
+ {
+  	  back_interest_id: “2”,
+  	  back_interest_name: “Animal”, 
+  },
+ {
+  	  back_interest_id: “3”,
+  	  back_interest_name: “Book”, 
+  },
+ {
+  	  back_interest_id: “4”,
+  	  back_interest_name: “Food”, 
+  },
+ {
+  	  back_interest_id: “5”,
+  	  back_interest_name: “Hot Pot”,
+ } 
+}
+
+```
+
+#### fail
+
+`000` ( unknown )
