@@ -149,3 +149,40 @@ EXAMPLE
 #### fail
 
 `000` ( unknown )
+
+### Use search function to get the name
+Get all the user according to the name you search
+#### URL
+`GET /query`
+
+#### query params
+PARAMS
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| Another_user_id | String | Your friend’s user id |
+| Status | Boolean | Status between you and your friend |
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| User_id | String | User id |
+| Another_user_id | String | Your friend’s user id |
+| Status | Boolean | Status between you and your friend |
+| Fname | String | Your friend first name |
+| Lname | String | Your friend last name |
+| Rate_score | Int | The rate score that you give to your friend |
+
+EXAMPLE 
+```
+{ User_id: “2”,
+  Another_user_id: “1” ,
+  Status: “true”,
+  Fname: “Narongrit”,
+  Lname:  “Waraporn”,
+  Rate_score: “10” }
+```
+
+#### fail
+
+`000` ( unknown )
