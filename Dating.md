@@ -226,3 +226,40 @@ EXAMPLE
 `000` ( unknown )
 
 ***
+
+### Navigates to the you are match with page
+Navigates to the you are match with page
+#### URL
+`GET /match`
+
+#### query params
+PARAMS
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| give_to_user_id | String | User id of people that you have given heart to |
+| isSkipped | Boolean | Determine if the you has skipped another person
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| user_id | String | User id |
+| give_to_user_id | String | User id of the user that you give a heart |
+| Fname | String | Firstname of the user that you give the heart |
+| Lname | String | Lastname of the user that you give the heart |
+| heart_create_at | DateTime | Time that another user you give a heart |
+
+EXAMPLE 
+```
+{ User_id: “2”,
+  give_to_user_id: “1”,
+  Fname: “Narongrit”,
+  Lname: “Waraporn”,
+  heart_created_at: “2022-02-20T13:00:35.1232”
+}
+```
+#### fail
+
+`000` ( unknown )
+
+***
