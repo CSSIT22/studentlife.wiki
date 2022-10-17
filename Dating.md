@@ -107,7 +107,6 @@ Navigates to the people that liked you page
 PARAMS
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
-| give_to_user_id | String | User id of people that you have given heart to (In this case, it must be equal to your user id.) |
 | isSkipped | Boolean | Determine if the user has skipped another person
 
 #### success
