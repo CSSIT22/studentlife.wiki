@@ -846,3 +846,24 @@ EXAMPLE
 `000` ( unknown )
 
 ***
+
+### Navigates to tutorial page
+Navigates to tutorial page
+#### URL
+`GET /tutorial`
+
+#### REQUEST BODY
+REQUEST BODY
+
+This page does not require a request from the database.
+
+#### success
+RESPONSE
+
+This page does not require a response from database.
+
+#### fail
+
+`000` ( unknown )
+
+***
