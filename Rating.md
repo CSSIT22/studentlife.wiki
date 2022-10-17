@@ -26,11 +26,13 @@ RESPONSE
 
 EXAMPLE 
 ```
-{ Another_user_id: “1” ,
+{ User_id: “2”,
+  Another_user_id: “1”,
   Status: “true”,
   Fname: “Narongrit”,
   Lname:  “Waraporn”,
   Rate_score: “10” }
+
 ```
 
 #### fail
