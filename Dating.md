@@ -460,23 +460,23 @@ EXAMPLE
   front_faculty: “School of Information Technology”,
   back_faculty: “School of Information Technology”,
   { 
-  front_interest_id: “2”,
+	  front_interest_id: “2”,
 	  front_interest_name: “Animal”,
   },
   { 
-  front_interest_id: “3”,
+	  front_interest_id: “3”,
 	  front_interest_name: “Book”,
   },
   { 
-  front_interest_id: “5”,
+	  front_interest_id: “5”,
  	  front_interest_name: “Hot Pot”,
   },
   { 
-  front_interest_id: “7”,
+	  front_interest_id: “7”,
 	  front_interest_name: “Swim”,
   },
   { 
-  front_interest_id: “11”,
+	  front_interest_id: “11”,
 	  front_interest_name: “T-Pop”,
   },
  {
