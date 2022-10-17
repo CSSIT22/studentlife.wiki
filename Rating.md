@@ -32,12 +32,13 @@ EXAMPLE
   Fname: “Narongrit”,
   Lname:  “Waraporn”,
   Rate_score: “10” }
-
 ```
 
 #### fail
 
 `000` ( unknown )
+
+***
 
 ### Gives the rating
 Give that user the rating when the score is currently not been given
@@ -76,6 +77,8 @@ EXAMPLE
 
 `000` ( unknown )
 
+***
+
 ### Changes the rating
 Change the rating of another user 
 #### URL
@@ -112,6 +115,8 @@ EXAMPLE
 #### fail
 
 `000` ( unknown )
+
+***
 
 ### Deletes the rating
 Delete the rating of another user 
@@ -150,6 +155,8 @@ EXAMPLE
 
 `000` ( unknown )
 
+***
+
 ### Use search function to get the name
 Get all the user according to the name you search
 #### URL
@@ -186,3 +193,5 @@ EXAMPLE
 #### fail
 
 `000` ( unknown )
+
+***
