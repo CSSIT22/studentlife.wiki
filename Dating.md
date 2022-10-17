@@ -338,14 +338,16 @@ REQUEST BODY
 | gender_pref | String | Gender preference |
 | useAge | Boolean | Determine whether you want to use age preference |
 | faculty_pref | String[] | Faculty preference |
+| hasCompleteSetting | Boolean | User has completed the setting |
 
 EXAMPLE
 ```
-{ age_min: “19”
-  age_max : “30”
-  gender_pref : “m”
-  useAge: “true”
-  faculty_pref: “School of Information Technology”
+{ age_min: “19”,
+  age_max : “30”,
+  gender_pref : “m”,
+  useAge: “true”,
+  faculty_pref: “School of Information Technology”,
+  hasCompleteSetting: "True"
 }
 ```
 
@@ -451,10 +453,10 @@ REQUEST BODY
 
 EXAMPLE
 ```
-{ age_min: “19”
-  age_max : “30”
-  gender_pref : “m”
-  useAge: “true”
+{ age_min: “19”,
+  age_max : “30”,
+  gender_pref : “m”,
+  useAge: “true”,
   faculty_pref: “School of Information Technology”
 }
 ```
