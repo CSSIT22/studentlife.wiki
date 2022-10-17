@@ -51,45 +51,46 @@ EXAMPLE
   front_faculty: “School of Information Technology”,
   back_faculty: “School of Information Technology”,
   { 
-front_interest_id: “2”,
+        front_interest_id: “2”,
 	front_interest_name: “Animal”,
   },
   { 
-front_interest_id: “3”,
+        front_interest_id: “3”,
 	front_interest_name: “Book”,
   },
   { 
-front_interest_id: “5”,
+        front_interest_id: “5”,
 	front_interest_name: “Hot Pot”,
   },
   { 
-front_interest_id: “7”,
+        front_interest_id: “7”,
 	front_interest_name: “Swim”,
   },
   { 
-front_interest_id: “11”,
+        front_interest_id: “11”,
 	front_interest_name: “T-Pop”,
   },
- {
-  	  back_interest_id: “1”,
-  	  back_interest_name: “Computer”, }
+  {
+        back_interest_id: “1”,
+        back_interest_name: “Computer”,
   },
- {
-  	  back_interest_id: “2”,
-  	  back_interest_name: “Animal”, }
+  {
+        back_interest_id: “2”,
+        back_interest_name: “Animal”,
   },
- {
-  	  back_interest_id: “3”,
-  	  back_interest_name: “Book”, }
+  {
+        back_interest_id: “3”,
+        back_interest_name: “Book”,
   },
- {
-  	  back_interest_id: “4”,
-  	  back_interest_name: “Food”, }
+  {
+        back_interest_id: “4”,
+        back_interest_name: “Food”,
   },
- {
-  	  back_interest_id: “5”,
-  	  back_interest_name: “Hot Pot”,
- } }
+  {
+        back_interest_id: “5”,
+        back_interest_name: “Hot Pot”,
+  }
+}
 `````
 #### fail
 
