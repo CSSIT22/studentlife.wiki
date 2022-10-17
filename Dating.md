@@ -30,10 +30,10 @@ RESPONSE
 | back_gender | String | Gender of the user in the back |
 | front_faculty | String | Faculty of the user in the front |
 | back_faculty | String | Faculty of the user in the back |
-| front_interest_id | Int | Tags of interest ID of the user in the front |
-| back_interest_id | Int | Tags of interest ID of the user in the back |
-| front_interest_name | String | Tags of interest of the user in the front |
-| back_interest_name | String | Tags of interest of the user in the back |
+| front_interest_id | Int[] | Tags of interest ID of the user in the front |
+| back_interest_id | Int[] | Tags of interest ID of the user in the back |
+| front_interest_name | String[] | Tags of interest of the user in the front |
+| back_interest_name | String[] | Tags of interest of the user in the back |
 
 EXAMPLE 
 ```
@@ -120,8 +120,8 @@ RESPONSE
 | age | Int | Age of the user that gives you the heart |
 | gender | String | Gender of the user that gives you the heart |
 | faculty | String | Faculty of the user that gives you the heart |
-| interest_id | Int | Tags of interest ID of the user that gives you the heart |
-| interest_name | String | Tags of interest of the user that gives you the heart |
+| interest_id | Int[] | Tags of interest ID of the user that gives you the heart |
+| interest_name | String[] | Tags of interest of the user that gives you the heart |
 | heart_create_at | DateTime | Time that another user give you a heart |
 
 EXAMPLE 
@@ -185,8 +185,8 @@ RESPONSE
 | age | Int | Age of the user that you give the heart |
 | gender | String | Gender of the user that you give the heart |
 | faculty | String | Faculty of the user that you give the heart |
-| interest_id | Int | Tags of interest ID of the user that you give the heart |
-| interest_name | String | Tags of interest of the user that you give the heart |
+| interest_id | Int[] | Tags of interest ID of the user that you give the heart |
+| interest_name | String[] | Tags of interest of the user that you give the heart |
 | heart_create_at | DateTime | Time that another user you give a heart |
 
 EXAMPLE 
