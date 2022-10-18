@@ -1453,11 +1453,12 @@ RESPONSE
 | poll_appoint_at | DateTime | The date and time that we will meet |
 | poll_text | String | The description of the poll |
 | participant_min | Int | Minimum participant required to join the activity |
-| participant_max | Int | Maximum participant required to join the activity
+| participant_max | Int | Maximum participant required to join the activity |
 | isOpen | Boolean | Determine if the poll is opened or not |
 | poll_create_at | DateTime | The date and time that this poll is created |
-| isAccepted | Boolean | Determine whether the user has been accepted to the activity or not |
-| applicant_register_at | DateTime | The date and time an applicant has applied for the poll
+| applicant_user_id | String[] | user id of applicant
+| isAccepted | Boolean[] | Determine whether the user has been accepted to the activity or not |
+| applicant_register_at | DateTime[] | The date and time an applicant has applied for the poll
 
 EXAMPLE 
 ```
@@ -1474,8 +1475,11 @@ EXAMPLE
     participant_max : “5”,
     isOpen : “True”,
     poll_create_at: “2022-02-20T12:00:35.1232”,
-    isAccepted: “True”,
-    applicant_register_at: ““2022-02-20T12:30:35.1232”
+    { 
+          applicant_user_id: “9”,  
+          isAccepted: “True”,
+          applicant_register_at: ““2022-02-20T12:30:35.1232” 
+     }
 }
 ```
 
@@ -1484,6 +1488,7 @@ EXAMPLE
 `000` ( unknown )
 
 ***
+
 
 
 ### Navigate to the create a poll page
