@@ -58,43 +58,43 @@ EXAMPLE
   back_faculty: “School of Information Technology”,
   { 
         front_interest_id: “2”,
-	front_interest_name: “Animal”,
+	front_interest_name: “Animal”
   },
   { 
         front_interest_id: “3”,
-	front_interest_name: “Book”,
+	front_interest_name: “Book”
   },
   { 
         front_interest_id: “5”,
-	front_interest_name: “Hot Pot”,
+	front_interest_name: “Hot Pot”
   },
   { 
         front_interest_id: “7”,
-	front_interest_name: “Swim”,
+	front_interest_name: “Swim”
   },
   { 
         front_interest_id: “11”,
-	front_interest_name: “T-Pop”,
+	front_interest_name: “T-Pop”
   },
   {
         back_interest_id: “1”,
-        back_interest_name: “Computer”,
+        back_interest_name: “Computer”
   },
   {
         back_interest_id: “2”,
-        back_interest_name: “Animal”,
+        back_interest_name: “Animal”
   },
   {
         back_interest_id: “3”,
-        back_interest_name: “Book”,
+        back_interest_name: “Book”
   },
   {
         back_interest_id: “4”,
-        back_interest_name: “Food”,
+        back_interest_name: “Food”
   },
   {
         back_interest_id: “5”,
-        back_interest_name: “Hot Pot”,
+        back_interest_name: “Hot Pot”
   }
 }
 `````
@@ -143,26 +143,26 @@ EXAMPLE
   Lname: “Waraporn”,
   age: “20”,
   gender: “male”,
-  faculty: “School of Information Technology”,
+  faculty: “School of Information Technology”
   { 
 	  interest_id: “2”,
-	  interest_name: “Animal”,
+	  interest_name: “Animal”
   },
   { 
 	  interest_id: “3”,
-	  interest_name: “Book”,
+	  interest_name: “Book”
   },
   { 
 	  interest_id: “5”,
- 	  interest_name: “Hot Pot”,
+ 	  interest_name: “Hot Pot”
   },
   { 
 	  interest_id: “7”,
-	  interest_name: “Swim”,
+	  interest_name: “Swim”
   },
   { 
 	  interest_id: “11”,
-	  interest_name: “T-Pop”,
+	  interest_name: “T-Pop”
   },
   heart_created_at: “2022-02-20T13:00:35.1232”
 }
@@ -187,7 +187,7 @@ REQUEST BODY
 
 EXAMPLE
 ```
-{ give_to_user_id: “1”
+{ give_to_user_id: “1”,
   isSkipped: “false” }
 ```
 
@@ -217,23 +217,23 @@ EXAMPLE
   faculty: “School of Information Technology”,
   { 
 	  interest_id: “2”,
-	  interest_name: “Animal”,
+	  interest_name: “Animal”
   },
   { 
 	  interest_id: “3”,
-	  interest_name: “Book”,
+	  interest_name: “Book”
   },
   { 
 	  interest_id: “5”,
- 	  interest_name: “Hot Pot”,
+ 	  interest_name: “Hot Pot”
   },
   { 
 	  interest_id: “7”,
-	  interest_name: “Swim”,
+	  interest_name: “Swim”
   },
   { 
 	  interest_id: “11”,
-	  interest_name: “T-Pop”,
+	  interest_name: “T-Pop”
   },
   heart_created_at: “2022-02-20T13:00:35.1232”
 }
@@ -438,44 +438,45 @@ EXAMPLE
   back_faculty: “School of Information Technology”,
   { 
 	  front_interest_id: “2”,
-	  front_interest_name: “Animal”,
+	  front_interest_name: “Animal”
   },
   { 
 	  front_interest_id: “3”,
-	  front_interest_name: “Book”,
+	  front_interest_name: “Book”
   },
   { 
 	  front_interest_id: “5”,
- 	  front_interest_name: “Hot Pot”,
+ 	  front_interest_name: “Hot Pot”
   },
   { 
 	  front_interest_id: “7”,
-	  front_interest_name: “Swim”,
+	  front_interest_name: “Swim”
   },
   { 
 	  front_interest_id: “11”,
-	  front_interest_name: “T-Pop”,
+	  front_interest_name: “T-Pop”
   },
  {
   	  back_interest_id: “1”,
-  	  back_interest_name: “Computer”, 
+  	  back_interest_name: “Computer” 
   },
  {
   	  back_interest_id: “2”,
-  	  back_interest_name: “Animal”, 
+  	  back_interest_name: “Animal” 
   },
  {
   	  back_interest_id: “3”,
-  	  back_interest_name: “Book”, 
+  	  back_interest_name: “Book” 
   },
  {
   	  back_interest_id: “4”,
-  	  back_interest_name: “Food”, 
+  	  back_interest_name: “Food” 
   },
  {
   	  back_interest_id: “5”,
-  	  back_interest_name: “Hot Pot”,
- } }
+  	  back_interest_name: “Hot Pot”
+ } 
+}
 ```
 #### fail
 
@@ -588,43 +589,43 @@ EXAMPLE
   back_faculty: “School of Information Technology”,
   { 
 	  front_interest_id: “2”,
-	  front_interest_name: “Animal”,
+	  front_interest_name: “Animal”
   },
   { 
 	  front_interest_id: “3”,
-	  front_interest_name: “Book”,
+	  front_interest_name: “Book”
   },
   { 
 	  front_interest_id: “5”,
- 	  front_interest_name: “Hot Pot”,
+ 	  front_interest_name: “Hot Pot”
   },
   { 
 	  front_interest_id: “7”,
-	  front_interest_name: “Swim”,
+	  front_interest_name: “Swim”
   },
   { 
 	  front_interest_id: “11”,
-	  front_interest_name: “T-Pop”,
+	  front_interest_name: “T-Pop”
   },
  {
   	  back_interest_id: “1”,
-  	  back_interest_name: “Computer”, 
+  	  back_interest_name: “Computer” 
   },
  {
   	  back_interest_id: “2”,
-  	  back_interest_name: “Animal”, 
+  	  back_interest_name: “Animal” 
   },
  {
   	  back_interest_id: “3”,
-  	  back_interest_name: “Book”, 
+  	  back_interest_name: “Book” 
   },
  {
   	  back_interest_id: “4”,
-  	  back_interest_name: “Food”, 
+  	  back_interest_name: “Food” 
   },
  {
   	  back_interest_id: “5”,
-  	  back_interest_name: “Hot Pot”,
+  	  back_interest_name: “Hot Pot”
  } 
 }
 
@@ -698,44 +699,45 @@ EXAMPLE
   back_faculty: “School of Information Technology”,
   { 
   	  front_interest_id: “2”,
-	  front_interest_name: “Animal”,
+	  front_interest_name: “Animal”
   },
   { 
   	  front_interest_id: “3”,
-	  front_interest_name: “Book”,
+	  front_interest_name: “Book”
   },
   { 
   	  front_interest_id: “5”,
- 	  front_interest_name: “Hot Pot”,
+ 	  front_interest_name: “Hot Pot”
   },
   { 
   	  front_interest_id: “7”,
-	  front_interest_name: “Swim”,
+	  front_interest_name: “Swim”
   },
   { 
   	  front_interest_id: “11”,
-	  front_interest_name: “T-Pop”,
+	  front_interest_name: “T-Pop”
   },
  {
   	  back_interest_id: “1”,
-  	  back_interest_name: “Computer”, 
+  	  back_interest_name: “Computer” 
   },
  {
   	  back_interest_id: “2”,
-  	  back_interest_name: “Animal”, 
+  	  back_interest_name: “Animal” 
   },
  {
   	  back_interest_id: “3”,
-  	  back_interest_name: “Book”, 
+  	  back_interest_name: “Book” 
   },
  {
   	  back_interest_id: “4”,
-  	  back_interest_name: “Food”, 
+  	  back_interest_name: “Food” 
   },
  {
   	  back_interest_id: “5”,
-  	  back_interest_name: “Hot Pot”,
- } }
+  	  back_interest_name: “Hot Pot”
+ } 
+}
 
 ```
 
@@ -843,7 +845,7 @@ REQUEST BODY
 EXAMPLE 
 ```
 {  
-  hasCompleteTutorial: “True”,
+  hasCompleteTutorial: “True”
 }
 ```
 
@@ -886,43 +888,43 @@ EXAMPLE
   back_faculty: “School of Information Technology”,
   { 
   	  front_interest_id: “2”,
-	  front_interest_name: “Animal”,
+	  front_interest_name: “Animal”
   },
   { 
   	  front_interest_id: “3”,
-	  front_interest_name: “Book”,
+	  front_interest_name: “Book”
   },
   { 
   	  front_interest_id: “5”,
- 	  front_interest_name: “Hot Pot”,
+ 	  front_interest_name: “Hot Pot”
   },
   { 
   	  front_interest_id: “7”,
-	  front_interest_name: “Swim”,
+	  front_interest_name: “Swim”
   },
   { 
   	  front_interest_id: “11”,
-	  front_interest_name: “T-Pop”,
+	  front_interest_name: “T-Pop”
   },
  {
   	  back_interest_id: “1”,
-  	  back_interest_name: “Computer”, 
+  	  back_interest_name: “Computer” 
   },
  {
   	  back_interest_id: “2”,
-  	  back_interest_name: “Animal”, 
+  	  back_interest_name: “Animal” 
   },
  {
   	  back_interest_id: “3”,
-  	  back_interest_name: “Book”, 
+  	  back_interest_name: “Book” 
   },
  {
   	  back_interest_id: “4”,
-  	  back_interest_name: “Food”, 
+  	  back_interest_name: “Food” 
   },
  {
   	  back_interest_id: “5”,
-  	  back_interest_name: “Hot Pot”,
+  	  back_interest_name: “Hot Pot”
  } 
 }
 ```
