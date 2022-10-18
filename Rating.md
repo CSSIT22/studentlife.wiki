@@ -1,7 +1,7 @@
 # Using for Dating & Finding Friend's module (Only for Rating page)
 **this path goes under /rating/*****
 
-### Navigate to the rating page
+### Navigates to the rating page
 Get all the user you are friended with
 #### URL
 `GET /`
