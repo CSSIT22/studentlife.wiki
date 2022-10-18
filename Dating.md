@@ -1389,8 +1389,8 @@ RESPONSE
 | participant_max | Int | Maximum participant required to join the activity
 | isOpen | Boolean | Determine if the poll is opened or not |
 | poll_create_at | DateTime | The date and time that this poll is created |
-| applicant_user_id | Int | Applicant user id |
-| isAccepted | Boolean | Determine whether the user has been accepted to the activity or not |
+| applicant_user_id | Int[] | Applicant user id |
+| isAccepted | Boolean[] | Determine whether the user has been accepted to the activity or not |
 
 EXAMPLE 
 ```
@@ -1407,8 +1407,10 @@ EXAMPLE
     participant_max : “5”,
     isOpen : “True”
     poll_create_at: “2022-02-20T12:00:35.1232” ,
-    applicant_user_id: “6”,
-    isAccepted: “False”
+    { 
+          applicant_user_id: “6”,
+          isAccepted: “False” 
+    }
 }
 ```
 
@@ -1417,6 +1419,7 @@ EXAMPLE
 `000` ( unknown )
 
 ***
+
 
 ### Navigate to the applied activity poll page
 Navigate to the applied activity poll page
