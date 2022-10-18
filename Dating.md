@@ -104,8 +104,8 @@ EXAMPLE
 
 ***
 
-### Swipe to the left / Press Skip
-Swipe to the left / Press Skip
+### Swipe to the left / Press Skip in the profile randomization page
+Swipe to the left / Press Skip in the profile randomization page
 #### URL
 `POST /`
 
@@ -212,8 +212,8 @@ EXAMPLE
 
 ***
 
-### Swipe to the right / Press heart
-Swipe to the right / Press heart
+### Swipe to the right / Press heart in the profile randomization page
+Swipe to the right / Press heart in the profile randomization page
 #### URL
 `POST /`
 
