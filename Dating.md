@@ -1303,3 +1303,41 @@ EXAMPLE
 `000` ( unknown )
 
 ***
+
+### Navigate to the create a poll page
+Navigate to the create a poll page
+#### URL
+`GET /poll/create`
+
+#### REQUEST BODY
+REQUEST BODY
+
+Only user_id is used in this case.
+
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| interest_id | Int[] | Tags of interest ID to be used for the poll’s topic |
+| interest_name | String[] | Tags of interest of the user to be used for the poll’s topic |
+| favorite_res_id | String[] | The restaurant id
+| name | String[] | The name of the restaurant
+
+EXAMPLE 
+```
+{ 
+   { interest_id: “16”,
+     interest_name: “Restaurant” },
+    { favorite_res_id : “asd123h6l”,
+     name: “Pollerlos” },
+    { favorite_res_id : “asd123zsd”,
+     name: “KFC” }
+}
+```
+
+#### fail
+
+`000` ( unknown )
+
+***
