@@ -1,5 +1,6 @@
-Here is our ER diagram ```mermaid 
-"erDiagram
+Here is our ER diagram 
+```mermaid
+${"erDiagram
   User_profile {
     String userId
     String studentId
@@ -42,4 +43,4 @@ Here is our ER diagram ```mermaid
     Detail o|--|| User_profile : \"student\"
     Major o{--|| Faculty : \"majorFaculty\"
     Role o|--|| User_profile : \"studentRole\"
-"```
+":1:-1} ```
