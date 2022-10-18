@@ -1307,7 +1307,7 @@ EXAMPLE
 ### Navigate to the all activity poll page
 Navigate to the all activity poll page
 #### URL
-`GET /poll/`
+`GET /poll`
 
 #### REQUEST BODY
 REQUEST BODY
