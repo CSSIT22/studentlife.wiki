@@ -391,6 +391,81 @@ EXAMPLE
 
 ***
 
+### Press Skip in the people that liked you page
+Press Skip in the people that liked you page
+#### URL
+`POST /likedyou`
+
+#### REQUEST BODY
+REQUEST BODY
+
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| give_to_user_id | String | The id of front queue user in the dating home page that user has skip|
+| heart_create_at | DateTime | Time that user skipped other user |
+| isSkipped | Boolean | Set the value to True |
+
+EXAMPLE 
+```
+{ give_to_user_id: “4”,
+  heart_create_at: “2022-02-20T13:00:35.1232”,
+  isSkipped: “True”
+}
+```
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| user_id | String | User id |
+| liked_you_user_id | String | User id of the user that gives you the heart |
+| Fname | String | Firstname of the user that gives you the heart |
+| Lname | String | Lastname of the user that gives you the heart |
+| age | Int | Age of the user that gives you the heart |
+| gender | String | Gender of the user that gives you the heart |
+| faculty | String | Faculty of the user that gives you the heart |
+| interest_id | Int[] | Tags of interest ID of the user that gives you the heart |
+| interest_name | String[] | Tags of interest of the user that gives you the heart |
+| heart_create_at | DateTime | Time that another user give you a heart |
+
+EXAMPLE 
+```
+{ User_id: “2”,
+  liked_you_user_id: “1”,
+  Fname: “Narongrit”,
+  Lname: “Waraporn”,
+  age: “20”,
+  gender: “male”,
+  faculty: “School of Information Technology”,
+  { 
+	  interest_id: “2”,
+	  interest_name: “Animal”
+  },
+  { 
+	  interest_id: “3”,
+	  interest_name: “Book”
+  },
+  { 
+	  interest_id: “5”,
+ 	  interest_name: “Hot Pot”
+  },
+  { 
+	  interest_id: “7”,
+	  interest_name: “Swim”
+  },
+  { 
+	  interest_id: “11”,
+	  interest_name: “T-Pop”
+  },
+  heart_created_at: “2022-02-20T13:00:35.1232”
+}
+`````
+#### fail
+
+`000` ( unknown )
+
+***
+
 ### Navigates to the people that you liked page
 Navigates to the people that you liked page
 #### URL
