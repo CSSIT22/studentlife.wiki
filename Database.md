@@ -1,6 +1,6 @@
 Here is our ER diagram 
 ```mermaid
-${"erDiagram
+erDiagram
   User_profile {
     String userId
     String studentId
@@ -39,8 +39,8 @@ ${"erDiagram
     DateTime expire_date  
   }
 
-    User_profile o{--|| Major : \"studentMajor\"
-    Detail o|--|| User_profile : \"student\"
-    Major o{--|| Faculty : \"majorFaculty\"
-    Role o|--|| User_profile : \"studentRole\"
-":1:-1} ```
+    User_profile o{--|| Major : "studentMajor"
+    Detail o|--|| User_profile : "student"
+    Major o{--|| Faculty : "majorFaculty"
+    Role o|--|| User_profile : "studentRole"
+ ```
