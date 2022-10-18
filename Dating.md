@@ -1363,6 +1363,56 @@ EXAMPLE
 
 ***
 
+### Navigate to the your activity poll page
+Navigate to the your activity poll page
+#### URL
+`GET /poll/yourpoll`
+
+#### REQUEST BODY
+REQUEST BODY
+
+Only user_id is used in this case.
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| poll_id | Int | Poll id |
+| poll_user_id | String | Id of user who creates the poll |
+| Fname | String | first name of user who creates the poll |
+| Lname | String | last name of user who creates the poll |
+| poll_header | String | The header of the poll |
+| poll_place | String | The place to meet |
+| poll_appoint_at | DateTime | The date and time that we will meet |
+| poll_text | String | The description of the poll |
+| participant_min | Int | Minimum participant required to join the activity |
+| participant_max | Int | Maximum participant required to join the activity
+| isOpen | Boolean | Determine if the poll is opened or not |
+| poll_create_at | DateTime | The date and time that this poll is created |
+| applicant_user_id | Int | Applicant user id |
+| isAccepted | Boolean | Determine whether the user has been accepted to the activity or not |
+
+EXAMPLE 
+```
+{ 
+    poll_id: “21312”,
+    poll_user_id: “8”,
+    Fname: “Somchai”,
+    Lname: “Choncharleankun”,
+    poll_header: “Let’s eat lunch together”,
+    poll_place: “KFC in KMUTT”,
+    poll_appoint_at: “2022-02-20T13:00:35.1232” ,
+    poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
+    participant_min : “2”,
+    participant_max : “5”,
+    isOpen : “True”
+    poll_create_at: “2022-02-20T12:00:35.1232” ,
+    applicant_user_id: “6”,
+    isAccepted: “False”
+}
+```
+
+
 ### Navigate to the create a poll page
 Navigate to the create a poll page
 #### URL
