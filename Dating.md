@@ -1158,10 +1158,10 @@ EXAMPLE
 
 ***
 
-### Navigates to tutorial page
-Navigates to tutorial page
+### Navigates to tutorial page / Go back to the first tutorial page
+Navigates to tutorial page / Go back to the first tutorial page
 #### URL
-`GET /tutorial`
+`GET /tutorial/1`
 
 #### REQUEST BODY
 REQUEST BODY
@@ -1179,8 +1179,8 @@ This page does not require a response from database.
 
 ***
 
-### Gets the next tutorial page
-Gets the next tutorial page
+### Gets the next tutorial page / Go back to the previous tutorial page (except the first page)
+Gets the next tutorial page / / Go back to the previous tutorial page (except the first page)
 #### URL
 `GET /tutorial/:id`
 
