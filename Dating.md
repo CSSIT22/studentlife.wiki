@@ -1180,7 +1180,7 @@ This page does not require a response from database.
 ***
 
 ### Gets the next tutorial page / Go back to the previous tutorial page (except the first page)
-Gets the next tutorial page / / Go back to the previous tutorial page (except the first page)
+Gets the next tutorial page / Go back to the previous tutorial page (except the first page)
 #### URL
 `GET /tutorial/:id`
 
