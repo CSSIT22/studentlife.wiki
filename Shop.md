@@ -1,1 +1,2 @@
-Shop Module API
+# Shop Module API
+this path goes under /shop/***
