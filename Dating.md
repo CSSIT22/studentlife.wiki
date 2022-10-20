@@ -1430,7 +1430,7 @@ Navigate to the applied activity poll page
 REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
-| applicant_user_id | String | Applicant User Id |
+| applicant_user_id | String[]| Applicant User Id |
 
 EXAMPLE 
 ```
@@ -1678,7 +1678,8 @@ REQUEST BODY
 
 EXAMPLE 
 ```
-{  poll_id: 3463454,
+{  
+   poll_id: 3463454,
    isOpen: False
 }
 ```
@@ -1748,7 +1749,8 @@ REQUEST BODY
 
 EXAMPLE 
 ```
-{  poll_id: 3463454,
+{  
+   poll_id: 3463454,
    isOpen: False,
    {   
        applicant_user_id: "9",
@@ -1823,7 +1825,8 @@ REQUEST BODY
 
 EXAMPLE 
 ```
-{  poll_id: 3463454
+{  
+   poll_id: 3463454
 }
 ```
 
