@@ -335,7 +335,7 @@ REQUEST BODY
 
 EXAMPLE
 ```
-{ isSkipped: “false” }
+{ isSkipped: False }
 ```
 
 #### success
@@ -359,27 +359,27 @@ EXAMPLE
   liked_you_user_id: “1”,
   Fname: “Narongrit”,
   Lname: “Waraporn”,
-  age: “20”,
+  age: 20,
   gender: “male”,
   faculty: “School of Information Technology”,
   { 
-	  interest_id: “2”,
+	  interest_id: 2,
 	  interest_name: “Animal”
   },
   { 
-	  interest_id: “3”,
+	  interest_id: 3,
 	  interest_name: “Book”
   },
   { 
-	  interest_id: “5”,
+	  interest_id: 5,
  	  interest_name: “Hot Pot”
   },
   { 
-	  interest_id: “7”,
+	  interest_id: 7,
 	  interest_name: “Swim”
   },
   { 
-	  interest_id: “11”,
+	  interest_id: 11,
 	  interest_name: “T-Pop”
   },
   heart_created_at: “2022-02-20T13:00:35.1232”
@@ -409,7 +409,7 @@ EXAMPLE
 ```
 { give_to_user_id: “4”,
   heart_create_at: “2022-02-20T13:00:35.1232”,
-  isSkipped: “True”
+  isSkipped: True
 }
 ```
 
@@ -434,27 +434,27 @@ EXAMPLE
   liked_you_user_id: “1”,
   Fname: “Narongrit”,
   Lname: “Waraporn”,
-  age: “20”,
+  age: 20,
   gender: “male”,
   faculty: “School of Information Technology”,
   { 
-	  interest_id: “2”,
+	  interest_id: 2,
 	  interest_name: “Animal”
   },
   { 
-	  interest_id: “3”,
+	  interest_id: 3,
 	  interest_name: “Book”
   },
   { 
-	  interest_id: “5”,
+	  interest_id: 5,
  	  interest_name: “Hot Pot”
   },
   { 
-	  interest_id: “7”,
+	  interest_id: 7,
 	  interest_name: “Swim”
   },
   { 
-	  interest_id: “11”,
+	  interest_id: 11,
 	  interest_name: “T-Pop”
   },
   heart_created_at: “2022-02-20T13:00:35.1232”
@@ -484,7 +484,7 @@ EXAMPLE
 ```
 { give_to_user_id: “4”,
   heart_create_at: “2022-02-20T13:00:35.1232”,
-  isSkipped: “False”
+  isSkipped: False
 }
 ```
 
@@ -509,27 +509,27 @@ EXAMPLE
   liked_you_user_id: “1”,
   Fname: “Narongrit”,
   Lname: “Waraporn”,
-  age: “20”,
+  age: 20,
   gender: “male”,
   faculty: “School of Information Technology”,
   { 
-	  interest_id: “2”,
+	  interest_id: 2,
 	  interest_name: “Animal”
   },
   { 
-	  interest_id: “3”,
+	  interest_id: 3,
 	  interest_name: “Book”
   },
   { 
-	  interest_id: “5”,
+	  interest_id: 5,
  	  interest_name: “Hot Pot”
   },
   { 
-	  interest_id: “7”,
+	  interest_id: 7,
 	  interest_name: “Swim”
   },
   { 
-	  interest_id: “11”,
+	  interest_id: 11,
 	  interest_name: “T-Pop”
   },
   heart_created_at: “2022-02-20T13:00:35.1232”
@@ -557,7 +557,7 @@ REQUEST BODY
 EXAMPLE
 ```
 { give_to_user_id: “1”,
-  isSkipped: “false” }
+  isSkipped: False }
 ```
 
 #### success
@@ -581,27 +581,27 @@ EXAMPLE
   give_to_user_id: “1”,
   Fname: “Narongrit”,
   Lname: “Waraporn”,
-  age: “20”,
+  age: 20,
   gender: “male”,
   faculty: “School of Information Technology”,
   { 
-	  interest_id: “2”,
+	  interest_id: 2,
 	  interest_name: “Animal”
   },
   { 
-	  interest_id: “3”,
+	  interest_id: 3,
 	  interest_name: “Book”
   },
   { 
-	  interest_id: “5”,
+	  interest_id: 5,
  	  interest_name: “Hot Pot”
   },
   { 
-	  interest_id: “7”,
+	  interest_id: 7,
 	  interest_name: “Swim”
   },
   { 
-	  interest_id: “11”,
+	  interest_id: 11,
 	  interest_name: “T-Pop”
   },
   heart_created_at: “2022-02-20T13:00:35.1232”
@@ -628,7 +628,7 @@ REQUEST BODY
 EXAMPLE
 ```
 { give_to_user_id: “1”,
-  isSkipped: “false” }
+  isSkipped: False }
 ```
 
 #### success
@@ -683,7 +683,7 @@ EXAMPLE
   age_min: “19”,
   age_max : “30”,
   gender_pref : “m”,
-  useAge: “true”,
+  useAge: True,
   { faculty_pref: “School of Information Technology” }
 }
 ```
@@ -714,9 +714,9 @@ EXAMPLE
 { age_min: “19”,
   age_max : “30”,
   gender_pref : “m”,
-  useAge: “true”,
+  useAge: True,
   faculty_pref: “School of Information Technology”,
-  hasCompleteSetting: "True"
+  hasCompleteSetting: True
 }
 ```
 
@@ -731,9 +731,9 @@ RESPONSE
 EXAMPLE 
 ```
 { User_id: “2”,
-    { interest_id: “1” ,
+    { interest_id: 1 ,
     interest_name: “Computer” },
-    { interest_id: “2” ,
+    { interest_id: 2 ,
     interest_name: “Animal” }
 }
 ```
@@ -763,7 +763,7 @@ EXAMPLE
 { age_min: “19”,
   age_max : “30”,
   gender_pref : “m”,
-  useAge: “true”,
+  useAge: True,
   faculty_pref: “School of Information Technology”
 }
 ```
@@ -799,50 +799,50 @@ EXAMPLE
   back_Fname: “Chonlatarn”,
   front_Lname: “Waraporn”,
   back_Lname: “Arpnam”,
-  front_age: “20”,
-  back_age: “14”,
+  front_age: 20,
+  back_age: 14,
   front_gender: “male”,
   back_gender: “male”,
   front_faculty: “School of Information Technology”,
   back_faculty: “School of Information Technology”,
   { 
-	  front_interest_id: “2”,
+	  front_interest_id: 2,
 	  front_interest_name: “Animal”
   },
   { 
-	  front_interest_id: “3”,
+	  front_interest_id: 3,
 	  front_interest_name: “Book”
   },
   { 
-	  front_interest_id: “5”,
+	  front_interest_id: 5,
  	  front_interest_name: “Hot Pot”
   },
   { 
-	  front_interest_id: “7”,
+	  front_interest_id: 7,
 	  front_interest_name: “Swim”
   },
   { 
-	  front_interest_id: “11”,
+	  front_interest_id: 11,
 	  front_interest_name: “T-Pop”
   },
   {
-  	  back_interest_id: “1”,
+  	  back_interest_id: 1,
   	  back_interest_name: “Computer” 
   },
   {
-  	  back_interest_id: “2”,
+  	  back_interest_id: 2,
   	  back_interest_name: “Animal” 
   },
   {
-  	  back_interest_id: “3”,
+  	  back_interest_id: 3,
   	  back_interest_name: “Book” 
   },
   {
-  	  back_interest_id: “4”,
+  	  back_interest_id: 4,
   	  back_interest_name: “Food” 
   },
   {
-  	  back_interest_id: “5”,
+  	  back_interest_id: 5,
   	  back_interest_name: “Hot Pot”
   } 
 }
@@ -867,8 +867,8 @@ REQUEST BODY
 EXAMPLE 
 ```
 { 
-  { interest_id: “1” },
-  { interest_id: “2” }
+  { interest_id: 1 },
+  { interest_id: 2 }
 }
 ```
 
@@ -883,9 +883,9 @@ RESPONSE
 EXAMPLE 
 ```
 { User_id: “2”,
-    { interest_id: “1” ,
+    { interest_id: 1 ,
     interest_name: “Computer” },
-    { interest_id: “2” ,
+    { interest_id: 2 ,
     interest_name: “Animal” }
 }
 ```
@@ -950,50 +950,50 @@ EXAMPLE
   back_Fname: “Chonlatarn”,
   front_Lname: “Waraporn”,
   back_Lname: “Arpnam”,
-  front_age: “20”,
-  back_age: “14”,
+  front_age: 20,
+  back_age: 14,
   front_gender: “male”,
   back_gender: “male”,
   front_faculty: “School of Information Technology”,
   back_faculty: “School of Information Technology”,
   { 
-	  front_interest_id: “2”,
+	  front_interest_id: 2,
 	  front_interest_name: “Animal”
   },
   { 
-	  front_interest_id: “3”,
+	  front_interest_id: 3,
 	  front_interest_name: “Book”
   },
   { 
-	  front_interest_id: “5”,
+	  front_interest_id: 5,
  	  front_interest_name: “Hot Pot”
   },
   { 
-	  front_interest_id: “7”,
+	  front_interest_id: 7,
 	  front_interest_name: “Swim”
   },
   { 
-	  front_interest_id: “11”,
+	  front_interest_id: 11,
 	  front_interest_name: “T-Pop”
   },
   {
-  	  back_interest_id: “1”,
+  	  back_interest_id: 1,
   	  back_interest_name: “Computer” 
   },
   {
-  	  back_interest_id: “2”,
+  	  back_interest_id: 2,
   	  back_interest_name: “Animal” 
   },
   {
-  	  back_interest_id: “3”,
+  	  back_interest_id: 3,
   	  back_interest_name: “Book” 
   },
   {
-  	  back_interest_id: “4”,
+  	  back_interest_id: 4,
   	  back_interest_name: “Food” 
   },
   {
-  	  back_interest_id: “5”,
+  	  back_interest_id: 5,
   	  back_interest_name: “Hot Pot”
   } 
 }
@@ -1060,50 +1060,50 @@ EXAMPLE
   back_Fname: “Chonlatarn”,
   front_Lname: “Waraporn”,
   back_Lname: “Arpnam”,
-  front_age: “20”,
-  back_age: “14”,
+  front_age: 20,
+  back_age: 14,
   front_gender: “male”,
   back_gender: “male”,
   front_faculty: “School of Information Technology”,
   back_faculty: “School of Information Technology”,
   { 
-  	  front_interest_id: “2”,
+  	  front_interest_id: 2,
 	  front_interest_name: “Animal”
   },
   { 
-  	  front_interest_id: “3”,
+  	  front_interest_id: 3,
 	  front_interest_name: “Book”
   },
   { 
-  	  front_interest_id: “5”,
+  	  front_interest_id: 5,
  	  front_interest_name: “Hot Pot”
   },
   { 
-  	  front_interest_id: “7”,
+  	  front_interest_id: 7,
 	  front_interest_name: “Swim”
   },
   { 
-  	  front_interest_id: “11”,
+  	  front_interest_id: 11,
 	  front_interest_name: “T-Pop”
   },
   {
-  	  back_interest_id: “1”,
+  	  back_interest_id: 1,
   	  back_interest_name: “Computer” 
   },
   {
-  	  back_interest_id: “2”,
+  	  back_interest_id: 2,
   	  back_interest_name: “Animal” 
   },
   {
-  	  back_interest_id: “3”,
+  	  back_interest_id: 3,
   	  back_interest_name: “Book” 
   },
   {
-  	  back_interest_id: “4”,
+  	  back_interest_id: 4,
   	  back_interest_name: “Food” 
   },
   {
-  	  back_interest_id: “5”,
+  	  back_interest_id: 5,
   	  back_interest_name: “Hot Pot”
   } 
 }
@@ -1145,9 +1145,9 @@ RESPONSE
 EXAMPLE 
 ```
 {
-    { interest_id: “1” ,
+    { interest_id: 1 ,
     interest_name: “Computer” },
-    { interest_id: “9” ,
+    { interest_id: 9 ,
     interest_name: “Computer Science” }
 }
 ```
@@ -1214,7 +1214,7 @@ REQUEST BODY
 EXAMPLE 
 ```
 {  
-  hasCompleteTutorial: “True”
+  hasCompleteTutorial: True
 }
 ```
 
@@ -1249,50 +1249,50 @@ EXAMPLE
   back_Fname: “Chonlatarn”,
   front_Lname: “Waraporn”,
   back_Lname: “Arpnam”,
-  front_age: “20”,
-  back_age: “14”,
+  front_age: 20,
+  back_age: 14,
   front_gender: “male”,
   back_gender: “male”,
   front_faculty: “School of Information Technology”,
   back_faculty: “School of Information Technology”,
   { 
-  	  front_interest_id: “2”,
+  	  front_interest_id: 2,
 	  front_interest_name: “Animal”
   },
   { 
-  	  front_interest_id: “3”,
+  	  front_interest_id: 3,
 	  front_interest_name: “Book”
   },
   { 
-  	  front_interest_id: “5”,
+  	  front_interest_id: 5,
  	  front_interest_name: “Hot Pot”
   },
   { 
-  	  front_interest_id: “7”,
+  	  front_interest_id: 7,
 	  front_interest_name: “Swim”
   },
   { 
-  	  front_interest_id: “11”,
+  	  front_interest_id: 11,
 	  front_interest_name: “T-Pop”
   },
   {
-  	  back_interest_id: “1”,
+  	  back_interest_id: 1,
   	  back_interest_name: “Computer” 
   },
   {
-  	  back_interest_id: “2”,
+  	  back_interest_id: 2,
   	  back_interest_name: “Animal” 
   },
   {
-  	  back_interest_id: “3”,
+  	  back_interest_id: 3,
   	  back_interest_name: “Book” 
   },
   {
-  	  back_interest_id: “4”,
+  	  back_interest_id: 4,
   	  back_interest_name: “Food” 
   },
   {
-  	  back_interest_id: “5”,
+  	  back_interest_id: 5,
   	  back_interest_name: “Hot Pot”
   } 
 }
@@ -1318,7 +1318,7 @@ REQUEST BODY
 
 EXAMPLE 
 ```
-{  interest_id: “16” }
+{  interest_id: 16 }
 ```
 
 
@@ -1342,7 +1342,7 @@ RESPONSE
 EXAMPLE 
 ```
 { 
-    poll_id: “21312”,
+    poll_id: 21312,
     poll_user_id: “8”,
     Fname: “Somchai”,
     Lname: “Choncharleankun”,
@@ -1350,9 +1350,9 @@ EXAMPLE
     poll_place: “KFC in KMUTT”,
     poll_appoint_at: “2022-02-20T13:00:35.1232” ,
     poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
-    participant_min : “2”,
-    participant_max : “5”,
-    isOpen : “True”
+    participant_min : 2,
+    participant_max : 5,
+    isOpen : True
     poll_create_at: “2022-02-20T12:00:35.1232” ,
 }
 ```
@@ -1395,7 +1395,7 @@ RESPONSE
 EXAMPLE 
 ```
 { 
-    poll_id: “21312”,
+    poll_id: 21312,
     poll_user_id: “8”,
     Fname: “Somchai”,
     Lname: “Choncharleankun”,
@@ -1403,13 +1403,13 @@ EXAMPLE
     poll_place: “KFC in KMUTT”,
     poll_appoint_at: “2022-02-20T13:00:35.1232” ,
     poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
-    participant_min : “2”,
-    participant_max : “5”,
-    isOpen : “True”
+    participant_min : 2,
+    participant_max : 5,
+    isOpen : True
     poll_create_at: “2022-02-20T12:00:35.1232” ,
     { 
-          applicant_user_id: “6”,
-          isAccepted: “False” 
+          applicant_user_id: 6,
+          isAccepted: False 
     }
 }
 ```
@@ -1463,7 +1463,7 @@ RESPONSE
 EXAMPLE 
 ```
 { 
-    poll_id: “21312”,
+    poll_id: 21312,
     poll_user_id: “8”,
     Fname: “Somchai”,
     Lname: “Choncharleankun”,
@@ -1471,13 +1471,13 @@ EXAMPLE
     poll_place: “KFC in KMUTT”,
     poll_appoint_at: “2022-02-20T13:00:35.1232” ,
     poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
-    participant_min : “2”,
-    participant_max : “5”,
-    isOpen : “True”,
+    participant_min : 2,
+    participant_max : 5,
+    isOpen : True,
     poll_create_at: “2022-02-20T12:00:35.1232”,
     { 
           applicant_user_id: “9”,  
-          isAccepted: “True”,
+          isAccepted: True,
           applicant_register_at: “2022-02-20T12:30:35.1232” 
      }
 }
@@ -1514,7 +1514,7 @@ RESPONSE
 EXAMPLE 
 ```
 { 
-   { interest_id: “16”,
+   { interest_id: 16,
      interest_name: “Restaurant” },
     { favorite_res_id : “asd123h6l”,
      name: “Pollerlos” },
@@ -1543,7 +1543,7 @@ REQUEST BODY
 
 EXAMPLE 
 ```
-{ poll_id: “123” }
+{ poll_id: 123 }
 ```
 
 #### success
@@ -1569,7 +1569,7 @@ RESPONSE
 EXAMPLE 
 ```
 { 
-    poll_id: “21312”,
+    poll_id: 21312,
     poll_user_id: “8”,
     Fname: “Somchai”,
     Lname: “Choncharleankun”,
@@ -1577,13 +1577,13 @@ EXAMPLE
     poll_place: “KFC in KMUTT”,
     poll_appoint_at: “2022-02-20T13:00:35.1232” ,
     poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
-    participant_min : “2”,
-    participant_max : “5”,
-    isOpen : “True”,
+    participant_min : 2,
+    participant_max : 5,
+    isOpen : True,
     poll_create_at: “2022-02-20T12:00:35.1232”,
    {    Applicant_user_id: “9”,    
-        isAccepted: “True”,
-         applicant_register_at: ““2022-02-20T12:30:35.1232” 
+        isAccepted: True,
+        applicant_register_at: “2022-02-20T12:30:35.1232” 
    }
 }
 ```
@@ -1611,9 +1611,9 @@ REQUEST BODY
 
 EXAMPLE 
 ```
-{ poll_id: “123”,
-   applicant_user_id: “9”,
-   isAccepted: “True”
+{ poll_id: 123,
+  applicant_user_id: 9,
+  isAccepted: True
 }
 ```
 
@@ -1640,7 +1640,7 @@ RESPONSE
 EXAMPLE 
 ```
 { 
-    poll_id: “21312”,
+    poll_id: 21312,
     poll_user_id: “8”,
     Fname: “Somchai”,
     Lname: “Choncharleankun”,
@@ -1648,13 +1648,13 @@ EXAMPLE
     poll_place: “KFC in KMUTT”,
     poll_appoint_at: “2022-02-20T13:00:35.1232” ,
     poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
-    participant_min : “2”,
-    participant_max : “5”,
-    isOpen : “True”,
+    participant_min : 2,
+    participant_max : 5,
+    isOpen : True,
     poll_create_at: “2022-02-20T12:00:35.1232”,
-   {    Applicant_user_id: “9”,    
-        isAccepted: “True”,
-         applicant_register_at: ““2022-02-20T12:30:35.1232” }
+   {    applicant_user_id: “9”,    
+        isAccepted: True,
+        applicant_register_at: “2022-02-20T12:30:35.1232” }
 }
 ```
 
@@ -1678,8 +1678,8 @@ REQUEST BODY
 
 EXAMPLE 
 ```
-{  poll_id: “3463454”,
-   isOpen: “False”
+{  poll_id: 3463454,
+   isOpen: False
 }
 ```
 
@@ -1706,7 +1706,7 @@ RESPONSE
 EXAMPLE 
 ```
 { 
-    poll_id: “21312”,
+    poll_id: 21312,
     poll_user_id: “8”,
     Fname: “Somchai”,
     Lname: “Choncharleankun”,
@@ -1714,13 +1714,13 @@ EXAMPLE
     poll_place: “KFC in KMUTT”,
     poll_appoint_at: “2022-02-20T13:00:35.1232” ,
     poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
-    participant_min : “2”,
-    participant_max : “5”,
-    isOpen : “True”,
+    participant_min : 2,
+    participant_max : 5,
+    isOpen : True,
     poll_create_at: “2022-02-20T12:00:35.1232” ,
     { 
-          applicant_user_id: “6”,
-          isAccepted: “False” 
+          applicant_user_id: 6,
+          isAccepted: False 
     }
 }
 ```
@@ -1748,15 +1748,15 @@ REQUEST BODY
 
 EXAMPLE 
 ```
-{  poll_id: “3463454”,
-   isOpen: “False”,
+{  poll_id: 3463454,
+   isOpen: False,
    {   
-       applicant_user_id: “9”,
-       isAccepted: “True”
+       applicant_user_id: 9,
+       isAccepted: True
    },
   {   
-       applicant_user_id: “10”,
-       isAccepted: “True”
+       applicant_user_id: 10,
+       isAccepted: True
    },
 }
 ```
@@ -1784,7 +1784,7 @@ RESPONSE
 EXAMPLE 
 ```
 { 
-    poll_id: “21312”,
+    poll_id: 21312,
     poll_user_id: “8”,
     Fname: “Somchai”,
     Lname: “Choncharleankun”,
@@ -1792,13 +1792,13 @@ EXAMPLE
     poll_place: “KFC in KMUTT”,
     poll_appoint_at: “2022-02-20T13:00:35.1232” ,
     poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
-    participant_min : “2”,
-    participant_max : “5”,
-    isOpen : “True”,
+    participant_min : 2,
+    participant_max : 5,
+    isOpen : True,
     poll_create_at: “2022-02-20T12:00:35.1232” ,
     { 
-          applicant_user_id: “6”,
-          isAccepted: “False” 
+          applicant_user_id: 6,
+          isAccepted: False 
     }
 }
 ```
@@ -1823,7 +1823,7 @@ REQUEST BODY
 
 EXAMPLE 
 ```
-{  poll_id: “3463454”
+{  poll_id: 3463454
 }
 ```
 
@@ -1849,7 +1849,7 @@ RESPONSE
 EXAMPLE 
 ```
 { 
-    poll_id: “21312”,
+    poll_id: 21312,
     poll_user_id: “8”,
     Fname: “Somchai”,
     Lname: “Choncharleankun”,
@@ -1857,13 +1857,13 @@ EXAMPLE
     poll_place: “KFC in KMUTT”,
     poll_appoint_at: “2022-02-20T13:00:35.1232” ,
     poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
-    participant_min : “2”,
-    participant_max : “5”,
-    isOpen : “True”,
+    participant_min : 2,
+    participant_max : 5,
+    isOpen : True,
     poll_create_at: “2022-02-20T12:00:35.1232” ,
     { 
-          applicant_user_id: “6”,
-          isAccepted: “False” 
+          applicant_user_id: 6,
+          isAccepted: False 
     }
 }
 ```
@@ -1919,7 +1919,7 @@ RESPONSE
 EXAMPLE 
 ```
 { 
-    poll_id: “21312”,
+    poll_id: 21312,
     poll_user_id: “8”,
     Fname: “Somchai”,
     Lname: “Choncharleankun”,
@@ -1927,9 +1927,9 @@ EXAMPLE
     poll_place: “KFC in KMUTT”,
     poll_appoint_at: “2022-02-20T13:00:35.1232” ,
     poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
-    participant_min : “2”,
-    participant_max : “5”,
-    isOpen : “True”,
+    participant_min : 2,
+    participant_max : 5,
+    isOpen : True,
     poll_create_at: “2022-02-20T12:00:35.1232”
 }
 ```
@@ -1955,8 +1955,8 @@ REQUEST BODY
 
 EXAMPLE 
 ```
-{  poll_id: “123”,
-   isAccepted: “False”,
+{  poll_id: 123,
+   isAccepted: False,
    applicant_register_at: “2022-02-20T12:30:35.1232”
 }
 ```
@@ -1982,7 +1982,7 @@ RESPONSE
 EXAMPLE 
 ```
 { 
-    poll_id: “21312”,
+    poll_id: 21312,
     poll_user_id: “8”,
     Fname: “Somchai”,
     Lname: “Choncharleankun”,
@@ -1990,9 +1990,9 @@ EXAMPLE
     poll_place: “KFC in KMUTT”,
     poll_appoint_at: “2022-02-20T13:00:35.1232” ,
     poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
-    participant_min : “2”,
-    participant_max : “5”,
-    isOpen : “True”,
+    participant_min : 2,
+    participant_max : 5,
+    isOpen : True,
     poll_create_at: “2022-02-20T12:00:35.1232”
 }
 ```
