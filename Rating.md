@@ -127,7 +127,7 @@ EXAMPLE
 ```
 { User_id: “2”,
   another_user_id: “1”,
-  status: True”,
+  status: True,
   Fname: “Narongrit”,
   Lname:  “Waraporn”,
   rate_score: 10 }
