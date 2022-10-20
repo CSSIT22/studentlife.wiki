@@ -122,7 +122,7 @@ EXAMPLE
 ```
 { give_to_user_id: “4”,
   heart_create_at: “2022-02-20T13:00:35.1232”,
-  isSkipped: “True”
+  isSkipped: True
 }
 ```
 
@@ -157,50 +157,50 @@ EXAMPLE
   back_Fname: “Chonlatarn”,
   front_Lname: “Waraporn”,
   back_Lname: “Arpnam”,
-  front_age: “20”,
-  back_age: “20”,
+  front_age: 20,
+  back_age: 20,
   front_gender: “male”,
   back_gender: “male”,
   front_faculty: “School of Information Technology”,
   back_faculty: “School of Information Technology”,
   { 
-        front_interest_id: “2”,
+        front_interest_id: 2,
 	front_interest_name: “Animal”
   },
   { 
-        front_interest_id: “3”,
+        front_interest_id: 3,
 	front_interest_name: “Book”
   },
   { 
-        front_interest_id: “5”,
+        front_interest_id: 5,
 	front_interest_name: “Hot Pot”
   },
   { 
-        front_interest_id: “7”,
+        front_interest_id: 7,
 	front_interest_name: “Swim”
   },
   { 
-        front_interest_id: “11”,
+        front_interest_id: 11,
 	front_interest_name: “T-Pop”
   },
   {
-        back_interest_id: “1”,
+        back_interest_id: 1,
         back_interest_name: “Computer”
   },
   {
-        back_interest_id: “2”,
+        back_interest_id: 2,
         back_interest_name: “Animal”
   },
   {
-        back_interest_id: “3”,
+        back_interest_id: 3,
         back_interest_name: “Book”
   },
   {
-        back_interest_id: “4”,
+        back_interest_id: 4,
         back_interest_name: “Food”
   },
   {
-        back_interest_id: “5”,
+        back_interest_id: 5,
         back_interest_name: “Hot Pot”
   }
 }
@@ -231,7 +231,7 @@ EXAMPLE
 ```
 { give_to_user_id: “4”,
   heart_create_at: “2022-02-20T13:00:35.1232”,
-  isSkipped: “False”
+  isSkipped: False
 }
 ```
 
@@ -266,50 +266,50 @@ EXAMPLE
   back_Fname: “Chonlatarn”,
   front_Lname: “Waraporn”,
   back_Lname: “Arpnam”,
-  front_age: “20”,
-  back_age: “20”,
+  front_age: 20,
+  back_age: 20,
   front_gender: “male”,
   back_gender: “male”,
   front_faculty: “School of Information Technology”,
   back_faculty: “School of Information Technology”,
   { 
-        front_interest_id: “2”,
+        front_interest_id: 2,
 	front_interest_name: “Animal”
   },
   { 
-        front_interest_id: “3”,
+        front_interest_id: 3,
 	front_interest_name: “Book”
   },
   { 
-        front_interest_id: “5”,
+        front_interest_id: 5,
 	front_interest_name: “Hot Pot”
   },
   { 
-        front_interest_id: “7”,
+        front_interest_id: 7,
 	front_interest_name: “Swim”
   },
   { 
-        front_interest_id: “11”,
+        front_interest_id: 11,
 	front_interest_name: “T-Pop”
   },
   {
-        back_interest_id: “1”,
+        back_interest_id: 1,
         back_interest_name: “Computer”
   },
   {
-        back_interest_id: “2”,
+        back_interest_id: 2,
         back_interest_name: “Animal”
   },
   {
-        back_interest_id: “3”,
+        back_interest_id: 3,
         back_interest_name: “Book”
   },
   {
-        back_interest_id: “4”,
+        back_interest_id: 4,
         back_interest_name: “Food”
   },
   {
-        back_interest_id: “5”,
+        back_interest_id: 5,
         back_interest_name: “Hot Pot”
   }
 }
