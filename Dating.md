@@ -671,8 +671,8 @@ RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | user_id | String | User id |
-| age_min | String | Minimum age preference |
-| age_max | Boolean | Maximum age preference |
+| age_min | int | Minimum age preference |
+| age_max | int | Maximum age preference |
 | gender_pref | String | Gender preference |
 | useAge | Boolean | Determine whether you want to use age preference |
 | faculty_pref | String[] | Faculty preference |
@@ -680,8 +680,8 @@ RESPONSE
 EXAMPLE 
 ```
 { User_id: “2”,
-  age_min: “19”,
-  age_max : “30”,
+  age_min: 19,
+  age_max : 30,
   gender_pref : “m”,
   useAge: True,
   { faculty_pref: “School of Information Technology” }
@@ -702,8 +702,8 @@ Submit dating option
 REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
-| age_min | String | Minimum age preference |
-| age_max | Boolean | Maximum age preference |
+| age_min | int | Minimum age preference |
+| age_max | int | Maximum age preference |
 | gender_pref | String | Gender preference |
 | useAge | Boolean | Determine whether you want to use age preference |
 | faculty_pref | String[] | Faculty preference |
@@ -711,8 +711,8 @@ REQUEST BODY
 
 EXAMPLE
 ```
-{ age_min: “19”,
-  age_max : “30”,
+{ age_min: 19,
+  age_max : 30,
   gender_pref : “m”,
   useAge: True,
   faculty_pref: “School of Information Technology”,
@@ -752,16 +752,16 @@ Updates dating options in the dating option page
 REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
-| age_min | String | Minimum age preference |
-| age_max | Boolean | Maximum age preference |
+| age_min | int | Minimum age preference |
+| age_max | int | Maximum age preference |
 | gender_pref | String | Gender preference |
 | useAge | Boolean | Determine whether you want to use age preference |
 | faculty_pref | String[] | Faculty preference |
 
 EXAMPLE
 ```
-{ age_min: “19”,
-  age_max : “30”,
+{ age_min: 19,
+  age_max : 30,
   gender_pref : “m”,
   useAge: True,
   faculty_pref: “School of Information Technology”
@@ -906,16 +906,16 @@ Sets tags of interest for the first time
 REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
-| interest_id | String[] | The user chose 5 tags of interest |
+| interest_id | Int[] | The user chose 5 tags of interest |
 
 EXAMPLE 
 ```
 {  
-  { interest_id: “1” },
-  { interest_id: “2” },
-  { interest_id: “3” },
-  { interest_id: “4” },
-  { interest_id: “5” }
+  { interest_id: 1 },
+  { interest_id: 2 },
+  { interest_id: 3 },
+  { interest_id: 4 },
+  { interest_id: 5 }
 }
 ```
 
@@ -1016,16 +1016,16 @@ Updates tags of interest
 REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
-| interest_id | String[] | The user chose 5 tags of interest |
+| interest_id | Int[] | The user chose 5 tags of interest |
 
 EXAMPLE 
 ```
 {  
-  { interest_id: “1” },
-  { interest_id: “2” },
-  { interest_id: “3” },
-  { interest_id: “4” },
-  { interest_id: “5” }
+  { interest_id: 1 },
+  { interest_id: 2 },
+  { interest_id: 3 },
+  { interest_id: 4 },
+  { interest_id: 5 }
 }
 ```
 
@@ -1125,13 +1125,13 @@ Search a word for the interest tag
 REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
-| interest_id | String[] | The user chose 5 tags of interest |
+| interest_id | Int[] | The user chose 5 tags of interest |
 
 EXAMPLE 
 ```
 {  
-  { interest_id: “1” },
-  { interest_id: “9” }
+  { interest_id: 1 },
+  { interest_id: 9 }
 }
 ```
 
@@ -1389,7 +1389,7 @@ RESPONSE
 | participant_max | Int | Maximum participant required to join the activity
 | isOpen | Boolean | Determine if the poll is opened or not |
 | poll_create_at | DateTime | The date and time that this poll is created |
-| applicant_user_id | Int[] | Applicant user id |
+| applicant_user_id | String[]| Applicant user id |
 | isAccepted | Boolean[] | Determine whether the user has been accepted to the activity or not |
 
 EXAMPLE 
@@ -1408,7 +1408,7 @@ EXAMPLE
     isOpen : True
     poll_create_at: “2022-02-20T12:00:35.1232” ,
     { 
-          applicant_user_id: 6,
+          applicant_user_id: "6",
           isAccepted: False 
     }
 }
@@ -1581,7 +1581,7 @@ EXAMPLE
     participant_max : 5,
     isOpen : True,
     poll_create_at: “2022-02-20T12:00:35.1232”,
-   {    Applicant_user_id: “9”,    
+   {    applicant_user_id: “9”,    
         isAccepted: True,
         applicant_register_at: “2022-02-20T12:30:35.1232” 
    }
@@ -1606,13 +1606,13 @@ REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | poll_id | Int | Poll id |
-| applicant_user_id | Int | Applicant User Id
+| applicant_user_id | String[] | Applicant User Id
 | isAccepted | Boolean | Determine whether the applicant has been accepted to the activity or not |
 
 EXAMPLE 
 ```
 { poll_id: 123,
-  applicant_user_id: 9,
+  applicant_user_id: "9",
   isAccepted: True
 }
 ```
@@ -1700,7 +1700,7 @@ RESPONSE
 | participant_max | Int | Maximum participant required to join the activity
 | isOpen | Boolean | Determine if the poll is opened or not |
 | poll_create_at | DateTime | The date and time that this poll is created |
-| applicant_user_id | Int[] | Applicant user id |
+| applicant_user_id | String[] | Applicant user id |
 | isAccepted | Boolean[] | Determine whether the user has been accepted to the activity or not |
 
 EXAMPLE 
@@ -1719,7 +1719,7 @@ EXAMPLE
     isOpen : True,
     poll_create_at: “2022-02-20T12:00:35.1232” ,
     { 
-          applicant_user_id: 6,
+          applicant_user_id: "6",
           isAccepted: False 
     }
 }
@@ -1742,7 +1742,7 @@ REQUEST BODY
 |----------|:-------------:|------:|
 | poll_id | Int | your poll id |
 | isOpen | Boolean | Determine if the poll is currently opened |
-| applicant_user_id | Int[] | Applicant User Id
+| applicant_user_id | String[] | Applicant User Id
 | isAccepted | Boolean[] | Determine whether the applicant has been accepted to the activity or not |
 
 
@@ -1751,11 +1751,11 @@ EXAMPLE
 {  poll_id: 3463454,
    isOpen: False,
    {   
-       applicant_user_id: 9,
+       applicant_user_id: "9",
        isAccepted: True
    },
   {   
-       applicant_user_id: 10,
+       applicant_user_id: "10",
        isAccepted: True
    },
 }
@@ -1778,7 +1778,7 @@ RESPONSE
 | participant_max | Int | Maximum participant required to join the activity
 | isOpen | Boolean | Determine if the poll is opened or not |
 | poll_create_at | DateTime | The date and time that this poll is created |
-| applicant_user_id | Int[] | Applicant user id |
+| applicant_user_id | String[] | Applicant user id |
 | isAccepted | Boolean[] | Determine whether the user has been accepted to the activity or not |
 
 EXAMPLE 
@@ -1797,7 +1797,7 @@ EXAMPLE
     isOpen : True,
     poll_create_at: “2022-02-20T12:00:35.1232” ,
     { 
-          applicant_user_id: 6,
+          applicant_user_id: "6",
           isAccepted: False 
     }
 }
@@ -1843,7 +1843,7 @@ RESPONSE
 | participant_max | Int | Maximum participant required to join the activity
 | isOpen | Boolean | Determine if the poll is opened or not |
 | poll_create_at | DateTime | The date and time that this poll is created |
-| applicant_user_id | Int[] | Applicant user id |
+| applicant_user_id | String[] | Applicant user id |
 | isAccepted | Boolean[] | Determine whether the user has been accepted to the activity or not |
 
 EXAMPLE 
@@ -1862,7 +1862,7 @@ EXAMPLE
     isOpen : True,
     poll_create_at: “2022-02-20T12:00:35.1232” ,
     { 
-          applicant_user_id: 6,
+          applicant_user_id: "6",
           isAccepted: False 
     }
 }
@@ -1894,7 +1894,15 @@ REQUEST BODY
 
 EXAMPLE 
 ```
-{  interest_id: “16”
+{  
+   poll_header: “Let’s eat lunch together”,
+   poll_place: “KFC in KMUTT”,
+   poll_appoint_at: “2022-02-20T13:00:35.1232” ,
+   poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
+   participant_min : 2,
+   participant_max : 5,
+   isOpen : True,
+   poll_create_at: “2022-02-20T12:00:35.1232”
 }
 ```
 
