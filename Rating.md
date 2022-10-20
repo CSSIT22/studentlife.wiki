@@ -16,8 +16,8 @@ REQUEST BODY
 
 EXAMPLE
 ```
-{ Another_user_id: “1”,
-  Status: “true” }
+{ another_user_id: “1”,
+  status: True }
 ```
 
 
@@ -35,11 +35,11 @@ RESPONSE
 EXAMPLE 
 ```
 { User_id: “2”,
-  Another_user_id: “1”,
-  Status: “true”,
+  another_user_id: “1”,
+  status: True,
   Fname: “Narongrit”,
   Lname: “Waraporn”,
-  Rate_score: “10” }
+  rate_score: 10 }
 ```
 
 #### fail
@@ -63,7 +63,7 @@ REQUEST BODY
 EXAMPLE 
 ```
 {  rate_for_user_id: “1”,
-   rate_score : “10” }
+   rate_score : 10 }
 ```
 
 
@@ -81,11 +81,11 @@ RESPONSE
 EXAMPLE 
 ```
 { User_id: “2”,
-  Another_user_id: “1”,
-  Status: “true”,
+  another_user_id: “1”,
+  status: True,
   Fname: “Narongrit”,
   Lname:  “Waraporn”,
-  Rate_score: “10” }
+  rate_score: 10 }
 ```
 
 #### fail
@@ -109,7 +109,7 @@ REQUEST BODY
 EXAMPLE 
 ```
 {  rate_for_user_id: “1”,
-   rate_score : “10” }
+   rate_score : 10 }
 ```
 
 #### success
@@ -126,11 +126,11 @@ RESPONSE
 EXAMPLE 
 ```
 { User_id: “2”,
-  Another_user_id: “1”,
-  Status: “true”,
+  another_user_id: “1”,
+  status: True”,
   Fname: “Narongrit”,
   Lname:  “Waraporn”,
-  Rate_score: “10” }
+  rate_score: 10 }
 ```
 
 #### fail
@@ -154,7 +154,7 @@ REQUEST BODY
 EXAMPLE 
 ```
 {  rate_for_user_id: “1”,
-   rate_score : “10” }
+   rate_score : 10 }
 ```
 
 #### success
@@ -171,11 +171,11 @@ RESPONSE
 EXAMPLE 
 ```
 { User_id: “2”,
-  Another_user_id: “1”,
-  Status: “true”,
+  another_user_id: “1”,
+  status: True,
   Fname: “Narongrit”,
   Lname: “Waraporn”,
-  Rate_score: “10” }
+  rate_score: 10 }
 ```
 
 #### fail
@@ -198,8 +198,8 @@ REQUEST BODY
 
 EXAMPLE 
 ```
-{ Another_user_id: “1”,
-  Status: “true” }
+{ another_user_id: “1”,
+  status: True }
 ```
 
 #### success
@@ -216,11 +216,11 @@ RESPONSE
 EXAMPLE 
 ```
 { User_id: “2”,
-  Another_user_id: “1”,
-  Status: “true”,
+  another_user_id: “1”,
+  status: True,
   Fname: “Narongrit”,
   Lname: “Waraporn”,
-  Rate_score: “10” }
+  rate_score: 10 }
 ```
 
 #### fail
