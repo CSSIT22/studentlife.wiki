@@ -51,6 +51,13 @@ erDiagram
     DateTime date  
   }
 
+
+  Report {
+    Int limit
+    String reason
+    DateTime date  
+  }
+
     User_profile o{--|| Major : "studentMajor"
     Detail o|--|| User_profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -59,4 +66,6 @@ erDiagram
     Follow o{--|| User_profile : "following"
     Friend o{--|| User_profile : "friends"
     Friend o{--|| User_profile : "friendsWith"
+    Report o{--|| User_profile : "reporter"
+    Report o{--|| User_profile : "reporting"
  ```
