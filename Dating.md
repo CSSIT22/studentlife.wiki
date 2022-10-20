@@ -51,7 +51,7 @@ EXAMPLE
   front_Lname: “Waraporn”,
   back_Lname: “Arpnam”,
   front_age: 20,
-  back_age: 14,
+  back_age: 20,
   front_gender: “male”,
   back_gender: “male”,
   front_faculty: “School of Information Technology”,
@@ -671,8 +671,8 @@ RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | user_id | String | User id |
-| age_min | int | Minimum age preference |
-| age_max | int | Maximum age preference |
+| age_min | Int | Minimum age preference |
+| age_max | Int | Maximum age preference |
 | gender_pref | String | Gender preference |
 | useAge | Boolean | Determine whether you want to use age preference |
 | faculty_pref | String[] | Faculty preference |
@@ -702,8 +702,8 @@ Submit dating option
 REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
-| age_min | int | Minimum age preference |
-| age_max | int | Maximum age preference |
+| age_min | Int | Minimum age preference |
+| age_max | Int | Maximum age preference |
 | gender_pref | String | Gender preference |
 | useAge | Boolean | Determine whether you want to use age preference |
 | faculty_pref | String[] | Faculty preference |
@@ -752,8 +752,8 @@ Updates dating options in the dating option page
 REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
-| age_min | int | Minimum age preference |
-| age_max | int | Maximum age preference |
+| age_min | Int | Minimum age preference |
+| age_max | Int | Maximum age preference |
 | gender_pref | String | Gender preference |
 | useAge | Boolean | Determine whether you want to use age preference |
 | faculty_pref | String[] | Faculty preference |
@@ -800,7 +800,7 @@ EXAMPLE
   front_Lname: “Waraporn”,
   back_Lname: “Arpnam”,
   front_age: 20,
-  back_age: 14,
+  back_age: 20,
   front_gender: “male”,
   back_gender: “male”,
   front_faculty: “School of Information Technology”,
@@ -951,7 +951,7 @@ EXAMPLE
   front_Lname: “Waraporn”,
   back_Lname: “Arpnam”,
   front_age: 20,
-  back_age: 14,
+  back_age: 20,
   front_gender: “male”,
   back_gender: “male”,
   front_faculty: “School of Information Technology”,
@@ -1061,7 +1061,7 @@ EXAMPLE
   front_Lname: “Waraporn”,
   back_Lname: “Arpnam”,
   front_age: 20,
-  back_age: 14,
+  back_age: 20,
   front_gender: “male”,
   back_gender: “male”,
   front_faculty: “School of Information Technology”,
@@ -1250,7 +1250,7 @@ EXAMPLE
   front_Lname: “Waraporn”,
   back_Lname: “Arpnam”,
   front_age: 20,
-  back_age: 14,
+  back_age: 20,
   front_gender: “male”,
   back_gender: “male”,
   front_faculty: “School of Information Technology”,
