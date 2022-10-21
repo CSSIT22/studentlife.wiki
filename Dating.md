@@ -1352,8 +1352,8 @@ EXAMPLE
     poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
     participant_min : 2,
     participant_max : 5,
-    isOpen : True
-    poll_create_at: “2022-02-20T12:00:35.1232” ,
+    isOpen : True,
+    poll_create_at: “2022-02-20T12:00:35.1232”
 }
 ```
 
@@ -1405,7 +1405,7 @@ EXAMPLE
     poll_text: “Let’s eat Pad Thai together. I’m very hungry now !”,
     participant_min : 2,
     participant_max : 5,
-    isOpen : True
+    isOpen : True,
     poll_create_at: “2022-02-20T12:00:35.1232” ,
     { 
           applicant_user_id: "6",
