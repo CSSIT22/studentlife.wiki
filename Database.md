@@ -58,6 +58,24 @@ erDiagram
     DateTime date  
   }
 
+
+  Block_Friend {
+    Boolean status  
+  }
+
+
+  EXP {
+    Int currentXP
+    Int level  
+  }
+
+
+  Action_to_XP {
+    String actionType
+    Int actionXp
+    DateTime date  
+  }
+
     User_profile o{--|| Major : "studentMajor"
     Detail o|--|| User_profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -68,4 +86,8 @@ erDiagram
     Friend o{--|| User_profile : "friendsWith"
     Report o{--|| User_profile : "reporter"
     Report o{--|| User_profile : "reporting"
+    Block_Friend o{--|| User_profile : "blocker"
+    Block_Friend o{--|| User_profile : "blocking"
+    EXP o|--|| User_profile : "student"
+    Action_to_XP o|--|| EXP : "xpGain"
  ```
