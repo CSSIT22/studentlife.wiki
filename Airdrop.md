@@ -23,7 +23,8 @@ Reference from multer libary [Link](https://github.com/expressjs/multer#api)
 |path|String|The full path to the uploaded file	DiskStorage
 |buffer|String|A Buffer of the entire file	MemoryStorage
 |sendtype|String| Type of target that user send to
-|sendto|Object [ ]| ID object array of receiver
+|sendto|Object [ ]| ID object array of receiver in any type
+|targetid|String| Target ID of receiver in any type
 |description|String| Description of the file
 |uploadAt|DateTime| Upload time (YYYY-MM-DD HH:mm:ss)
 |expireDateTime|DateTime| The expired time of the file (YYYY-MM-DD HH:mm:ss)
@@ -43,10 +44,10 @@ Example
       "sendtype":"friend",
       "sendto":[
          {
-            "friendid":"234"
+            "targetid":"234"
          },
          {
-            "friendid":"112"
+            "targetid":"112"
          }
       ],
       "description":"myfile",
