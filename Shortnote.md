@@ -15,8 +15,6 @@ RESPONSE
 | sn | { id:String, topic:String, course:String, owner:String, createAt:dateTime, isPublic:boolean }[] | shortnote's detail |
 | rsn | { id:String, topic:String, course:String, owner:String, createAt:dateTime, isPublic:boolean }[] | recent shortnote's detail |
 
-
-
 EXAMPLE
 ```
 {
@@ -276,6 +274,7 @@ REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | id | String | library's id |
+
 EXAMPLE
 ```
 {
@@ -308,6 +307,7 @@ REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | id | String | library's id |
+
 EXAMPLE
 ```
 {
@@ -350,6 +350,7 @@ REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | desc | String | description |
+
 EXAMPLE
 ```
 {
@@ -366,6 +367,7 @@ RESPONSE
 | owner | String | comment's owner |
 | cm_of_sn | int | comment's th|
 | createAt | dateTime | comment's created time|
+
 EXAMPLE
 ```
 {
@@ -396,6 +398,7 @@ REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | id | String | comment's id |
+
 EXAMPLE
 ```
 {
