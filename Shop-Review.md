@@ -146,15 +146,7 @@ Review_ID = "1"
 ```
 #### success ####
 RESPONSE
-| Parameter | Type | Description |
-|----------|:-------------:|------:|
-| ?? | ?? | ?? |
-
-EXAMPLE
-```
-{
-}
-```
+`204` (deleted successfully)
 #### fail
 `400` (error to delete review)
 
@@ -297,94 +289,81 @@ Amount_Review = "15"
 `400' ( error to get restaurant attribute)
 
 ***
-### Comment on the review   ###
-write comments on the review.
 
-####  URL #### 
-`POST /type`
+### Edit Comment on the review ###
+edit comments on the review.
+
+#### URL #### 
+`put /comment`
 
 ####  REQUEST BODY #### 
 REQUEST BODY
 
-| Parameter	    |      Type     | Description |
+| Parameter | Type | Description |
 | ------------- | ------------- |-------------|
-| Review_ID     | int       | review's id|
-| Comment_ID    | int       | comment's id  |
-| User_ID       | String        | user' id who write on review   |
-| commentText   | String     | comment on reveiw |
-| commentDate   | Datetime      | date comment|
+| Review_ID | int | review's id |
+| Comment_ID | int | comment's id |
+| User_ID | String | user' id who write on review |
+| CommentText | String | comment on review |
+| CommentDate | Datetime | date comment (YYYY-MM-DD HH:mm:ss) |
 
 EXAMPLE 
 ```
-
 {
- review_ID : "d784129589"
- comment_ID: "c3d321d32s23"
- user_ID : "j312513d12" 
- commentText:"This is good reveiw, it's help me a lot"
- commentDate:"10-6-22"
+ Review_ID : "4"
+ Comment_ID: "3"
+ User_ID : "05" 
+ CommentText:"This is good review, it's help me a lot"
+ CommentDate:"2022-04-15 17:20:46"
 }
-
 ```
-#### success
-
+#### success ####
 RESPONSE
-
-| Parameter	    |      Type     | Description |
+| Parameter |      Type     | Description |
 | ------------- | ------------- |-------------|
-| Review_ID     | int       | review's id|
-| Comment_ID    | int       | comment's id  |
-| User_ID       | String        | user' id write on review   |
-| commentText   | String     | comment on reveiw |
-| commentDate   | Datetime      | date comment|
-| amountLike    | int           | number of user like comment|
+| Review_ID | int | review's id |
+| Comment_ID | int | comment's id |
+| User_ID | String | user' id write on review |
+| commentText | String | comment on review |
+| commentDate | Datetime | date comment |
+| amountLike | int | number of user like comment |
 
 EXAMPLE
-
 ```
-
 {
- review_ID : "d784129589",
- comment_ID: "c3d321d32s23",
- user_ID : "j312513d12" ,
- commentText:"This is good reveiw, it's help me a lot",
- commentDate:"10-6-22",
+ review_ID : "4",
+ comment_ID: "3",
+ user_ID : "06" ,
+ commentText:"This is good review, it's help me a lot",
+ commentDate:"2022-04-15 17:20:46",
  amountlike : "20"
-
 }
-
 ```
  
-#### fail 
-`400 ` fail
+#### fail ####
+`400` (error to edit comment)
+
 ***
 
-### Delete comment on the review   ###
+### Delete comment on the review ###
 delete comment by comment_ID
 
 #### URL ####
-
-`DELETE /:id`
-
+`delete /id`
 #### REQUEST BODY ####
 REQUEST BODY
-
-
-| Parameter	    |      Type     | Description |
+| Parameter | Type | Description |
 | ------------- | ------------- |-------------| 
-| comment_ID    | int           | comment's id|
+| comment_ID | int | comment's id|
 
 EXAMPLE
-
 ```
-
 {
- comment_ID: "c3d321d32s23",
+ comment_ID: "2",
 }
-
 ```
-#### success
-`200 ` ok
-#### fail
-`200 ` bad request
+#### success ####
+`204` (deleted successfully)
+#### fail ####
+`400` (error to delete comment)
 ***
