@@ -419,6 +419,7 @@ RESPONSE
 |brandname| String| Name of the product brand
 |views| Bigint| The number of times this product was veiwed
 |images| Array of String| An array which stores the path of images of a product
+
 Example
 ```
    {
@@ -439,9 +440,42 @@ Example
 #### Fail
 `011` Product does not exist
 
+***
+
+### Get Orders of product
+Get orders the product has been in
+
+#### URL
+`GET /ordersOfProduct`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|productId|int| id of the product
+
+Example
+```
+   {
+      "productId":"201"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|orders| Array of Int| An array of orderId
+
+Example
+```
+   {
+      "orders":"[884,557,223]"
+   }
+```
+#### Fail
+`011` Product does not exist
+
 # Methods to write about
 Product
-Get all the orders (returns a list of orderid) the product has been in
 Get n number of products (return productId [])
 Get all products
 
