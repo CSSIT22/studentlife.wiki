@@ -22,6 +22,7 @@ History_ID| String| User's History link
 </body>
 </html>
 Example
+
 ```
 
 {
@@ -37,7 +38,6 @@ History_ID:"3"
 ```
 #### success
 Example
-```
 {
 SALink_ID:"1"
 User_ID:"2"
