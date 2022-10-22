@@ -87,8 +87,9 @@ RESPONSE
 |user_id|String|user_id
 |another_user_id|int|another user_id
 |status|boolean|block status to another_user_id
-EXAMPLE
+
 ```
+EXAMPLE
 { user_id : "1",
   another_user_id : "02"
   status : 'true'}
