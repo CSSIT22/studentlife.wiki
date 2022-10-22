@@ -136,54 +136,6 @@ Example
 `003` One or More Products do not exist
 `005` No product provided
 
-### Get order information
-Get the details of an order by orderId
-
-#### URL
-`GET /orderDetails`
-
-#### Request Body 
-| Parameter | Type | Description |
-|----------|:-------------:|:------|
-|orderId|int| The order id of an order
-
-Example
-```
-   {
-      "orderId":"447"
-   }
-```
-#### Success
-RESPONSE
-| Parameter | Type | Description |
-|----------|:-------------:|:------|
-|orderId|int| The order id of an order
-| userId | String | the id of the user who did this order
-| couponCode | String | the code of the coupon used in this order (if any)
-| totalPrice | Decimal | the total priceof the order
-| totalDeliveryFees | Decimal | the total delivery fees of all products in the order
-| orderPlaceOn | DateTime | When the order was placed
-| orderStatus | String | the current status of the order
-| shippingAddress| String | the address where the order is shipped
-| tranasactionId | int | the id of the transaction (use to find payment info)  
-
-Example
-```
-   {
-      "orderId":"447",
-      "userId": "d44ef",
-      "couponCode":"off40",
-      "totalPrice": "450.32",
-      "totalDeliveryFees":"40.00",
-      "orderPlaceOn": "04-08-2023 13:44",
-      "orderStatus":"Out for Delivery",
-      "shippingAddress": "43 Street Silom House 4553 Silom Bangkok Thailand",
-      "transactionId": "5778",
-   }
-```
-#### Fail
-`006` Order Does not exist
-
 ### Get total delivery fees of products
 Get the total delivery fees of all the provided products
 
@@ -217,15 +169,124 @@ Example
 `003` One or More Products do not exist
 `005` No product provided
 
+### Get order information
+Get the details of an order by orderId
+
+#### URL
+`GET /orderDetails`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|orderId|int| The order id of an order
+
+Example
+```
+   {
+      "orderId":"447"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|orderId|int| The order id of an order
+| userId | String | the id of the user who did this order
+| couponCode | String | the code of the coupon used in this order (if any)
+| totalPrice | Decimal | the total priceof the order
+| totalDeliveryFees | Decimal | the total delivery fees of all products in the order
+| orderPlaceOn | DateTime | When the order was placed
+| orderStatus | String | the current status of the order
+| shippingAddress| String | the address where the order is shipped
+| tranasactionId | int | the id of the transaction (use to find payment info)  
+| products| 2d array of int | a 2d array which contains products and their corresponding quantity
+
+Example
+```
+   {
+      "orderId":"447",
+      "userId": "d44ef",
+      "couponCode":"off40",
+      "totalPrice": "450.32",
+      "totalDeliveryFees":"40.00",
+      "orderPlaceOn": "04-08-2023 13:44",
+      "orderStatus":"Out for Delivery",
+      "shippingAddress": "43 Street Silom House 4553 Silom Bangkok Thailand",
+      "transactionId": "5778",
+      "products": "[[44,3], [678, 1]]"
+   }
+```
+#### Fail
+`006` Order Does not exist
+
+### Get orders of a user
+Get all the orders a user has made
+
+#### URL
+`GET /ordersOfUser`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|userId|String| id of the user
+
+Example
+```
+   {
+      "userId":"e558"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|orders| Array of int| An array of orderIds under UserId
+* Return Empty Array if user has made no orders
+
+Example
+```
+   {
+      "orders":"[445, 587, 154, 4848]"
+   }
+```
+#### Fail
+`007` User does not exist
+
+### Get user of the order
+Get the userid of the given orderId
+
+#### URL
+`GET /userOfOrder`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|orderId|int| id of the order
+
+Example
+```
+   {
+      "orderId":"201"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|userId| String | Id of the user which has made the order
+
+Example
+```
+   {
+      "uderId":"f4478"
+   }
+```
+#### Fail
+`008` Order does not exist
+
 # Methods to write about
-Order
-Get all the orders (returns a list of order id) under a user.
-Get all the products in an order by using order id
-Get the userId of an order by using order id
-Get the coupon used in an order by using order id
 Review
 Get review information by using review id
-Get all the reviews of a user id 
 Get all the reviews of a product
 Product
 Get product information by using product id
