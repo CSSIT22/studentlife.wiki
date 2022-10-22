@@ -1,18 +1,22 @@
-# Shortlink 
+# Using for Link's module
+**this path goes under /link/*****
+### Savelink
+user can add link that they  want to collect in Savelink
+#### URL
+`POST /type`
+#### REQUEST BODY
 <html>
 <body>
 <!--StartFragment-->
 
 Parameter | Type | Description
 -- | -- | --
-Shop_ID | int | Shop_ID
-Restaurant_ID | int | Restaurant_ID
-User_ID | String | User_ID
-Review_ID | int | Review_ID
-ReviewDate | DateTime | Post time (YYYY-MM-DD HH:mm:ss)
-ReviewText | String | Text of review
-ReviewImage | Bytea | Image with review
-Amount_Rate | int | Amout of rate
+SALink_ID| int | Savelink_ID
+User_ID| String | User_ID
+SALink_Title| String | Save link Title
+SALink_URL| String | Save link URL
+SALink_image | Bytes | Save link image
+SALink_Addtime| Datetime| link Addtime (YYYY-MM-DD HH:mm:ss)
 
 <!--EndFragment-->
 </body>
