@@ -1,5 +1,8 @@
 # Shop Module API
 # Not Complete
+###ToDo
+Implement Methods
+Ask more about image path
 **this path goes under /shop/*****
 
 ***
@@ -302,37 +305,49 @@ Example
 
 ***
 
-### Get user of the order
-Get the userid of the given orderId
+### Get review infromation
+Get the details of a review by using reviewId
 
 #### URL
-`GET /userOfOrder`
+`GET /reviewDetails`
 
 #### Request Body 
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
-|orderId|int| id of the order
+|reviewId|int| id of the review
 
 Example
 ```
    {
-      "orderId":"201"
+      "reviewId":"201"
    }
 ```
 #### Success
 RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
-|userId| String | Id of the user which has made the order
+|reviewId| int | Id of the review
+|productId| int | Id of the product of this review
+|reviewTitle| String | Title of the review
+|reviewDescription| String| User's experience of the product
+|dateReview| DateTime | When the review was posted
+|imagePath| String| Location of the image posted in review (if any)
+|userId| String| Id of the user who made the review 
 
 Example
 ```
    {
-      "uderId":"f4478"
+      "reviewId":"789",
+      "productId":"887",
+      "reviewTitle":"The best watch I have bought",
+      "reviewDescription":"This is one of the best watches I have bought in my whole life",
+      "dateReview":"04-08-2023 13:44",
+      "imagePath":"/res/review/6553_99_8.png",
+      "userId":"s789",
    }
 ```
 #### Fail
-`008` Order does not exist
+`009` Review does not exist
 # Methods to write about
 Review
 Get review information by using review id
