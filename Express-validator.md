@@ -1,5 +1,7 @@
 # express-validator
 [![npm version](https://img.shields.io/npm/v/express-validator.svg)](https://www.npmjs.com/package/express-validator) [![Made With Love](https://img.shields.io/badge/Made%20With-Love-orange.svg)](https://github.com/chetanraj/awesome-github-badges)
+<br>
+
 express-validator is a set of express.js middlewares that wraps validator.js validator and sanitizer functions.
 ## Table of Content
 - [Installation](#installation)
