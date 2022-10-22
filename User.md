@@ -95,3 +95,40 @@ EXAMPLE
 ```
 #### fail ####
 `400` (Failed create review)
+
+# Follow
+#### URL ###
+`Put /follow`
+
+#### REQUEST BODY ####
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|user_id|String|user_id
+|another_user_id|int|another user_id
+|status|boolean|block status to another_user_id
+|date|date/time|date and time when user_id and another_user_id been in friend list (DD-MM-YY / HH:MM:SS)
+
+EXAMPLE
+```
+{ user_id : "1",
+  another_user_id : "02"
+  status : 'false'
+  date : 01-01-2023 18:02:59 }
+```
+#### success ####
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|user_id|String|user_id
+|another_user_id|int|another user_id
+|status|boolean|block status to another_user_id
+|date|date/time|date and time when user_id and another_user_id been in friend list (DD-MM-YY  HH:MM:SS)
+EXAMPLE
+```
+{ user_id : "1",
+  another_user_id : "02"
+  status : 'true'
+  date : 01-01-2023 18:02:59}
+```
+#### fail ####
+`400` (Failed create review)
