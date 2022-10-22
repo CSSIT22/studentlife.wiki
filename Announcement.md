@@ -25,13 +25,14 @@ EXAMPLE
 ``` 
 { “filterType”:"year",
 “filterValue”:"1",
+target: [
 {“userId”: “14342”},
 {“userId”: “32413”},
 {“userId”: “12341”},
 {“userId”: “12141”},
 {“userId”: “12941”},
 {“userId”: “13341”},
-{“userId”: “12351”},
+{“userId”: “12351”},... ]
 } 
 ```
 #### fail
@@ -62,14 +63,14 @@ RESPONSE
 
 EXAMPLE 
 ``` 
-{ 
+{ approval: [
 {“userId”: “14342”},
 {“userId”: “32413”},
 {“userId”: “12341”},
 {“userId”: “12141”},
 {“userId”: “12941”},
 {“userId”: “13341”},
-{“userId”: “12351”}
+{“userId”: “12351”},...]
 }
 ```
 #### fail
@@ -388,8 +389,7 @@ addLanguage: [
 { “languageId”: 02 ,
 “topic”: "ยินดีตอนรับสู่กิจกรรม  HELLO WORLD",
 “detail”: "กิจกรรม HELLO WORLD เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-},...
-]
+},... ]
 }
 ```
 
@@ -426,8 +426,7 @@ addLanguage: [
 { “languageId”: 02 ,
 “topic”: "ยินดีตอนรับสู่กิจกรรม  HELLO WORLD",
 “detail”: "กิจกรรม HELLO WORLD เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-},...
-]
+},... ]
 }
 ```
 
@@ -660,8 +659,7 @@ addLanguage: [
 { “languageId”: 02 ,
 “topic”: "ยินดีตอนรับสู่กิจกรรม  SIT-Esport",
 “detail”: "กิจกรรม SIT-Esport เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-},...
-]
+},... ]
 }
 ```
 
@@ -695,8 +693,7 @@ addLanguage: [
 { “languageId”: 02 ,
 “topic”: "ยินดีตอนรับสู่กิจกรรม  SIT-Esport",
 “detail”: "กิจกรรม SIT-Esport เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-},...
-]
+},... ]
 }
 ```
 
