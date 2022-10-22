@@ -9,7 +9,7 @@ Please put API Doc here!
 
 # Edit Detail
 #### URL ###
-`Put /review`
+`Put /editDetail`
 
 #### REQUEST BODY ####
 | Parameter | Type | Description |
