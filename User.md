@@ -62,3 +62,36 @@ EXAMPLE
 `400` (Failed create review)
 
 ***
+
+# Block
+#### URL ###
+`Put /block`
+
+#### REQUEST BODY ####
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|user_id|String|user_id
+|another_user_id|int|another user_id
+|status|boolean|block status to anotherID
+
+EXAMPLE
+```
+{ user_id : "1",
+  another_user_id : "02"
+  status : 'false'}
+```
+#### success ####
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|user_id|String|user_id
+|another_user_id|int|another user_id
+|status|boolean|block status to another_user_id
+EXAMPLE
+```
+{ user_id : "1",
+  another_user_id : "02"
+  status : 'true'}
+```
+#### fail ####
+`400` (Failed create review)
