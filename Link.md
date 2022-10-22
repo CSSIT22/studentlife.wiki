@@ -4,7 +4,7 @@
 user can add link that they want to collect in Savelink
 #### URL
 `POST /savelink`
-#### REQUEST BODY
+#### Request 
 <html>
 <body>
 <!--StartFragment-->
@@ -34,7 +34,7 @@ SALink_Addtime:"2022-10-18"
 History_ID:"3"
 }
 ```
-#### success
+#### Success 
 Example
 ```
 {
