@@ -348,14 +348,99 @@ Example
 ```
 #### Fail
 `009` Review does not exist
+
+***
+
+### Get reviews of product
+Get all the reviewId's of a product
+
+#### URL
+`GET /productReviews`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|productId|int| id of the product
+
+Example
+```
+   {
+      "productId":"201"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|reviews| Array of Int| An array which stores the reviewIds
+* Returns empty array if product has no reviews
+
+Example
+```
+   {
+      "reviews":"[789, 441, 258]",
+   }
+```
+#### Fail
+`010` Product does not exist
+
+***
+
+### Get product infromation
+Get the details of a product by using productId
+
+#### URL
+`GET /productDetails`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|productId|int| id of the product
+
+Example
+```
+   {
+      "productId":"201"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|productId| int | Id of the product
+|stock| int | The quantity of product available in stock
+|productDescription| String| Details of the product
+|name| String | Name of the product
+|color| String| Color of the product (if any)
+|Size| String| Size of product (if any)
+|price| decimal| Price of the product
+|deliveryFees| decimal | Price of delivery of the product
+|contactId| int| Id of the contact (seller)
+|brandname| String| Name of the product brand
+|views| Bigint| The number of times this product was veiwed
+|images| Array of String| An array which stores the path of images of a product
+Example
+```
+   {
+      "productId":"887",
+      "stock":"7000",
+      "productDescription":"A blue ball pen to help you write more",
+      "name":"Pzxyma Ball Pen",
+      "color":"blue",
+      "size":"20cm",
+      "price":"34.00",
+      "deliveryFees":"25.00",
+      "contactId":"558",
+      "brandName":"Pzxyma",
+      "views":"56",
+      "images":"["res/products/887/1.png", "res/products/887/2.png","res/products/887/3.png"]"
+   }
+```
+#### Fail
+`011` Product does not exist
+
 # Methods to write about
-Review
-Get review information by using review id
-Get all the reviews of a product
 Product
-Get product information by using product id
-Get contactId by using product id
-Get categoryId by using product id
 Get all the orders (returns a list of orderid) the product has been in
 Get n number of products (return productId [])
 Get all products
