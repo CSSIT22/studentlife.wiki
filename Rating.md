@@ -1,4 +1,5 @@
 # Using for Dating & Finding Friend's module (Only for Rating page)
+## \*\*\*The array and fail status are not correct yet. We will fix them by Monday, October 31, 2022.
 **this path goes under /rating/*****
 
 ### Navigates to the rating page
