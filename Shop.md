@@ -2,6 +2,8 @@
 # Not Complete
 **this path goes under /shop/*****
 
+***
+
 ### Get products in cart
 Get the product id of all the products in a user's cart
 
@@ -34,7 +36,9 @@ Example
 ```
 #### Fail
 `001` Cart Id not found
-  
+
+***
+
 ### Get cart of user
 Get the cart id of a user
 
@@ -66,6 +70,8 @@ Example
 ```
 #### Fail
 `002` User Id not found
+
+***
 
 ### Get total price of products
 Get the total price including delivery fees of all the provided products and discount
@@ -103,6 +109,8 @@ Example
 `004` Coupon Code is not valid
 `005` No product provided
 
+***
+
 ### Get subtotal price of products
 Get the subtotal price  of all the provided products
 
@@ -136,6 +144,8 @@ Example
 `003` One or More Products do not exist
 `005` No product provided
 
+***
+
 ### Get total delivery fees of products
 Get the total delivery fees of all the provided products
 
@@ -168,6 +178,8 @@ Example
 #### Fail
 `003` One or More Products do not exist
 `005` No product provided
+
+***
 
 ### Get order information
 Get the details of an order by orderId
@@ -219,6 +231,8 @@ Example
 #### Fail
 `006` Order Does not exist
 
+***
+
 ### Get orders of a user
 Get all the orders a user has made
 
@@ -252,6 +266,8 @@ Example
 #### Fail
 `007` User does not exist
 
+***
+
 ### Get user of the order
 Get the userid of the given orderId
 
@@ -284,6 +300,39 @@ Example
 #### Fail
 `008` Order does not exist
 
+***
+
+### Get user of the order
+Get the userid of the given orderId
+
+#### URL
+`GET /userOfOrder`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|orderId|int| id of the order
+
+Example
+```
+   {
+      "orderId":"201"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|userId| String | Id of the user which has made the order
+
+Example
+```
+   {
+      "uderId":"f4478"
+   }
+```
+#### Fail
+`008` Order does not exist
 # Methods to write about
 Review
 Get review information by using review id
