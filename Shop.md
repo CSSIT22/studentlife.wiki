@@ -1,4 +1,5 @@
 # Shop Module API
+# Not Complete
 **this path goes under /shop/*****
 
 ### Get products in cart
@@ -51,7 +52,7 @@ RESPONSE
 |cartId| int| Id of user's cart
 #### Fail
 `002` User Id not found
-  
+ 
 Get the cartid of a user
 Get the userid of a cart
 Get total price of provided products and coupon discount (if any)
