@@ -347,6 +347,7 @@ Official Document for these 3 methods below should be easy enough to understand 
 
 - `.isObject(options)` Adds a validator to check if a value is an object.
 <br>
+
 - `.isString()` Adds a validator to check if a value is a string.
 <br>
 
