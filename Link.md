@@ -23,6 +23,7 @@ History_ID| String| User's History link
 </html>
 Example
 ```
+
 {
 SALink_ID:"1"
 User_ID:"2"
@@ -32,6 +33,7 @@ SALink_image:"l2djdfojgfpvko235d.jpg"
 SALink_Addtime:"2022-10-18"
 History_ID:"3"
 }
+
 ```
 #### success
 Example
