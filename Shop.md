@@ -36,22 +36,21 @@ Get the cart id of a user
 #### Request Body 
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
-|cartId|int|Cart Id of user
+|userId|String|User Id of user
 
 Example
 ```
    {
-      "cartId":"447",
+      "userId":"s34e",
    }
 ```
 #### Success
 RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
-|products| 2d Array of Int| An array of product ids and corresponding quantities
-* Returns Empty Array is no products found
+|cartId| int| Id of user's cart
 #### Fail
-`001` Cart Id not found
+`002` User Id not found
   
 Get the cartid of a user
 Get the userid of a cart
