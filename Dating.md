@@ -1,4 +1,7 @@
 # Using for Dating & Finding Friend's module
+
+## \*\*\*The array and fail status are not correct yet. We will fix them by Monday, October 31, 2022.
+
 **this path goes under /dating/*****
 
 ### Navigates to the profile randomization page
