@@ -35,7 +35,7 @@ EXAMPLE
 } 
 ```
 #### fail
-`400` (... not found) 
+`000` (unknown) 
 
 ***
 
@@ -73,7 +73,7 @@ EXAMPLE
 }
 ```
 #### fail
-`400` (... not found) 
+`000` (unknown) 
 
 ***
 
@@ -112,7 +112,7 @@ EXAMPLE
 “filterValue”:"1" } 
 ```
 #### fail
-`400` (... not found) 
+`000` (unknown) 
 
 ***
 
@@ -167,7 +167,7 @@ EXAMPLE
  },
 ```
 #### fail
-`400` (... not found)
+`000` (unknown) 
 
 ***
 
@@ -221,7 +221,7 @@ EXAMPLE
  },
 ```
 #### fail
-`400` (... not found)
+`000` (unknown) 
 
 ***
 ### get approve request in approval page (status post = waiting for approve) 
@@ -266,7 +266,7 @@ EXAMPLE
 }
 ```
 #### fail
-`400` (... not found) 
+`000` (unknown) 
 
 
 
@@ -305,7 +305,7 @@ EXAMPLE
 }
 ```
 #### fail
-`400` (... not found) 
+`000` (unknown) 
 
 ***
 
@@ -346,7 +346,7 @@ EXAMPLE
 },
 ``` 
 #### fail
-`400` (... not found)
+`000` (unknown) 
 
 ***
 
@@ -432,7 +432,7 @@ addLanguage: [
 ```
 
 #### fail
-`500` (create ... fail)
+`000` (unknown) 
 
 ***
 ### record click delete on announcement page (remain in DB) put post's info in DeleteAt table 
@@ -479,7 +479,7 @@ EXAMPLE
 
 
 #### fail
-`500` (create ... fail)
+`000` (unknown) 
 
 
 
@@ -524,7 +524,7 @@ EXAMPLE
 
 
 #### fail
-`500` (create ... fail)
+`000` (unknown) 
 
 
 
@@ -571,7 +571,7 @@ EXAMPLE
 
 
 #### fail
-`500` (create ... fail)
+`000` (unknown) 
 
 
 
@@ -620,7 +620,7 @@ EXAMPLE
 ```
 
 #### fail
-`500` (create ... fail)
+`000` (unknown) 
 
 ***
 ### update to edit announcement post
@@ -701,7 +701,7 @@ addLanguage: [
 ```
 
 #### fail
-`500` (create ... fail)
+`000` (unknown) 
 
 
 ***
@@ -742,7 +742,7 @@ EXAMPLE
 ```
 
 #### fail
-`500` (create ... fail)
+`000` (unknown) 
 ***
 
 ### update status post by approve make decision 
@@ -782,7 +782,7 @@ EXAMPLE
 ```
 
 #### fail
-`500` (create ... fail)
+`000` (unknown) 
 ***
 
 ### delete announcement post 
@@ -814,6 +814,6 @@ EXAMPLE
 ```
 
 #### fail
-`500` (create ... fail)
+`000` (unknown) 
 ***
 
