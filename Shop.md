@@ -78,6 +78,7 @@ Get the total price including delivery fees of all the provided products and dis
 |----------|:-------------:|:------|
 |products|2d Array of int | a 2d array which contains products and their corresponding quantity
 |couponCode| String| Code of the coupon applied (Optional)
+
 Example
 ```
    {
@@ -112,6 +113,7 @@ Get the subtotal price  of all the provided products
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
 |products|2d Array of int | a 2d array which contains products and their corresponding quantity
+
 Example
 ```
    {
@@ -133,17 +135,66 @@ Example
 #### Fail
 `003` One or More Products do not exist
 `005` No product provided
-### Get total price of products
-Get the total price including delivery fees of all the provided products and discount
+
+### Get order information
+Get the details of an order by orderId
 
 #### URL
-`GET /totalCart`
+`GET /orderDetails`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|orderId|int| The order id of an order
+
+Example
+```
+   {
+      "orderId":"447"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|orderId|int| The order id of an order
+| userId | String | the id of the user who did this order
+| couponCode | String | the code of the coupon used in this order (if any)
+| totalPrice | Decimal | the total priceof the order
+| totalDeliveryFees | Decimal | the total delivery fees of all products in the order
+| orderPlaceOn | DateTime | When the order was placed
+| orderStatus | String | the current status of the order
+| shippingAddress| String | the address where the order is shipped
+| tranasactionId | int | the id of the transaction (use to find payment info)  
+
+Example
+```
+   {
+      "orderId":"447",
+      "userId": "d44ef",
+      "couponCode":"off40",
+      "totalPrice": "450.32",
+      "totalDeliveryFees":"40.00",
+      "orderPlaceOn": "04-08-2023 13:44",
+      "orderStatus":"Out for Delivery",
+      "shippingAddress": "43 Street Silom House 4553 Silom Bangkok Thailand",
+      "transactionId": "5778",
+   }
+```
+#### Fail
+`006` Order Does not exist
+
+### Get total delivery fees of products
+Get the total delivery fees of all the provided products
+
+#### URL
+`GET /totalDeliveryCart`
 
 #### Request Body 
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
 |products|2d Array of int | a 2d array which contains products and their corresponding quantity
-|couponCode| String| Code of the coupon applied (Optional)
+
 Example
 ```
    {
@@ -154,22 +205,19 @@ Example
 RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
-|totalPrice| Decimal| The total price of all the products provided including price, delivery fees and coupon discount (if any)
+|totalDeliveryFees| Decimal| The sub-total price of all the products provided (includes only price of products)
 
 Example
 ```
    {
-      "totalPrice":"25578.00"
+      "totalDeliveryFees":"1047.00"
    }
 ```
 #### Fail
 `003` One or More Products do not exist
-`004` Coupon Code is not valid
 `005` No product provided
-Get total deliveryfees of provided products
-Get the userid of a cart
+
 Order
-Get order information by using order id
 Get all the orders (returns a list of order id) under a user.
 Get all the products in an order by using order id
 Get the userId of an order by using order id
@@ -224,6 +272,8 @@ Get Shipping Address Page
 Get Order Summary Page
 Get Order History Page
 Get Order History Details Page
+
+Get the userid of a cart
 
 
 
