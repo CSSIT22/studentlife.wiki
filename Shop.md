@@ -16,7 +16,7 @@ Get the product id of all the products in a user's cart
 Example
 ```
    {
-      "cartId":"447",
+      "cartId":"447"
    }
 ```
 #### Success
@@ -25,6 +25,13 @@ RESPONSE
 |----------|:-------------:|:------|
 |products| 2d Array of Int| An array of product ids and corresponding quantities
 * Returns Empty Array is no products found
+
+Example
+```
+  {
+    "products": "[[455, 3], [345, 2], [678, 6], [431, 1]]"
+  }
+```
 #### Fail
 `001` Cart Id not found
   
@@ -42,7 +49,7 @@ Get the cart id of a user
 Example
 ```
    {
-      "userId":"s34e",
+      "userId":"s34e"
    }
 ```
 #### Success
@@ -50,14 +57,117 @@ RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
 |cartId| int| Id of user's cart
+
+Example
+```
+   {
+      "cartId":"445"
+   }
+```
 #### Fail
 `002` User Id not found
- 
-Get the cartid of a user
-Get the userid of a cart
-Get total price of provided products and coupon discount (if any)
-Get subtotal of provided products
+
+### Get total price of products
+Get the total price including delivery fees of all the provided products and discount
+
+#### URL
+`GET /totalCart`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|products|2d Array of int | a 2d array which contains products and their corresponding quantity
+|couponCode| String| Code of the coupon applied (Optional)
+Example
+```
+   {
+      "products":"[445, 2], [345, 3], [210, 1]",
+      "couponCode": "free50"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|totalPrice| Decimal| The total price of all the products provided including price, delivery fees and coupon discount (if any)
+
+Example
+```
+   {
+      "totalPrice":"25578.00"
+   }
+```
+#### Fail
+`003` One or More Products do not exist
+`004` Coupon Code is not valid
+`005` No product provided
+
+### Get subtotal price of products
+Get the subtotal price  of all the provided products
+
+#### URL
+`GET /subTotalCart`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|products|2d Array of int | a 2d array which contains products and their corresponding quantity
+Example
+```
+   {
+      "products":"[445, 2], [345, 3], [210, 1]"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|subTotalPrice| Decimal| The sub-total price of all the products provided (includes only price of products)
+
+Example
+```
+   {
+      "subTotalPrice":"21047.00"
+   }
+```
+#### Fail
+`003` One or More Products do not exist
+`005` No product provided
+### Get total price of products
+Get the total price including delivery fees of all the provided products and discount
+
+#### URL
+`GET /totalCart`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|products|2d Array of int | a 2d array which contains products and their corresponding quantity
+|couponCode| String| Code of the coupon applied (Optional)
+Example
+```
+   {
+      "products":"[445, 2], [345, 3], [210, 1]"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|totalPrice| Decimal| The total price of all the products provided including price, delivery fees and coupon discount (if any)
+
+Example
+```
+   {
+      "totalPrice":"25578.00"
+   }
+```
+#### Fail
+`003` One or More Products do not exist
+`004` Coupon Code is not valid
+`005` No product provided
 Get total deliveryfees of provided products
+Get the userid of a cart
 Order
 Get order information by using order id
 Get all the orders (returns a list of order id) under a user.
