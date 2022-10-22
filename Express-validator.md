@@ -329,28 +329,39 @@ Official Document for these 3 methods below should be easy enough to understand 
 ### Validation Chain API
 - [Official Document](https://express-validator.github.io/docs/validation-chain-api.html)
 <br>
+
 - `.bail()` Stops running validations if any of the previous ones have failed.
 <br>
+
 - `.custom(validator)` Adds a custom validator to the current validation chain.
 <br>
+
 - `.exist(options)` Adds a validator to check for the existence of the current fields in the request.
 <br>
+
 - `.if(condition)` Adds a condition for deciding if validation should continue on a field or not.
 <br>
+
 - `.isArray(options)` Adds a validator to check if a value is an array.
 <br>
+
 - `.isObject(options)` Adds a validator to check if a value is an object.
 <br>
 - `.isString()` Adds a validator to check if a value is a string.
 <br>
+
 - `.not()` Negates the result of the next validator.
 <br>
+
 - `.notEmpty()` Adds a validator to check if a value is not empty; that is, a string with a length of 1 or bigger.
 <br>
+
 - `.optional(options)` Marks the current validation chain as optional.
 <br>
+
 - `.run()` Runs the current validation chain in an imperative way.
 <br>
+
 - `.withMessage(message)` Sets the error message for the previous validator.
 ### matchedData()
 - [Official Document](https://express-validator.github.io/docs/matched-data-api.html)
