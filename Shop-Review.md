@@ -324,9 +324,9 @@ RESPONSE
 | Review_ID | int | review's id |
 | Comment_ID | int | comment's id |
 | User_ID | String | user' id write on review |
-| commentText | String | comment on review |
-| commentDate | Datetime | date comment |
-| amountLike | int | number of user like comment |
+| CommentText | String | comment on review |
+| CommentDate | Datetime | date comment (YYYY-MM-DD HH:mm:ss) |
+| AmountLike | int | number of user like comment |
 
 EXAMPLE
 ```
@@ -354,7 +354,7 @@ delete comment by comment_ID
 REQUEST BODY
 | Parameter | Type | Description |
 | ------------- | ------------- |-------------| 
-| comment_ID | int | comment's id|
+| Comment_ID | int | comment's id|
 
 EXAMPLE
 ```
@@ -366,4 +366,77 @@ EXAMPLE
 `204` (deleted successfully)
 #### fail ####
 `400` (error to delete comment)
+
+***
+
+### Shop Detail ###
+show detail of shop
+#### URL ###
+`get /shopDetail`
+
+#### REQUEST BODY ####
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| Shop_ID | int | Shop_ID |
+| ShopName | String | name of the shop |
+| Type | String | Type of the shop |
+| Open | String | Shop's open |
+| Close | String | Shpo's close |
+| Phone_Num | String | Number of the shop |
+| Latitude | String | Shop's latitude |
+| Longitude | String | Shop's longitude |
+| Address | String | Shop's address |
+| Average_Rate | double | Average_Rate |
+| Amount_Review | int | Amount_Review |
+
+EXAMPLE
+```
+{
+Shop_ID = "1"
+ShopName = "Joe's photo"
+Type = "Restaurant"
+Open = "8.00"
+Close = "19.00"
+Phone_Num = "088-888-8888"
+Latitude = "13.7159"
+Longitude = "100.417"
+Address = "389 bangkok 10100"
+Average_Rate = "3.6"
+Amount_Review = "15"
+}
+```
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| ShopName | String | name of the shop |
+| Type | String | Type of the shop |
+| Open | String | Shop's open |
+| Close | String | Shpo's close |
+| Phone_Num | String | Number of the shop |
+| Latitude | String | Shop's latitude |
+| Longitude | String | Shop's longitude |
+| Address | String | Shop's address |
+| Average_Rate | double | Average_Rate |
+| Amount_Review | int | Amount_Review |
+
+EXAMPLE
+```
+{
+ShopName = "Joe's photo"
+Type = "Restaurant"
+Open = "8.00"
+Close = "19.00"
+Phone_Num = "088-888-8888"
+Latitude = "13.7159"
+Longitude = "100.417"
+Address = "389 bangkok 10100"
+Average_Rate = "3.6"
+Amount_Review = "15"
+}
+```
+#### fail
+`400` ( error to get Shop's detail )
+
 ***
