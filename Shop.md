@@ -499,12 +499,75 @@ Example
 `012` No products found
 `013` Cannot get the products
 
-# Methods to write about
-Product
+***
 
-Get all the product names that have name similar to provided product name
-Get all products that have similar product name (provided)
-Get all products that have similar product name with provided filter
+### Get search suggestions
+Get suggestion based on the given String
+
+#### URL
+`GET /searchSuggestions`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|searchQuery|String| Search Query
+
+Example
+```
+   {
+      "searchQuery":"ba"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|suggestions| Array of String| An array of suggestions based on searchQuery (size: 10) (if 10 is not found then size n)
+
+Example
+```
+   {
+      "suggestions":"["ball pen", "battery", "baking soda", "backpack", "bag", "ball", "balloons", "bat", "bamboo", "band"]"
+   }
+```
+#### Fail
+`011` Suggestions not found
+
+***
+
+### Get search results
+Get products based on search query
+
+#### URL
+`GET /searchResults`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|searchQuery|String| Search Query
+
+Example
+```
+   {
+      "searchQuery":"bat"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|products| Array of int| An array of product id
+
+Example
+```
+   {
+      "products":"[244, 102 ,154 ,157, 4845]"
+   }
+```
+#### Fail
+`014` No products found
+
+# Methods to write about
 Coupon
 Get coupon information by using coupon code
 Get all coupon available to a user (returns a list of coupon id)
@@ -542,7 +605,8 @@ Get Order History Page
 Get Order History Details Page
 
 Get the userid of a cart
-
+Product
+Get all products that have similar product name with provided filter
 
 
 Write all the POST requests here
