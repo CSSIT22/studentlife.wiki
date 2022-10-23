@@ -653,8 +653,53 @@ Example
 #### Fail
 `015` User does not exist
 
-# Methods to write about
 
+***
+
+### Get filtered Products
+Get products based on filters
+
+#### URL
+`GET /filteredProducts`
+
+#### Request Body 
+| Parameter | Type | Description | Optional?
+|----------|:-------------:|:------|:------|
+|products|Array of int| An array of product id | False
+| popularityFilter| Array of Bigint| Array of Bigint format: [minViews, maxViews] (len must be 2) | True
+| brandFilter | Array of String | Array of String format: [brandname, brandname] (len > 0) | True
+| priceFilter| Array of Decimal| Array of Decimal format: [minPrice, maxPrice] (len must be 2) | True
+| colorFilter | Array of String |  Array of String format: [colorname, colorname] (len > 0) | True
+| rating | int | int which indicates (1 = 1 star and up, 2 = 2 star and up .... 5 = 5 star) | True
+
+Example
+```
+   {
+      "products":"[224,221,447]",
+      "popularityFilter":"[7777888,9999999998]",
+      "brandFilter":"["Nike", "adidas", "Rebook"]",
+      "priceFilter":"[884.00, 4000.00]",
+      "colorFilter":"["blue", "black", "orange"]",
+      "rating":"4"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|products| Array of int| An array of product id which is filtered
+
+Example
+```
+   {
+      "products":"[244]"
+   }
+```
+#### Fail
+`015` Filter is not valid
+`016` Max value is lower than min Value
+
+# Methods to write about
 Other
 Get contact information by using contactId
 Get category name and image by using category id
