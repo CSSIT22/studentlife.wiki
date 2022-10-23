@@ -474,10 +474,33 @@ Example
 #### Fail
 `011` Product does not exist
 
+***
+
+### Get all products
+Get all the products in the database
+
+#### URL
+`GET /allProducts`
+
+#### Request Body 
+None
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|products|Array of Int| An array of productId
+Example
+```
+   {
+      "products":"[884,557,223, 789, 254, 100, 2567, 104]"
+   }
+```
+#### Fail
+`012` No products found
+`013` Cannot get the products
+
 # Methods to write about
 Product
-Get n number of products (return productId [])
-Get all products
 
 Get all the product names that have name similar to provided product name
 Get all products that have similar product name (provided)
