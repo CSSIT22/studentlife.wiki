@@ -27,7 +27,7 @@ EXAMPLE
 ```
 { user_id : "1",
   Bdate : “29-07-2002”,
-  sex "Mail",
+  sex "Male",
   addres : "100/1001 บ้านนอกแดนไทย",
   hobbies : "นอนเล่น",
   phone_num : "0987654321",
@@ -51,7 +51,7 @@ EXAMPLE
 ```
 { user_id : "1",
   Bdate : “29-07-2002”,
-  sex "Mail",
+  sex "Male",
   addres : "100/1001 บ้านนอกแดนไทย",
   hobbies : "นอนเล่น",
   phone_num : "0987654321",
