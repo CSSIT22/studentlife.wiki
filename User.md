@@ -106,7 +106,7 @@ EXAMPLE
 |----------|:-------------:|:------|
 |user_id|String|user_id
 |another_user_id|int|another user_id
-|status|boolean|block status to another_user_id
+|status|boolean|friend status with another_user_id
 |date|date/time|date and time when user_id and another_user_id been in friend list (DD-MM-YY / HH:MM:SS)
 
 EXAMPLE
@@ -122,7 +122,7 @@ RESPONSE
 |----------|:-------------:|:------|
 |user_id|String|user_id
 |another_user_id|int|another user_id
-|status|boolean|block status to another_user_id
+|status|boolean|friend status with another_user_id
 |date|date/time|date and time when user_id and another_user_id been in friend list (DD-MM-YY  HH:MM:SS)
 EXAMPLE
 ```
