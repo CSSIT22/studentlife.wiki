@@ -878,31 +878,43 @@ Example
 #### Fail
 `013` Cannot get the products
 
+***
+
+### Get user of cart
+Get the userid of provided cartid
+
+#### URL
+`GET /userOfCart`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|cartId| String|Id of the cart
+
+Example
+```
+   {
+      "cartId":"e1",
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|userId| String| Id of user
+
+Example
+```
+   {
+      "userId":"f11",
+   }
+```
+#### Fail
+`013` Cartid does not exist
+
 # Methods to write about
-Pages (Mobile + Desktop)
-Get mainPage
-Get contactUsPage
-Get recommendedProducts Page
-Get allCategories Page
-Get selected categories Page (provide categoryId)
-Get Product Details Page (provide productId)
-Get WriteReview Page
-Get Search Results Page
-Get your coupons Page
-Get Cart Page
-Get Shipping Address Page
-Get Order Summary Page
-Get Order History Page
-Get Order History Details Page
-
-Get the userid of a cart
-Product
-Get all products that have similar product name with provided filter
-Handle coupon code when making an order (validate it (minim spend, product, quota etc.)
-Provide coupon to user
-
-
 Write all the POST requests here
+
 Post a singular product to a user’s cart.
 Provide: Productid, CartId
 Result: Adds Product, Quantity = 1 to CartProduct 
@@ -910,20 +922,32 @@ Result: Adds Product, Quantity = 1 to CartProduct
 Post update the quantity of user cart. 
 Provide: Quantity, CartId, ProductId
 Result: Changes the quantity of CartProduct
+
 Post delete from user’s cart
 Provide: ProductId, CartId
 Result: Remove CartId, ProductId, from cartProduct
+
 Post delete multiple from user’s cart
 Provide:[ProductId,  CartId]
 Result: Remove CartId, ProductId, from cartProduct
+
 Post order for a user 
 Provide couponcode, totalprice, deliveryfees, shippingAddress, transactionId, productList
 Result: Order added for user
+
 Post update the order status
 Provide: orderId, status
 Result: Update order status
+
 Post review with title, description, photo(optional), rating to a product review
 Provide: Productid, Reviewid, Userid, ReviewTitle, Rating, ReviewDescription, Image(if any)
 Result: Adds Review to Review
 
+More
+
+Get contactUsPage ??? 
+
+Product
+Handle coupon code when making an order (validate it (minim spend, product, quota etc.)
+Provide coupon to user
 
