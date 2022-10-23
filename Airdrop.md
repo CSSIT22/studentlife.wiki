@@ -70,7 +70,7 @@ Response
 |----------|:-------------:|:------|
 |filename|String|Name of the file
 |status|object| Status of request
-|code|int| Http code of request
+|code|Int| Http code of request
 |message|String| Response message
 
 Example
@@ -93,7 +93,7 @@ Response
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
 |status|object| Status of request
-|code|int| Http code of request
+|code|Int| Http code of request
 |message|String| Response message
 
 Example
@@ -142,7 +142,7 @@ Response
 |commentowner|String| The owner of comment
 |commentdetail|String| The detail of comment
 |commentat|String| The time that comment's owner comment
-|status|object|  Status of request
+|status|Object|  Status of request
 |code|int| Http code of request
 |message|String| Response message
 
@@ -188,7 +188,7 @@ Response
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
 |status|Object| Status of request
-|code|int| Http code of request
+|code|Int| Http code of request
 |message|String| Response message
 
 Example
@@ -197,6 +197,133 @@ Example
    "status":{
       "code":400,
       "message":"failed to get user file"
+   }
+}
+
+```
+
+### Download the file
+User request to download the file
+
+#### URL
+`GET file/download/:fileid`
+
+#### Parameter
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|fileid|String| ID of the request download file
+
+#### Request Body 
+No Request Body
+
+
+#### Success
+
+###### Status Code
+` 200`  download sucess
+
+Response
+
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|status|Object|  Status of request
+|code|Int| Http code of request
+|message|String| Response message
+
+Example
+```
+{
+   "status":{
+      "code":200,
+      "message":"success"
+   }
+}
+
+```
+
+#### Fail
+Response
+
+###### Status Code
+` 400`  Fail to download file
+
+` 404`  File not found
+
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|status|Object| Status of request
+|code|Int| Http code of request
+|message|String| Response message
+
+Example
+```
+{
+   "status":{
+      "code":400,
+      "message":"Fail to download file"
+   }
+}
+
+```
+
+### Decline the file
+User decline the dropped file
+#### URL
+`DELETE file/decline/:fileid`
+
+#### Parameter
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|fileid|String| File id that user need to decline
+
+#### Request Body 
+No Request Body
+
+
+#### Success
+
+###### Status Code
+` 200`  decline sucess
+
+Response
+
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|status|Object|  Status of request
+|code|Int| Http code of request
+|message|String| Response message
+
+Example
+```
+{
+   "status":{
+      "code":200,
+      "message":"success"
+   }
+}
+
+```
+
+#### Fail
+Response
+
+###### Status Code
+` 400`  Fail to decline file
+
+` 404`  File not found
+
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|status|Object| Status of request
+|code|Int| Http code of request
+|message|String| Response message
+
+Example
+```
+{
+   "status":{
+      "code":400,
+      "message":"Fail to decline file"
    }
 }
 
@@ -448,6 +575,7 @@ Response
 |status|Object| Status of request
 |code|int| Http code of request
 |message|String| Response message
+
 Example
 ```
 {
