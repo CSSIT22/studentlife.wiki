@@ -1,11 +1,7 @@
 # Using for User's module.
 
 ***
-this path goes under /book/***
-
-Please put API Doc here!
-
-![image](https://user-images.githubusercontent.com/35110501/197342548-df24d179-3e00-4856-871e-ae367594d3f0.png)
+this path goes under User's
 
 # Edit Detail
 #### URL ###
@@ -15,13 +11,13 @@ Please put API Doc here!
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
 |user_id|String|user_id
-|Bdate|int|User's birthday that want to edit(DD-MM-YY)
-|sex|String|User's sex that want to edit
-|address|String|User's address that want to edit
+|Bdate|int|User's birthday that wants to edit(DD-MM-YY)
+|sex|String|User's sex that wants to edit
+|address|String|User's address that wants to edit
 |hobbies|String|User's hobbies that want to edit
-|phone_num|String|User's phone number that want to edit
-|year|int|User's academic year that want to edit
-|email|String|User's email that want to edit
+|phone_num|String|User's phone number that wants to edit
+|year|int|User's academic year that wants to edit
+|email|String|User's email that wants to edit
 
 EXAMPLE
 ```
@@ -29,7 +25,7 @@ EXAMPLE
   Bdate : “29-07-2002”,
   sex "Male",
   addres : "100/1001 บ้านนอกแดนไทย",
-  hobbies : "นอนเล่น",
+  hobbies: "นอนเล่น",
   phone_num : "0987654321",
   year : "64",
   email : "user@examples.com"}
@@ -39,13 +35,13 @@ RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
 |user_id|String|user_id
-|Bdate|int|User's birthday that want to edit(DD-MM-YY)
-|sex|String|User's sex that want to edit
-|address|String|User's address that want to edit
+|Bdate|int|User's birthday that wants to edit(DD-MM-YY)
+|sex|String|User's sex that wants to edit
+|address|String|User's address that wants to edit
 |hobbies|String|User's hobbies that want to edit
-|phone_num|String|User's phone number that want to edit
-|year|int|User's academic year that want to edit
-|email|String|User's email that want to edit
+|phone_num|String|User's phone number that wants to edit
+|year|int|User's academic year that wants to edit
+|email|String|User's email that wants to edit
 
 EXAMPLE
 ```
@@ -53,7 +49,7 @@ EXAMPLE
   Bdate : “29-07-2002”,
   sex "Male",
   addres : "100/1001 บ้านนอกแดนไทย",
-  hobbies : "นอนเล่น",
+  hobbies: "นอนเล่น",
   phone_num : "0987654321",
   year : "64",
   email : "user@examples.com"}
@@ -92,7 +88,7 @@ RESPONSE
 EXAMPLE
 { user_id : "1",
   another_user_id : "02"
-  status : 'true'}
+  status: 'true'}
 ```
 #### fail ####
 `400` (Failed create review)
@@ -107,7 +103,7 @@ EXAMPLE
 |user_id|String|user_id
 |another_user_id|int|another user_id
 |status|boolean|friend status with another_user_id
-|date|date/time|date and time when user_id and another_user_id been in friend list (DD-MM-YY / HH:MM:SS)
+|date|date/time|date and time when user_id and another_user_id been in the friend list (DD-MM-YY / HH:MM:SS)
 
 EXAMPLE
 ```
@@ -123,13 +119,13 @@ RESPONSE
 |user_id|String|user_id
 |another_user_id|int|another user_id
 |status|boolean|friend status with another_user_id
-|date|date/time|date and time when user_id and another_user_id been in friend list (DD-MM-YY  HH:MM:SS)
+|date|date/time|date and time when user_id and another_user_id been in the friend list (DD-MM-YY  HH:MM:SS)
 
 EXAMPLE
 ```
 { user_id : "1",
   another_user_id : "02"
-  status : 'true'
+  status: 'true'
   date : 01-01-2023 18:02:59}
 ```
 #### fail ####
