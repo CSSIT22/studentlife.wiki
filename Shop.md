@@ -699,16 +699,92 @@ Example
 `015` Filter is not valid
 `016` Max value is lower than min Value
 
+
+***
+
+### Get contact information
+Get details of a contact by providing contact id
+
+#### URL
+`GET /contactDetails`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|contactId|int|Id of the contact
+
+Example
+```
+   {
+      "contcatId":"44"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|contactId| int| Id of the contact
+| phoneNo| String| Phone no of the contact
+| address | String | Address of contact
+| lineId| String | Id of contact
+
+Example
+```
+   {
+      "contactId":"44",
+      "phoneNo":"092 298 8989",
+      "address":"877 Si Lom, Silom, Bang Rak, Bangkok 10500",
+      "lineId":"abcdd"
+   }
+```
+#### Fail
+`017` Contact Id is not valid
+
+
+***
+
+### Get category information
+Get details of a category by providing contact id
+
+#### URL
+`GET /categoryDetails`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|categoryId|int|Id of the category
+
+Example
+```
+   {
+      "categoryId":"44"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|categoryId| int| Id of the category
+| category| String| Name of category
+| imagePath | String | Path of the Image
+
+Example
+```
+   {
+      "contactId":"44",
+      "category":"Stationary",
+      "imagePath":"res/categories/334.png",
+   }
+```
+#### Fail
+`017` Category Id is not valid
+
 # Methods to write about
 Other
-Get contact information by using contactId
-Get category name and image by using category id
 Get all categories
 Get all the products in a category
-Get all products in category based on filter
 
 Get all recommended products
-Get all recommended products based on filter
 
 Pages (Mobile + Desktop)
 Get mainPage
