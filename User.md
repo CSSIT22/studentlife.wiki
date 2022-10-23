@@ -92,7 +92,7 @@ EXAMPLE
 ```
 #### fail ####
 `400` (Failed create review)
-
+***
 # Follow
 #### URL ###
 `Put /follow`
@@ -130,3 +130,50 @@ EXAMPLE
 ```
 #### fail ####
 `400` (Failed create review)
+***
+
+# Report
+#### URL ###
+`Post /`
+
+#### REQUEST BODY ####
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|user_id|String|user_id
+|anoter_user_id|String|anoter_user_id
+|limit|int|how much times you have left
+|reason|String|justification for an action or event
+
+EXAMPLE
+```
+{
+ user_id : "1",
+ anoter_user_id : "2",
+ limit : "2",
+ reason: "harassment"
+}
+```
+#### success ####
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|user_id|String|user_id
+|anoter_user_id|String|anoter_user_id
+|reason|String|justification for an action or event
+|message|String|respons message
+|date|DateTime|date and time when user_id and another_user_id been reported (DD-MM-YY / HH:MM:SS)
+
+EXAMPLE
+```
+{ 
+ user_id : "1",
+ anoter_user_id : "2",
+ reason: "harassment"
+ message: "report has been sent!"
+ date: "01-01-2023 18:02:59"
+}
+```
+#### fail ####
+`400` (Failed create review)
+
+***
