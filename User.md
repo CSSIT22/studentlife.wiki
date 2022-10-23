@@ -126,6 +126,7 @@ RESPONSE
 |date|date/time|date and time when user_id and another_user_id been in friend list (DD-MM-YY  HH:MM:SS)
 EXAMPLE
 ```
+EXAMPLE
 { user_id : "1",
   another_user_id : "02"
   status : 'true'
