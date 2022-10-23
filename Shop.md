@@ -491,6 +491,7 @@ RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
 |products|Array of Int| An array of productId
+
 Example
 ```
    {
@@ -569,12 +570,90 @@ Example
 #### Fail
 `014` No products found
 
-# Methods to write about
-Coupon
-Get coupon information by using coupon code
-Get all coupon available to a user (returns a list of coupon id)
-Get check if a coupon is valid
+***
 
+### Get coupon details
+Get details of a coupon based on couponCode
+
+#### URL
+`GET /couponDetails`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|couponCode|String| Code of Coupon
+
+Example
+```
+   {
+      "couponCode":"free50"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|couponCode| String| Code of Coupon
+| desription| String| About Coupon
+| discountAmount| Decimal | Amount of Discount the coupon provides
+| validFrom | Date | When the coupon starts to be valid
+| validTill | Date | Expiry date of the coupon
+| minimumSpend | Decimal | The minimum amount a order needs to be before the coupon can be applied
+| productId| int | The product on which this coupon can be applied
+| quota | int | The amount of times this coupon can be used in total
+| isValid | boolean | Is coupon valid (expired, quota exceeded etc.)
+
+Example
+```
+   {
+      "couponCode":"free50",
+      "description":"A coupon which can be used on Ball Pen Pzxyma blue color",
+      "discountAmount":"12.00",
+      "validFrom":"12/08/2023",
+      "validTill":"14/12/2023",
+      "minimumSpend":"40.00",
+      "productId":"726",
+      "quota":"10",
+      "isValid":"false"
+   }
+```
+#### Fail
+`015` coupon does not exist
+
+***
+
+### Get user coupons
+Get all the couponid for a userid
+#### URL
+`GET /couponsOfUser`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|userId|String| Id of user
+
+Example
+```
+   {
+      "userId":"s2254"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|coupons| Array of String| Array of couponCodes
+
+Example
+```
+   {
+      "coupons":"["free50", "get12", "discount11"]",
+   }
+```
+#### Fail
+`015` User does not exist
+
+# Methods to write about
 Other
 Get contact information by using contactId
 
@@ -609,6 +688,8 @@ Get Order History Details Page
 Get the userid of a cart
 Product
 Get all products that have similar product name with provided filter
+Handle coupon code when making an order (validate it (minim spend, product, quota etc.)
+Provide coupon to user
 
 
 Write all the POST requests here
