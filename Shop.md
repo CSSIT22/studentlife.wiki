@@ -2,7 +2,9 @@
 # Not Complete
 ###ToDo
 Implement Methods
+
 Ask more about image path
+
 **this path goes under /shop/*****
 
 ***
