@@ -779,13 +779,106 @@ Example
 #### Fail
 `017` Category Id is not valid
 
-# Methods to write about
-Other
-Get all categories
+***
+
+### Get all products in category 
 Get all the products in a category
 
-Get all recommended products
+#### URL
+`GET /allProductsInCategory`
 
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|categoryId| int| Id of Category
+
+Example
+```
+   {
+      "categoryId":"22"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|products|Array of Int| An array of productId
+|categoryId| int| Id of Category
+
+Example
+```
+   {
+      "products":"[884,557,223, 789, 254, 100, 2567, 104]",
+      "categoryId":"22",
+   }
+```
+#### Fail
+`012` No products found
+`013` Cannot get the products
+`014` Category does not exist
+
+***
+
+### Get all categories 
+Get all categories
+
+#### URL
+`GET /allCategories`
+
+#### Request Body 
+None
+
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|categorys| Array of int| Array of category id
+
+Example
+```
+   {
+      "categoryId":"[22, 10 ,1, 2, 3 ,40]",
+   }
+```
+#### Fail
+`013` Cannot get the categories
+`014` Category does not exist
+
+***
+
+### Get all recommended products
+Get all the recommended products of a user
+
+#### URL
+`GET /allRecomProducts`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|userId| String|Id of the user
+
+Example
+```
+   {
+      "userId":"e1",
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|products| Array of int| Array of product id
+
+Example
+```
+   {
+      "products":"[22, 10 ,1, 2, 3 ,40]",
+   }
+```
+#### Fail
+`013` Cannot get the products
+
+# Methods to write about
 Pages (Mobile + Desktop)
 Get mainPage
 Get contactUsPage
