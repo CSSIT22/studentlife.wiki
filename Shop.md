@@ -654,19 +654,15 @@ Example
 `015` User does not exist
 
 # Methods to write about
+
 Other
 Get contact information by using contactId
-
 Get category name and image by using category id
-Get n number of categoryIds
 Get all categories
 Get all the products in a category
-Get n number of products in category based on filter
 Get all products in category based on filter
 
-Get n number of recommended products based on userId
 Get all recommended products
-Get n number of recommended products based on filter
 Get all recommended products based on filter
 
 Pages (Mobile + Desktop)
