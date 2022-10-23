@@ -161,13 +161,13 @@ Example
 `501` (Transaction can’t put in history)
 
 ***
-##Get User Transaction History
+## Get User Transaction History
 Retrieve the transaction from the transaction history.
 
-###URL
+### URL
 `GET /payment/history`
 
-###REQUEST Body
+### REQUEST Body
 REQUEST BODY
 |Parameter | Type | Required | Description|
 |-- | -- | -- | --|
