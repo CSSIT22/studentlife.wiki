@@ -26,7 +26,7 @@ User_ID = "03"
 Review_ID = "2"
 ReviewDate = "2022-04-15 17:20:46"
 ReviewText = "อร่อยมากๆเลยคร้าบบบ~~~"
-ReviewImage = "03"
+ReviewImage = "???"
 Amount_Rate = "5"
 }
 ```
@@ -406,7 +406,7 @@ Average_Rate = "3.6"
 Amount_Review = "15"
 }
 ```
-#### success
+#### success ####
 RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
@@ -436,7 +436,83 @@ Average_Rate = "3.6"
 Amount_Review = "15"
 }
 ```
-#### fail
+#### fail ####
 `400` ( error to get Shop's detail )
+
+***
+
+### Shop Image ###
+Get the shop image
+#### URL  ####
+`get /shopImg`
+
+#### REQUEST BODY ####
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| Shop_ID | int | Shop_ID |
+| ShopImage_ID | int | ShopImage_ID |
+| Image | Bytea | Shop's image |
+
+EXAMPLE
+```
+{
+Shop_ID = "1"
+ShopImage_ID = "2"
+Image ="???"
+}
+```
+#### success ###
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| Image | Bytea | Shop's image |
+
+EXAMPLE
+```
+{
+Image ="???"
+}
+```
+#### fail ####
+`400` ( error to get image )
+
+***
+
+### Review Image ###
+Image with review
+#### URL ####
+`get /type`
+
+#### REQUEST BODY ####
+REQUEST BODY
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| Review_ID | int | Review_ID |
+| ReviewImage_ID | int | ReviewImage_ID |
+| Image | Bytea | Review's image |
+
+EXAMPLE
+```
+{
+Review_ID = "1"
+ReviewImage_ID = "2"
+Image = ???"
+}
+```
+#### success ####
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| Image | Bytea | Review's image |
+
+EXAMPLE
+```
+{
+Image = ???"
+}
+```
+#### fail ####
+`400` ( error to get image )
 
 ***
