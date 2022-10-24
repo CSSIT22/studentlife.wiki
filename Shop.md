@@ -889,12 +889,12 @@ Get the userid of provided cartid
 #### Request Body 
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
-|cartId| String|Id of the cart
+|cartId| int|Id of the cart
 
 Example
 ```
    {
-      "cartId":"e1",
+      "cartId":"1",
    }
 ```
 #### Success
@@ -912,14 +912,98 @@ Example
 #### Fail
 `013` Cartid does not exist
 
+***
+
+### Post product to user's cart
+Post the productid to user's cart with 1 quantity
+
+#### URL
+`POST /addToCart`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|cartId| int|Id of the cart
+|productId| int|Id of the product
+Example
+```
+   {
+      "cartId":"1",
+      "productId": "445"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|cartId| int|Id of the cart
+|productId| int|Id of the product
+|quantity| int| the amount of product
+Example
+```
+   {
+      "cartId":"1",
+      "productId": "445",
+      "quantity": "2"
+   }
+```
+#### Fail
+`013` Cannot update cart
+`014` Product out of stock
+
+***
+
+### Post make an order
+Post order to a user
+
+#### URL
+`POST /makeOrder`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|userId| String| Id of the user who made the order
+|couponCode| String| Code of the coupon applied (if any)
+|totalPrice| Decimal| total price of the order
+|deliveryFees| Decimal| Price of delivery
+|shippingAddress| String| The address at which the product is shipped
+|transactionId| int | Link to the transaction (payment)
+| products | 2d Array of int | 2d Array in the format [[productId, quantity]] 
+Example
+```
+   {
+      "userId":"1",
+      "couponCode": "free50",
+      "totalPrice": "55214.00",
+      "deliveryFees": "25.00",
+      "shippingAddress": "877 Si Lom, Silom, Bang Rak, Bangkok 10500",
+      "transactionId" : "44",
+      "products": "[[334, 2], [221,2], [77, 5]]"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|cartId| int|Id of the cart
+|productId| int|Id of the product
+|quantity| int| the amount of product
+Example
+```
+   {
+      "cartId":"1",
+      "productId": "445",
+      "quantity": "2"
+   }
+```
+#### Fail
+`013` Cannot update cart
+`014` Product out of stock
+
 # Methods to write about
 Write all the POST requests here
 
-Post a singular product to a user’s cart.
-Provide: Productid, CartId
-Result: Adds Product, Quantity = 1 to CartProduct 
-
-Post update the quantity of user cart. 
+Put update the quantity of user cart. 
 Provide: Quantity, CartId, ProductId
 Result: Changes the quantity of CartProduct
 
