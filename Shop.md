@@ -410,6 +410,7 @@ RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
 |productId| int | Id of the product
+|categoryId| int | Id of the category the product is in
 |stock| int | The quantity of product available in stock
 |productDescription| String| Details of the product
 |name| String | Name of the product
@@ -426,6 +427,7 @@ Example
 ```
    {
       "productId": 887,
+      "categoryId": 5,
       "stock": 700,
       "productDescription":"A blue ball pen to help you write more",
       "name":"Pzxyma Ball Pen",
@@ -1050,7 +1052,7 @@ RESPONSE
 |reviewId| int | Id of the review
 |productId| int | Id of the product
 |reviewTitle| String| Title of the review
-|rating| int | Rating the user provides in the review
+|rating| int | Rating the user provides in the review (Must be between 1-5)
 |reviewDescription| String |Description of the review
 | imagePath | String | Path if image (if any) 
 
@@ -1067,8 +1069,87 @@ Example
    }
 ```
 #### Fail
-`013` Cannot post order
-`014` Coupon is invalid
+`013` Cannot post review
+`014` Image path is not valid
+
+***
+
+### POST product
+POST a product to the database
+
+#### URL
+`GET /productAdd`
+
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|categoryId| int| Id of the category the product is in
+|stock| int | The quantity of product available in stock
+|productDescription| String| Details of the product
+|name| String | Name of the product
+|color| String| Color of the product (if any)
+|Size| String| Size of product (if any)
+|price| decimal| Price of the product
+|deliveryFees| decimal | Price of delivery of the product
+|contactId| int| Id of the contact (seller)
+|brandname| String| Name of the product brand
+|views| Bigint| The number of times this product was veiwed
+|images| Array of String| An array which stores the path of images of a product
+
+Example
+```
+   {
+      "categoryId": 45,
+      "stock": 700,
+      "productDescription":"A blue ball pen to help you write more",
+      "name":"Pzxyma Ball Pen",
+      "color":"blue",
+      "size":"20cm",
+      "price": 34.00,
+      "deliveryFees": 25.00,
+      "contactId": 558,
+      "brandName":"Pzxyma",
+      "views": 56,
+      "images":"["res/products/887/1.png", "res/products/887/2.png","res/products/887/3.png"]"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|productId| int | Id of the product
+|stock| int | The quantity of product available in stock
+|productDescription| String| Details of the product
+|name| String | Name of the product
+|color| String| Color of the product (if any)
+|Size| String| Size of product (if any)
+|price| decimal| Price of the product
+|deliveryFees| decimal | Price of delivery of the product
+|contactId| int| Id of the contact (seller)
+|brandname| String| Name of the product brand
+|views| Bigint| The number of times this product was veiwed
+|images| Array of String| An array which stores the path of images of a product
+
+Example
+```
+   {
+      "productId": 887,
+      "categoryId": 45,
+      "stock": 700,
+      "productDescription":"A blue ball pen to help you write more",
+      "name":"Pzxyma Ball Pen",
+      "color":"blue",
+      "size":"20cm",
+      "price": 34.00,
+      "deliveryFees": 25.00,
+      "contactId": 558,
+      "brandName":"Pzxyma",
+      "views": 56,
+      "images":"["res/products/887/1.png", "res/products/887/2.png","res/products/887/3.png"]"
+   }
+```
+#### Fail
+`011`Cannot post the product
 
 # Methods to write about
 Write all the POST requests here
@@ -1096,4 +1177,5 @@ Get contactUsPage ???
 Product
 Handle coupon code when making an order (validate it (minim spend, product, quota etc.)
 Provide coupon to user
+Add coupon to product (quota, product on which coupon is used etc.)
 
