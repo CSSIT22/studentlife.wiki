@@ -1014,6 +1014,61 @@ Example
 `013` Cannot post order
 `014` Coupon is invalid
 
+***
+
+### Post a review
+Post a review made by user
+
+#### URL
+`POST /userReview`
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|userId| String| Id of the user who made the order
+|productId| int | Id of the product
+|reviewTitle| String| Title of the review
+|rating| int | Rating the user provides in the review
+|reviewDescription| String |Description of the review
+| imagePath | String | Path if image (if any) 
+
+Example
+```
+   {
+      "userId": 1,
+      "productId": 44,
+      "reviewTitle": "The best watch",
+      "rating": 5,
+      "reviewDescription" : "This is the best watch ever",
+      "imagePath": "res/review/1123.png"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|userId| String| Id of the user who made the order
+|reviewId| int | Id of the review
+|productId| int | Id of the product
+|reviewTitle| String| Title of the review
+|rating| int | Rating the user provides in the review
+|reviewDescription| String |Description of the review
+| imagePath | String | Path if image (if any) 
+
+Example
+```
+   {
+      "userId": 1,
+      "reviewId": 41,
+      "productId": 44,
+      "reviewTitle": "The best watch",
+      "rating": 5,
+      "reviewDescription" : "This is the best watch ever",
+      "imagePath": "res/review/1123.png"
+   }
+```
+#### Fail
+`013` Cannot post order
+`014` Coupon is invalid
 
 # Methods to write about
 Write all the POST requests here
@@ -1030,17 +1085,9 @@ Post delete multiple from user’s cart
 Provide:[ProductId,  CartId]
 Result: Remove CartId, ProductId, from cartProduct
 
-Post order for a user 
-Provide couponcode, totalprice, deliveryfees, shippingAddress, transactionId, productList
-Result: Order added for user
-
-Post update the order status
+Put update the order status
 Provide: orderId, status
 Result: Update order status
-
-Post review with title, description, photo(optional), rating to a product review
-Provide: Productid, Reviewid, Userid, ReviewTitle, Rating, ReviewDescription, Image(if any)
-Result: Adds Review to Review
 
 More
 
