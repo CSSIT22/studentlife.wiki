@@ -1,9 +1,7 @@
 # Shop Module API
 # Not Complete
-###ToDo
+### ToDo
 Implement Methods
-
-Ask more about image path
 
 **this path goes under /shop/*****
 
@@ -1193,6 +1191,112 @@ Example
 ```
 #### Fail
 `013` Cannot post the contact
+
+***
+
+### Post a coupon
+Post a new coupon to database 
+
+#### URL
+`POST /newCoupon`
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|couponCode| String| Code of Coupon
+| desription| String| About Coupon
+| discountAmount| Decimal | Amount of Discount the coupon provides
+| validFrom | Date | When the coupon starts to be valid
+| validTill | Date | Expiry date of the coupon
+| minimumSpend | Decimal | The minimum amount a order needs to be before the coupon can be applied
+| productId| int | The product on which this coupon can be applied
+| quota | int | The amount of times this coupon can be used in total
+| isValid | boolean | Is coupon valid (expired, quota exceeded etc.)
+
+Example
+```
+   {
+      "couponCode":"free50",
+      "description":"A coupon which can be used on Ball Pen Pzxyma blue color",
+      "discountAmount": 12.00,
+      "validFrom":"12/08/2023",
+      "validTill":"14/12/2023",
+      "minimumSpend": 40.00,
+      "productId": 726,
+      "quota": 10,
+      "isValid":"false"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|couponCode| String| Code of Coupon
+| desription| String| About Coupon
+| discountAmount| Decimal | Amount of Discount the coupon provides
+| validFrom | Date | When the coupon starts to be valid
+| validTill | Date | Expiry date of the coupon
+| minimumSpend | Decimal | The minimum amount a order needs to be before the coupon can be applied
+| productId| int | The product on which this coupon can be applied
+| quota | int | The amount of times this coupon can be used in total
+| isValid | boolean | Is coupon valid (expired, quota exceeded etc.)
+
+Example
+```
+   {
+      "couponCode":"free50",
+      "description":"A coupon which can be used on Ball Pen Pzxyma blue color",
+      "discountAmount": 12.00,
+      "validFrom":"12/08/2023",
+      "validTill":"14/12/2023",
+      "minimumSpend": 40.00,
+      "productId": 726,
+      "quota": 10,
+      "isValid":"false"
+   }
+```
+#### Fail
+`013` Cannot post the coupon
+`014` Coupon code already used
+
+***
+
+### Provide a coupon to user
+Post a new userCoupon and give it to user
+
+#### URL
+`POST /newUserCoupon`
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|couponCode| String| Code of Coupon
+|userId| String| id of the user
+Example
+```
+   {
+      "couponCode":"free50",
+      "userId": "5"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|couponCode| String| Code of Coupon
+|userId| String| Id of user
+
+Example
+```
+   {
+      "couponCode":"free50",
+      "userId": "5"
+   }
+```
+#### Fail
+`013` Cannot post the coupon
+`014` Coupon code quota finished
+`015` Coupon code expired
+`016` User did not make an order with the required product before
+
 # Methods to write about
 Write all the POST requests here
 
@@ -1211,13 +1315,3 @@ Result: Remove CartId, ProductId, from cartProduct
 Put update the order status
 Provide: orderId, status
 Result: Update order status
-
-More
-
-Get contactUsPage ??? 
-
-Product
-Handle coupon code when making an order (validate it (minim spend, product, quota etc.)
-Provide coupon to user
-Add coupon to product (quota, product on which coupon is used etc.)
-
