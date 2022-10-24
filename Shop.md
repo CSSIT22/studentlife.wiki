@@ -23,7 +23,7 @@ Get the product id of all the products in a user's cart
 Example
 ```
    {
-      "cartId":"447"
+      "cartId": 447
    }
 ```
 #### Success
@@ -70,7 +70,7 @@ RESPONSE
 Example
 ```
    {
-      "cartId":"445"
+      "cartId":445
    }
 ```
 #### Fail
@@ -106,7 +106,7 @@ RESPONSE
 Example
 ```
    {
-      "totalPrice":"25578.00"
+      "totalPrice": 25578.00
    }
 ```
 #### Fail
@@ -142,7 +142,7 @@ RESPONSE
 Example
 ```
    {
-      "subTotalPrice":"21047.00"
+      "subTotalPrice": 21047.00
    }
 ```
 #### Fail
@@ -177,7 +177,7 @@ RESPONSE
 Example
 ```
    {
-      "totalDeliveryFees":"1047.00"
+      "totalDeliveryFees": 1047.00
    }
 ```
 #### Fail
@@ -200,7 +200,7 @@ Get the details of an order by orderId
 Example
 ```
    {
-      "orderId":"447"
+      "orderId": 447
    }
 ```
 #### Success
@@ -221,15 +221,15 @@ RESPONSE
 Example
 ```
    {
-      "orderId":"447",
+      "orderId": 447,
       "userId": "d44ef",
       "couponCode":"off40",
-      "totalPrice": "450.32",
-      "totalDeliveryFees":"40.00",
+      "totalPrice": 450.32,
+      "totalDeliveryFees": 40.00,
       "orderPlaceOn": "04-08-2023 13:44",
       "orderStatus":"Out for Delivery",
       "shippingAddress": "43 Street Silom House 4553 Silom Bangkok Thailand",
-      "transactionId": "5778",
+      "transactionId": 5778,
       "products": "[[44,3], [678, 1]]"
    }
 ```
@@ -287,7 +287,7 @@ Get the userid of the given orderId
 Example
 ```
    {
-      "orderId":"201"
+      "orderId": 201
    }
 ```
 #### Success
@@ -321,7 +321,7 @@ Get the details of a review by using reviewId
 Example
 ```
    {
-      "reviewId":"201"
+      "reviewId": 201
    }
 ```
 #### Success
@@ -339,8 +339,8 @@ RESPONSE
 Example
 ```
    {
-      "reviewId":"789",
-      "productId":"887",
+      "reviewId": 78,
+      "productId": 887,
       "reviewTitle":"The best watch I have bought",
       "reviewDescription":"This is one of the best watches I have bought in my whole life",
       "dateReview":"04-08-2023 13:44",
@@ -367,7 +367,7 @@ Get all the reviewId's of a product
 Example
 ```
    {
-      "productId":"201"
+      "productId": 201
    }
 ```
 #### Success
@@ -402,7 +402,7 @@ Get the details of a product by using productId
 Example
 ```
    {
-      "productId":"201"
+      "productId": 201
    }
 ```
 #### Success
@@ -425,17 +425,17 @@ RESPONSE
 Example
 ```
    {
-      "productId":"887",
-      "stock":"7000",
+      "productId": 887,
+      "stock": 700,
       "productDescription":"A blue ball pen to help you write more",
       "name":"Pzxyma Ball Pen",
       "color":"blue",
       "size":"20cm",
-      "price":"34.00",
-      "deliveryFees":"25.00",
-      "contactId":"558",
+      "price": 34.00,
+      "deliveryFees": 25.00,
+      "contactId": 558,
       "brandName":"Pzxyma",
-      "views":"56",
+      "views": 56,
       "images":"["res/products/887/1.png", "res/products/887/2.png","res/products/887/3.png"]"
    }
 ```
@@ -458,7 +458,7 @@ Get orders the product has been in
 Example
 ```
    {
-      "productId":"201"
+      "productId": 201
    }
 ```
 #### Success
@@ -608,12 +608,12 @@ Example
    {
       "couponCode":"free50",
       "description":"A coupon which can be used on Ball Pen Pzxyma blue color",
-      "discountAmount":"12.00",
+      "discountAmount": 12.00,
       "validFrom":"12/08/2023",
       "validTill":"14/12/2023",
-      "minimumSpend":"40.00",
-      "productId":"726",
-      "quota":"10",
+      "minimumSpend": 40.00,
+      "productId": 726,
+      "quota": 10,
       "isValid":"false"
    }
 ```
@@ -680,7 +680,7 @@ Example
       "brandFilter":"["Nike", "adidas", "Rebook"]",
       "priceFilter":"[884.00, 4000.00]",
       "colorFilter":"["blue", "black", "orange"]",
-      "rating":"4"
+      "rating": 4
    }
 ```
 #### Success
@@ -716,7 +716,7 @@ Get details of a contact by providing contact id
 Example
 ```
    {
-      "contcatId":"44"
+      "contcatId": 44
    }
 ```
 #### Success
@@ -731,7 +731,7 @@ RESPONSE
 Example
 ```
    {
-      "contactId":"44",
+      "contactId": 44,
       "phoneNo":"092 298 8989",
       "address":"877 Si Lom, Silom, Bang Rak, Bangkok 10500",
       "lineId":"abcdd"
@@ -757,7 +757,7 @@ Get details of a category by providing contact id
 Example
 ```
    {
-      "categoryId":"44"
+      "categoryId": 44
    }
 ```
 #### Success
@@ -771,7 +771,7 @@ RESPONSE
 Example
 ```
    {
-      "contactId":"44",
+      "contactId": 44,
       "category":"Stationary",
       "imagePath":"res/categories/334.png",
    }
@@ -795,7 +795,7 @@ Get all the products in a category
 Example
 ```
    {
-      "categoryId":"22"
+      "categoryId": 22
    }
 ```
 #### Success
@@ -809,7 +809,7 @@ Example
 ```
    {
       "products":"[884,557,223, 789, 254, 100, 2567, 104]",
-      "categoryId":"22",
+      "categoryId": 22,
    }
 ```
 #### Fail
@@ -894,7 +894,7 @@ Get the userid of provided cartid
 Example
 ```
    {
-      "cartId":"1",
+      "cartId": 1,
    }
 ```
 #### Success
@@ -928,8 +928,8 @@ Post the productid to user's cart with 1 quantity
 Example
 ```
    {
-      "cartId":"1",
-      "productId": "445"
+      "cartId": 1,
+      "productId": 445
    }
 ```
 #### Success
@@ -942,9 +942,9 @@ RESPONSE
 Example
 ```
    {
-      "cartId":"1",
-      "productId": "445",
-      "quantity": "2"
+      "cartId": 1,
+      "productId": 445,
+      "quantity": 2
    }
 ```
 #### Fail
@@ -965,19 +965,19 @@ Post order to a user
 |userId| String| Id of the user who made the order
 |couponCode| String| Code of the coupon applied (if any)
 |totalPrice| Decimal| total price of the order
-|deliveryFees| Decimal| Price of delivery
+|totalDeliveryFees| Decimal| Price of delivery
 |shippingAddress| String| The address at which the product is shipped
 |transactionId| int | Link to the transaction (payment)
 | products | 2d Array of int | 2d Array in the format [[productId, quantity]] 
 Example
 ```
    {
-      "userId":"1",
+      "userId": 1,
       "couponCode": "free50",
-      "totalPrice": "55214.00",
-      "deliveryFees": "25.00",
+      "totalPrice": 55214.00,
+      "totalDeliveryFees": 25.00,
       "shippingAddress": "877 Si Lom, Silom, Bang Rak, Bangkok 10500",
-      "transactionId" : "44",
+      "transactionId" : 44,
       "products": "[[334, 2], [221,2], [77, 5]]"
    }
 ```
@@ -985,20 +985,35 @@ Example
 RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|:------|
-|cartId| int|Id of the cart
-|productId| int|Id of the product
-|quantity| int| the amount of product
+| orderId| int | id of the order
+|userId| String| Id of the user who made the order
+|couponCode| String| Code of the coupon applied (if any)
+|totalPrice| Decimal| total price of the order
+|totalDeliveryFees| Decimal| Price of delivery
+| orderPlacedOn| DateTime | When the order was placed
+| orderStatus| String | Status of the order
+|shippingAddress| String| The address at which the product is shipped
+|transactionId| int | Link to the transaction (payment)
+| products | 2d Array of int | 2d Array in the format [[productId, quantity]] 
 Example
 ```
    {
-      "cartId":"1",
-      "productId": "445",
-      "quantity": "2"
+      "orderId": 1,
+      "userId": 1,
+      "couponCode": "free50",
+      "totalPrice": 55214.00,
+      "totalDeliveryFees": 25.00,
+      "orderPlacedOn": "25/03/2023 16:45",
+      "orderStatus": "Packing",
+      "shippingAddress": "877 Si Lom, Silom, Bang Rak, Bangkok 10500",
+      "transactionId" : 44,
+      "products": "[[334, 2], [221,2], [77, 5]]"
    }
 ```
 #### Fail
-`013` Cannot update cart
-`014` Product out of stock
+`013` Cannot post order
+`014` Coupon is invalid
+
 
 # Methods to write about
 Write all the POST requests here
