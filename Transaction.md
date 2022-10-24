@@ -259,3 +259,318 @@ Example
 `500` (img couldn’t proceed)
 
 ***
+## Getting Order
+Pay the order from the shop
+
+### URL
+`Get /payment/order`
+
+### Request body
+REQUEST BODY
+|Parameter | Type | Description|
+|-- | -- | --|
+|OrderId | Int | Order of user from the shop|
+
+Example
+```
+{ 
+  “orderId”: “447”
+}
+```
+
+### Success
+RESPONSE
+|Parameter | Type | Description|
+|-- | -- | --|
+|OrderId | Int | The id of an order|
+|userId| String| The id of the user who made this order|
+|totalPrice| Decimal | The total price of the order|
+
+Example
+```
+{ 
+  “orderId”: “447”,
+  “userId”: “d44ef”,
+  “totalPrice”: “450.32”
+}
+```
+### fail
+
+`006` (Order Does not exist)
+
+***
+
+## Getting User PayMethod
+Retrieving user available paying method
+
+### URL
+`Get /method`
+
+### Request body
+REQUEST BODY
+|Parameter | Type | Description|
+|-- | -- | --|
+|userId | String | The id of the user|
+
+Example
+```
+{ 
+  “userId”: “lnwza007”
+}
+```
+### Success
+RESPONSE
+|Parameter | Type | Description|
+|-- | -- | --|
+|userId | String | The id of the user|
+|payMethod_id| Enum| Show user selected the paying method|
+
+Example
+```
+{ 
+  “userId”: “lnwza007”,
+  “payMethod_id”: “QR”
+}
+```
+### fail
+
+`400` (user not select the method)
+
+***
+## Create a CC token
+Creates and returns a new Credit Card token.
+
+### URL
+`POST /Method/CCtokens/New`
+
+### REQUEST BODY
+REQUEST BODY
+
+|Parameter | Type | Required | Description|
+|-- | -- | -- | --|
+|CC_name | String | Required | Card owner name.|
+|CC_id | String | Required | Card number.|
+|exp_month | Char | Required | Card expiration month (MM)|
+|exp_year | Char | Required | Card expiration year (YYYY)|
+|country | String | Required | address country|
+|cvc | String | Required | Card security code|
+
+Example
+```
+{ 
+  “CC_name”:“Somchai Prasert”,
+  “CC_id”:“4242424242424242”,
+  “exp_month”:“10”,
+  “exp_year”:“2023”,
+  “country”:“Thailand”,
+  “cvc_check”:“123”
+}
+```
+### Success
+RESPONSE
+
+|Parameter | Type | Description|
+|-- | -- | --|
+|userId | String | Card owner name.|
+|CC_Token | String | Token of the credit card|
+|expiresIn | Number | Amount of time until the current access token is expired (in seconds)|
+|expiresAt | Timestamp | Timestamp (in seconds epoch) of the time the current access token will expire|
+|refreshToken | String | Refresh token of the newly generated access tokenReturned on: authorization_code grant type with authCode|
+|refreshExpiresAt | Timestamp | Timestamp (in seconds epoch) of the time the current refresh token will expireReturned on: authorization_code grant type with authCode|
+
+Example
+```
+{ 
+  “userId”: “xxxxxxxxxx”,
+  “CC_Token”: “aaaaa”,
+  “expiresIn”: 1800,
+  “expiresAt”: 1550133185,
+  "refreshToken": "9e80be84-5eb7-4e8c-a885-a36ff3eb6684",
+              "refreshExpiresAt": 1550134985
+}
+```
+
+### fail
+
+401 (Credit Card not found)
+
+***
+
+## Get user CC token
+Get all user Credit Card token.
+
+### URL
+`GET /method/CCtokens`
+### REQUEST BODY
+REQUEST BODY
+|Parameter | Type | Description|
+|-- | -- | --|
+|userId | String | The id of the user|
+
+Example
+```
+{ 
+ 	  “userId”: “xxxxxxxxxx”
+}
+```
+
+### Success
+RESPONSE
+|Parameter | Type | Description|
+|-- | -- | --|
+|userId | String | The id of the user|
+|CC_Token| String | Token of the credit card|
+       
+Example
+```
+{ 
+  “userId”: “xxxxxxxxxx”,
+  “CC_Token”: “aaaaa”,
+}
+```
+
+### fail
+
+`400` (Credit Card Token not found)
+
+***
+
+## Generate a deeplink Banking url
+generate a deeplink Banking url to retrieve a transaction made by customer account.
+
+### URL
+`POST https://api-sandbox.partners.scb/partners/sandbox/​v3/​deeplink/​transactions`
+
+### Request header
+REQUEST HEADER
+|Parameter | Type | Required | Description|
+|-- | -- | -- | --|
+|content-type | String | Required | Content type of request payloadValue:- application/json|
+|authorization | String | Required | OAuth token obtained after the user has provided consent and the authorized partner calls the /v1/oauth/token ||endpoint to retrieve this token|
+|resourceOwnerId | String | Required | The hash value of the userid, or your application id value|
+|requestUId | String | Required | A unique identifier the client can generate to track the current request call|
+|channel | String | Required | Name of the partner channel to collect deeplink URL for transaction completionValue:<br>- scbeasy|
+
+Example
+```
+{ 
+  content-type: “application/json” ,
+  authorization: “Bearer <Your Access Token>”,
+  resourceOwnerId: “<Your API Key>” ,
+  requestUId: “d7e992f3-c9f1-4071-8a4a-6c5839c8d317”,
+  channel: “scbeasy”,
+}
+```
+
+### Request body
+REQUEST BODY
+
+|Parameter | Type | Required | Description|
+|-- | -- | -- | --|
+|transactionType | Enum | Required | Type of the payment transaction is expected to be completed with value:• “PURCHASE”|
+|transactionSubType | Array of Enum | Required | Subtype of the payment transaction is expected to be completed with possible values for the “PURCHASE” ||transaction:• “BP”: Bill Payment• “CCFA”: Credit Card Full AmountNote: Multiple values can be selected|
+|billPayment | Object | Conditional | A JSON object containing details of the Bill Payment transactionRequired where: the transactionType is “PURCHASE” and the transactionSubType includes “BP”|
+|billPayment.paymentAmount | Decimal(14,2) | Required | Amount to be paid per transaction|
+|billPayment.accountTo | String(15) | Required | Account number or Biller IDNote: Partners can get the Biller ID on merchant profile of their application|
+|billPayment.ref1 | String(20) | Required | Reference number required for the relevant payment methods|
+|billPayment.ref2 | String(20) | Optional | Reference number required for the relevant payment methodsRequired if: Supporting Reference field under merchant profile of application is set to Two references|
+|billPayment.ref3 | String(20) | Optional | Reference number required for the relevant payment methods to identify endpoint for receiving payment confirmation.Format: Reference 3 Prefix + (value), example: SCB1234Note: Partners can get the Reference 3 Prefix and set the Payment Confirmation Endpoint on merchant profile of their application|
+|creditCardFullAmount | Object | Conditional | A JSON object containing details of the Credit Card Full Amount transactionRequired where: the transactionType is “PURCHASE” and the transactionSubType includes “CCFA”|
+|creditCardFullAmount.merchantId | String(20) | Required | Merchant ID of the merchant for the full amount paymentNote: Partners can get the Merchant ID on merchant profile of their application|
+|creditCardFullAmount.terminalId | String(20) | Optional | Terminal ID of the merchant for the full amount paymentNote: Partners can get the Terminal ID on merchant profile of their application|
+|creditCardFullAmount.orderReference | String(20) | Required | Order reference from the merchantFormat: Only alphanumeric allowed|
+|creditCardFullAmount.paymentAmount | Decimal(15,2) | Required | Amount to be paid per transaction|
+|merchantMetaData | Object | Optional | A JSON object containing any metadata the merchant needs to log regarding the new transaction- paymentInfo: Display the additional transaction details section according to standardize layout for partner bill payment, fields sequence as same as the fields sequence in metadataNote: merchantMetaData.paymentInfo[] is a dimension array with length: 10|
+
+Example
+```
+{
+    "transactionType": "PURCHASE",
+    "transactionSubType": ["BP", "CCFA"],
+    "billPayment": {
+        "paymentAmount": 10000.00,
+        "accountTo": "123456789012345",
+        "ref1": "ABCDEFGHIJ1234567890",
+        "ref2": "ABCDEFGHIJ1234567890",
+        "ref3": "ABC1234"
+    },
+    "creditCardFullAmount": {
+        "merchantId": "016984315918975",
+        "terminalId": "996697549296809",
+        "orderReference": "AA100001",
+        "paymentAmount": 10000.00
+    },
+    "merchantMetaData": {
+        "callbackUrl": "http://my.server.com/bar",
+        "merchantInfo": {
+        "name": "SANDBOX MERCHANT NAME"
+        }
+    }
+}
+```
+
+### Success
+RESPONSE
+
+|Parameter | Type | Description|
+|-- | -- | --|
+|userRefId | String | Hashed resourceOwnerId that our system will use to identify the user with|
+|transactionId | String | ID of the newly created transaction|
+|deeplinkUrl | String | Deeplink URL of the requested action associated with the transaction|
+
+Example
+```
+{
+"status": {
+    "code": 1000,
+    "description": "Deeplink successfully created"
+    },
+"data": {
+    "transactionId": "cae09821-a23d-4034-a35a-50c44a41ef67",
+    "deeplinkUrl":"scbeasysim://purchase/254ae415-352c-48b2-9527-2e0190269976",
+    "userRefId": "7efe0db1-2af6-49b1-b9e3-71a83ed80227"
+  }
+}
+```
+
+### fail
+
+`4101`	The feature is not supported
+
+***
+
+## Retrieve Banking Transaction Details
+retrieves the details of a specific transaction given a transaction ID
+
+### URL
+`GET https://api-sandbox.partners.scb/partners/sandbox/​v2/​transactions/​{transactionId}`
+
+### Request Header
+REQUEST HEADER
+
+|Parameter | Type | Required | Description|
+|-- | -- | --|
+|authorization| String | Required | OAuth token obtained after the user has provided consent and the authorized partner calls the /v1/oauth/token endpoint to retrieve this token|
+|requestUId| String | Required | A unique identifier the client can generate to track the current request call|
+|resourceOwnerId| String | Required | The hash value of the userid, or your application id value|
+
+### Request Parameter
+REQUEST PARAMETER
+|Parameter | Type | Description|
+|-- | -- | --|
+|transactionId | String | ID from the transaction which was created in v3/deeplink/transactions|
+
+Example
+```
+{ 
+  "authorization": “Bearer <Your Access Token>”,
+  "requestUId": “646fdf72-5feb-48e8-baaa-54dafb8e6317”,
+  "resourceOwnerId": “<Your API Key>”
+}
+```
+### Success
+RESPONSE
+|Parameter | Type | Description|
+|- | - | -|
+|- | - | -|
+|- | - | -|
