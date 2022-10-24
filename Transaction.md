@@ -571,7 +571,438 @@ Example
 ### Success
 RESPONSE
 |Parameter | Type | Description|
-|- | - | -|
-|- | - | -|
-|- | - | -|
-|- | - | -|
+|-- | -- | --|
+|transactionId| String| A unique ID of the transaction, same as the request parameter|
+|userRefId | String | Hashed resourceOwnerId that our system will use to identify the user with|
+|transactionType | Enum | Type of payment the transaction was completed with value:
+• “PURCHASE”|
+|transactionSubType | Array of Enum | Subtype of payment the transaction was completed with possible values for the “PURCHASE” transaction:<br>
+<br>• “BP”: Bill Payment<br>
+<br>• “CCFA”: Credit Card Full Amount
+<br>
+<br>Note: Multiple values can be selected|
+|transactionMethod | Enum | Type of payment method customer chose
+Possible values:
+<br>• “BP”: Bill Payment
+<br>• “CCFA”: Credit Card Full Amount|
+|... | ... | ...|
+
+Example
+```
+{
+        "transactionId": "a4220ec2-bd0b-441f-b333-7c32d7b6d7f9",
+        "userRefId": "7b109a37-09ba-4a62-aa56-9ea7ea3e97ab",
+        "transactionType": "PURCHASE",
+        "transactionSubType": ["BP", "CCFA", "CCIPP"],
+        "transactionMethod": "BP",
+        "paidAmount": 3500.00,
+        "billPayment": {
+            "paymentAmount": 3500.00,
+            "accountTo": "001230083",
+            "ref1": "523863962",
+            "ref2": "2626539343",
+            "ref3": "ABC123",
+            "accountFrom": "029470043",
+        },
+        "creditCardFullAmount": {
+            "merchantId": "802913322065774",
+            "terminalId": "777200043828345",
+            "orderReference": "A091DPM9001",
+            "paymentAmount": 3500.00,
+            "approveCode": "300844",
+            "traceNo": "072538",
+            "accountFrom": null,
+            "merchantName": "Merchant1234"
+        },
+        "partnerId": "66900789566433434",
+        "partnerName": "Trusted Partner",
+        "sessionValidityPeriod": 60000,
+        "createdTimestamp": "2022-01-20T13:00:00+07:00",
+        "updatedTimestamp": "2022-01-20T13:41:00+07:00",
+        "fee": 10,
+        "statusCode": 1
+}
+```
+
+### fail
+
+`500` (Can’t retrieve the detail)
+
+***
+
+## QR Code Generation
+QR code generation of Thai QR Code standard Tag 30 (QR 30)
+
+### URL
+`Post https://api-sandbox.partners.scb/partners/sandbox/v1/payment/qrcode/create`
+
+### Request header
+REQUEST HEADER
+
+|Parameter | Type | Required| Description|
+|-- | -- | --|
+|content-type | String | Required| Content type of request payload
+Value:
+<br>- application/json|
+|authorization | String | Required | OAuth token obtained after the user has provided consent and the authorized partner calls the /v1/oauth/token endpoint to retrieve this token|
+|requestUId | String | Required| A unique identifier the client can generate to track the current request call|
+|resourceOwnerId | String | Required| The system identifier, use the value of apikey|
+
+Example
+```
+{ 
+  Content-Type: “application/json”
+  authorization: “Bearer <Your Access Token>”
+  requestUId: “1b01dff2-b3a3-4567-adde-cd9dd73c8b6d”
+  resourceOwnerId: “<Your API Key>”
+}
+```
+### Request body
+REQUEST BODY
+
+|Parameter | Type | Required| Description|
+|-- | -- |-- |--|
+|qrType | String | Required| Type of QR Code to request for generate QR code.
+<br>• “PP”: QR 30|
+|amount| String | Required | Amount of transaction with the length up to 13 characters including "." e.g. 100, 100.00|
+|ppType| String | Required| PromptPay Type for QR 30
+<br>Value: BILLERID|
+|ppId| String | Required| Biller ID
+Note: Partners can get on merchant profile of their application.
+Length: 15|
+|ref1 | String | Required| Reference number required for the relevant payment methods.
+Length: up to 20
+Data Type: [AZ09] English capital letter and number only
+|
+|ref2 | String| Optional| Reference number required for the relevant payment methods.
+Required if: Supporting Reference field under merchant profile of application is set to Two references.
+Length: up to 20
+Data Type: [AZ09] English capital letter and number only.
+|
+|ref3 | String | Optional| Reference number required for the relevant payment methods to identify endpoint for receiving payment confirmation.
+Format: Reference 3 Prefix + (value), example: SCB1234
+
+<br>Note: Partners can get the Reference 3 Prefix and set the Payment Confirmation Endpoint on merchant profile of their application.
+Length: up to 20
+Data Type: [AZ09] English capital letter and number only.|
+
+Example
+```
+{
+      "qrType": "PP",
+      "ppType": "BILLERID",
+      "ppId": "123456789012345",
+      "amount": "1.00",
+      "ref1": "REFERENCE1",
+      "ref2": "REFERENCE2",
+      "ref3": "SCB"
+}
+```
+### Success
+RESPONSE
+
+|Parameter | Type | Description|
+|-- | -- | --|
+|qrRawData | String | QR Data|
+|qrImage | String  | Base64 Image of QR|
+
+Example
+```
+{
+  "status": {
+    "code": 1000,
+    "description": "Success"
+},
+  "data": {
+    "qrRawData":"00020101021230676A000000677010112011512345678901234502",
+    "qrImage": "R0lGODdh9AH0AYAAAAAAAP///ywAAAAA9AH0AQAC/4yPq+UAADs="
+  }
+}
+```
+
+### fail
+
+`400` (Create QR failed)
+
+***
+
+## QR Slip Verification
+Checking the successful payment slip
+
+### URL
+`Post /qr/slip-Verification`
+
+### Request Header
+REQUEST HEADER
+|Parameter | Type | Description|
+|-- | -- | --|
+|resourceOwnerId| String | The system identifier, use the value of apikey|
+|requestUId| String  | A unique identifier the client can generate to track the current request call|
+|authorization| String  | OAuth token obtained after the user has provided consent and the authorized partner calls the /v1/oauth/token endpoint to retrieve this token|
+
+**Query String Parameter**
+|Parameter | Type | Description|
+|-- | -- | --|
+|transRef| String | Transaction Slip ID|
+|sendingBank| String  | Use 014 for SCB|
+
+Example
+```
+curl -X GET \  'https://api-sandbox.partners.scb/partners/sandbox/v1/payment/billpayment/transactions/{transRef}?sendingBank=014' \
+ -H 'authorization: Bearer <Your Access Token>' \
+  -H 'requestUID: 46577477-d5cf-4f46-8cb4-7508415ad838' \
+  -H 'resourceOwnerID: <Your API Key>'
+```
+
+### Success
+RESPONSE
+|Parameter | Type | Description|
+|transRef| String | Transaction Slip ID|
+|sendingBank | String | Sender Bank Code|
+|receivingBank | String | Receiving Bank Code|
+|transDate | String | Transaction Date|
+|transTime | String | Transaction Time|
+|sender | String | See Sender|
+|receiver | String | See Receiver|
+|amount | String | Transaction Amount|
+|paidLocalAmount | String | Local Amount|
+|paidLocalCurrency | String | Local Currency|
+|countryCode | String | Country Code|
+|ref1 | String | Reference 1|
+|ref2 | String | Reference 2|
+|ref3 | String | Reference 3|
+**SENDER**
+|Parameter | Type | Description|
+|-- | -- | --|
+|displayName | String | Display Name of payer|
+|name | String | Name of payer|
+|proxy | String | See Proxy|
+|account | String | See Account|
+
+**Receiver**
+|Parameter | Type | Description|
+|-- | -- | --|
+|displayName | String | Display Name of payee|
+|name | String | Name of payee|
+|proxy | String | See Proxy|
+|account | String | See Account|
+
+**Proxy**
+|Parameter | Type | Description|
+|-- | -- | --|
+|type | String | BILLERID|
+|value | String | Biller ID|
+
+**Account**
+|Parameter | Type | Description|
+|-- | -- | --|
+|type | String | BANKAC|
+|value | String | Account Number|
+
+Example
+```
+{
+    "status": {
+        "code": 1000,
+        "description": "Success"
+    },
+    "data": {
+        "transRef": "2022102377ssnYcjW1dpcPD",
+        "sendingBank": "014",
+        "receivingBank": "014",
+        "transDate": "20221023",
+        "transTime": "23:10:38",
+        "sender": {
+            "displayName": "Suchanakarn Chareurnkhun",
+            "name": "Suchanakarn Chareurnkhun",
+            "proxy": {
+                "type": "ACCOUNT",
+                "value": "9485650001"
+            },
+            "account": {
+                "type": "BANKAC",
+                "value": "9485650001"
+            }
+        },
+        "receiver": {
+            "displayName": "TestBiller1666462002",
+            "name": "TestBiller1666462002",
+            "proxy": {
+                "type": "BILLERID",
+                "value": "283406349134801"
+            },
+            "account": {
+                "type": "BANKAC",
+                "value": "0987654321"
+            }
+        },
+        "amount": "1",
+        "paidLocalAmount": "1",
+        "paidLocalCurrency": "764",
+        "countryCode": "TH",
+        "ref1": "ADSDA",
+        "ref2": "ADSDWD1256",
+        "ref3": "HCO"
+    }
+}
+```
+### fail
+
+`600` (Create value failed)
+
+***
+
+## Create Chat Transaction
+Creates a new transaction in chat between user and others user.
+
+### URL
+`POST /payment/chat/create`
+
+### REQUEST Body
+REQUEST BODY
+|Parameter | Type | Required | Description|
+|-- | -- | -- | --|
+|userId | String | Required | The id of the user|
+|amount | Int | Required | Amount of money user set|
+|desc | String | Optional | The description from the user setting|
+Example
+```
+{ 
+ 	  “userId”:“xxxxxxxxxxxxx”,
+  “reciever_userId”:“xxxxxxxxxxx”,
+  “payMethod_id”:“QR”,
+  “Amount”:“1000”,
+  “Desc”: “Netflix”
+}
+```
+### Success
+RESPONSE
+|Parameter | Type | Description|
+|-- | -- | --|
+|TransId | Sting | The id of our transaction|
+|userId | String | The id of the user|
+Example
+```
+{ 
+  “TransId”: “xxxxxxxxxx”,
+  “userId”: “xxxxxxxxxx”,
+}
+```
+### fail
+
+400 (user not found)
+401 (payment method not available)
+600 (transaction is unable to make)
+
+***
+
+## Get User KmuttPoint
+Show user owning amount of kmutt point 
+
+### URL
+`GET /KP`
+
+### REQUEST BODY
+REQUEST BODY
+
+| Parameter | Type | Required | Description| 
+| -- | -- | -- | --| 
+| userId | String | Required | The id of the user| 
+| KP_id | String | Required | The id of user kmutt point wallet| 
+Example
+```
+{ 
+ 	  “userId”:“sdaawda4154”,
+  “KP_id”:“sdaw442x1c5a4”
+}
+```
+### Success
+RESPONSE
+|Parameter | Type | Description|
+|-- | -- | --|
+|userId | String | Card owner name.|
+|KP_id | String | Token of the credit card|
+|Kpoint | decimal | Amount of point user have been own|
+
+Example
+```
+{ 
+  “userId”:“sdaawda4154”,
+  “KP_id”:“sdaw442x1c5a4”,
+  “Kpoint”: 20.5
+}
+```
+### fail
+
+`600` (kmutt point wallet can’t connect)
+
+***
+## Get User KmuttPoint History
+List all the history kmutt point have been use with.
+
+### URL
+`PUT /KP/history`
+
+### REQUEST BODY
+REQUEST BODY
+
+|Parameter | Type | Required | Description|
+|-- | -- | -- | --|
+|userId | String | Required | The id of the user|
+|KP_id | String | Required | The id of user kmutt point wallet|
+Example
+```
+{ 
+  “userId”:“sdaawda4154”,
+  “KP_id”:“sdaw442x1c5a4”
+}
+```
+### Success
+RESPONSE
+
+|Parameter | Type | Description|
+|-- | -- | --|
+|userId | String | The id of the user|
+|KP_id | String | The id of user kmutt point wallet|
+|TransHis_id | {id:String}[] | List all id of the transaction history|
+|point_get | Decimal | See getPoint|
+|point_use | Int | See usePoint|
+
+
+**GETPOINT**
+|Parameter | Type | Description|
+|-- | -- | --|
+|PointAmount | Decimal | Amount of point which get update|
+|PointGet_date | date | Getting point in date|
+|PointGet_at | time | Getting point at time|
+
+**USEPOINT**
+|Parameter | Type | Description|
+|-- | -- | --|
+|PointAmount | Decimal | Amount of point which get update|
+|PointUse_date | date | Using point in date|
+|PointUse_at | time | Usting point at time|
+
+Example
+```
+{ 
+ 	  “userId”: “sdaawda4154”,
+  “KP_id”: “sdaw442x1c5a4”,
+  “TransHis_id”: “[id:SDAKdlslc5},{id:jdajskjd5},...]”,
+  “Point_get”:{
+      “PointAmount”: “0.1”,
+      “PointGet_date”: “23:00:52”,
+      “PointGet_at”: “2022-10-24”
+   },
+  “Point_use”:{
+      “PointAmount”: “10”,
+      “PointUse_date”: “23:00:52”,
+      “PointUse_at”: “2022-10-24”
+   }
+}
+```
+### fail
+
+`600` (kmutt point wallet can’t connect to the history)
+
+***
