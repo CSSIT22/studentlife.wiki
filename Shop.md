@@ -1078,7 +1078,7 @@ Example
 POST a product to the database
 
 #### URL
-`GET /productAdd`
+`POST /productAdd`
 
 #### Request Body 
 | Parameter | Type | Description |
