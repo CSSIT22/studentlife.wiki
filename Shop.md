@@ -1151,6 +1151,48 @@ Example
 #### Fail
 `011`Cannot post the product
 
+***
+
+### Post a contact
+Post a new contact (seller) to database 
+
+#### URL
+`POST /newContact`
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|phoneNo| String| Phone no of the contact
+|address| String | Address of the contact
+|lineId | String | Line id of the contact
+
+Example
+```
+   {
+      "phoneNo": "098 999 9941",
+      "address" : "877 Si Lom, Silom, Bang Rak, Bangkok 10500",
+      "lineId": "hello11"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|contactId| int| Id of the contact
+|phoneNo| String| Phone no of the contact
+|address| String | Address of the contact
+|lineId | String | Line id of the contact
+
+Example
+```
+   {
+      "contactId": 4,
+      "phoneNo": "098 999 9941",
+      "address" : "877 Si Lom, Silom, Bang Rak, Bangkok 10500",
+      "lineId": "hello11"
+   }
+```
+#### Fail
+`013` Cannot post the contact
 # Methods to write about
 Write all the POST requests here
 
