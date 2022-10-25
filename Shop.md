@@ -1,12 +1,8 @@
 # Shop Module API
-# Not Complete
-### ToDo
-Implement Methods
-
 **this path goes under /shop/*****
 
 ***
-
+## Get Requests
 ### Get products in cart
 Get the product id of all the products in a user's cart
 
@@ -911,8 +907,9 @@ Example
 ```
 #### Fail
 `013` Cartid does not exist
-
 ***
+
+## POST Requests
 
 ### Post product to user's cart
 Post the productid to user's cart with 1 quantity
@@ -1297,21 +1294,152 @@ Example
 `015` Coupon code expired
 `016` User did not make an order with the required product before
 
-# Methods to write about
-Write all the POST requests here
+***
+## PUT Requests
+### Update quantity of product
+Put change the qunatity of a product in a user's cart
 
-Put update the quantity of user cart. 
-Provide: Quantity, CartId, ProductId
-Result: Changes the quantity of CartProduct
+#### URL
+`PUT /changeQtCart`
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|cartId| int| id of the cart
+|productId| int| id of the product
+|quantity|int | quantity of the product
+Example
+```
+   {
+      "cartId": 5,
+      "productId": 6,
+      "quantity": 7
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|cartId| int| id of the cart
+|productId| int| id of the product
+|quantity|int | quantity of the product
+Example
+```
+   {
+      "cartId": 5,
+      "productId": 6,
+      "quantity": 7
+   }
+```
+#### Fail
+`013` Cannot update quantity
+`014` product does not exist in the cart
+`015` Not enough stock
 
-Post delete from user’s cart
-Provide: ProductId, CartId
-Result: Remove CartId, ProductId, from cartProduct
+***
 
-Post delete multiple from user’s cart
-Provide:[ProductId,  CartId]
-Result: Remove CartId, ProductId, from cartProduct
+### Update order status
+PUT update the status of an order
 
-Put update the order status
-Provide: orderId, status
-Result: Update order status
+#### URL
+`PUT /orderStatus`
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|orderId| int| id of the order
+|status| String| Status of the order
+Example
+```
+   {
+      "orderId": 5,
+      "status": "Processing"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|orderId| int| id of the order
+|status| String| Status of the order
+Example
+```
+   {
+      "orderId": 5,
+      "status": "Processing"
+   }
+```
+#### Fail
+`013` Order does not exist
+`014` Cannot update order status
+
+***
+
+### Update product veiws
+PUT update the views of a product
+
+#### URL
+`PUT /viewChange`
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|productId| int| id of the product
+|views| int| Views of the order
+Example
+```
+   {
+      "productId": 8,
+      "views": 54441
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|productId| int| id of the product
+|views| int| Views of the order
+Example
+```
+   {
+      "productId": 8,
+      "views": 54441
+   }
+```
+#### Fail
+`013` Product does not exist
+`014` Cannot update product views
+
+***
+## Delete Requests
+### Delete product from cart
+Delete product(s) from a user's cart 
+
+#### URL
+`DELETE /productFromCart`
+#### Request Body 
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|cartId| int| id of the cart
+|products| Array of int| Array of productid
+Example
+```
+   {
+      "cartId": 5,
+      "productId": "[4,5,3,12,2]"
+   }
+```
+#### Success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|cartId| int| id of the cart
+|products| Array of int| Array of productid
+Example
+```
+   {
+      "cartId": 5,
+      "productId": "[4,5,3,12,2]"
+   }
+```
+#### Fail
+`013` Cannot delete the products
+`014` One or more products do not exist in the cart
+`015` Cart does not exist
