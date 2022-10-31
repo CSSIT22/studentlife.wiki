@@ -23,7 +23,7 @@ RESPONSE
 | userId  | string       | user id of target group from user profile module   |
 
 EXAMPLE 
-``` json
+```json
 { 
 “filterType”:"year",
 “filterValue”:"1",
@@ -37,7 +37,7 @@ EXAMPLE
 {“userId”: “12351”}
 ]
 } 
-```
+```json
 
 #### fail
 `400` (... not found) 
