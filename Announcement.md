@@ -171,6 +171,7 @@ PARAMS
 RESPONSE
 | Parameter     | Type | Description |
 | ----------- | ----------- |----------- |
+| postOnPage | object[] | post on page object|
 | postId     | int       | post id    |
 | topic  | string        | topic of this post      |
 | userId     | string      | user id of creator   |
@@ -179,34 +180,38 @@ RESPONSE
 
 EXAMPLE 
 ``` 
-{ 
-“postId”: 12134,
-“topic”: "Welcome to HELLO WORLD activity",
-“userId”: "1",
-“club”:”SAMO-SIT”,
-“pin”:true
- },
 {
-“postId”: 12144,
-“topic”: "KMUTT GAME on 31 Oct - 18 Nov 2022",
-“userId”: "3",
-“club”:”KMUTT student union”,
-“pin”:false
- },
-{ 
-“postId”: 12154,
-“topic”: "KMUTT cover dance",
-“userId”: "6",
-“club”:”KMUTT student union”,
-“pin”:false
- },
-{ 
-“postId”: 12235,
-“topic”: "KMUTT FIET festival",
-“userId”: "7",
-“club”:”KMUTT student union”,
-“pin”:false
- },
+  "postOnPage": [
+    {
+      "postId": 12134,
+      "topic": "Welcome to HELLO WORLD activity",
+      "userId": "1",
+      "club": "SAMO-SIT",
+      "pin": true
+    },
+    {
+      "postId": 12144,
+      "topic": "KMUTT GAME on 31 Oct - 18 Nov 2022",
+      "userId": "3",
+      "club": "KMUTT student union",
+      "pin": false
+    },
+    {
+      "postId": 12154,
+      "topic": "KMUTT cover dance",
+      "userId": "6",
+      "club": "KMUTT student union",
+      "pin": false
+    },
+    {
+      "postId": 12235,
+      "topic": "KMUTT FIET festival",
+      "userId": "7",
+      "club": "KMUTT student union",
+      "pin": false
+    }
+  ]
+}
 ```
 #### fail
 `400` (... not found)
@@ -229,6 +234,7 @@ PARAMS
 RESPONSE
 | Parameter     | Type | Description |
 | ----------- | ----------- |----------- |
+| creatorPage | object[] | post on creator page object|
 | postId     | int       | post id    |
 | topic  | string        | topic of this post      |
 | userId     | string       | user id of creator   |
@@ -237,34 +243,38 @@ RESPONSE
 
 EXAMPLE 
 ``` 
-{ 
-“postId”: 12134,
-“topic”: "Welcome to HELLO WORLD activity",
-“userId”: "1",
-“club”:”SAMO-SIT”,
-“status_post”:"approve"
- },
-{ 
-“postId”: 12244,
-“topic”: "SIT Valentine",
-“userId”: "1",
-“club”:”SAMO-SIT”,
-“status_post”:"waiting for approve"
- },
-{ 
-“postId”: 12554,
-“topic”: "SIT loykratong",
-“userId”: "1",
-“club”:”SAMO-SIT”,
-“status_post”:"disapprove"
- },
-{ 
-“postId”: 12635,
-“topic”: "SIT E-sport",
-“userId”: "1",
-“club”:”SAMO-SIT”,
-“status_post”:"waiting for approve"
- },
+{
+  "creatorPage": [
+    {
+      "postId": 12134,
+      "topic": "Welcome to HELLO WORLD activity",
+      "userId": "1",
+      "club": "SAMO-SIT",
+      "status_post": "approve"
+    },
+    {
+      "postId": 12244,
+      "topic": "SIT Valentine",
+      "userId": "1",
+      "club": "SAMO-SIT",
+      "status_post": "waiting for approve"
+    },
+    {
+      "postId": 12554,
+      "topic": "SIT loykratong",
+      "userId": "1",
+      "club": "SAMO-SIT",
+      "status_post": "disapprove"
+    },
+    {
+      "postId": 12635,
+      "topi": "SIT E-sport",
+      "userId": "1",
+      "club": "SAMO-SIT",
+      "status_post": "waiting for approve"
+    }
+  ]
+}
 ```
 #### fail
 `400` (... not found)
@@ -287,6 +297,7 @@ PARAMS
 RESPONSE
 | Parameter     | Type | Description |
 | ----------- | ----------- |----------- |
+| approvalPage | object[] | post on approval page object|
 | postId  | int      | post id    |
 | topic   | string       | topic of this post    |
 | detail  | string   | detail of post  | 
@@ -296,21 +307,25 @@ RESPONSE
 
 EXAMPLE 
 ``` 
-{ 
-“postId”:"45678",
-“topic”: "Welcome to HELLO WORLD activity",
-“detail”: "the HELLO WORLD activity is the activity for Year 1 who want to challenge yourself",
-“userId”: “15”,
-“club”: “SAMO-SIT”,
-“status_post”: “waiting for approve”  
-},
 {
-“postId”: 12154,
-“topic”: "KMUTT cover dance",
-“detail”: “Welcome to KMUTT cover dance”,
-“userId”: “65”,
-“club”: “KMUTT Student Union”,
-“status_post”: “waiting for approve”
+  "approvalPage": [
+    {
+      "postId": "45678",
+      "topic": "Welcome to HELLO WORLD activity",
+      "detail": "the HELLO WORLD activity is the activity for Year 1 who want to challenge yourself",
+      "userId": "15",
+      "club": "SAMO-SIT",
+      "status_post": "waiting for approve"
+    },
+    {
+      "postId": 12154,
+      "topic": "KMUTT cover dance",
+      "detail": "Welcome to KMUTT cover dance",
+      "userId": "65",
+      "club": "KMUTT Student Union",
+      "status_post": "waiting for approve"
+    }
+  ]
 }
 ```
 #### fail
@@ -337,21 +352,26 @@ PARAMS
 RESPONSE
 | Parameter     | Type | Description |
 | ----------- | ----------- |----------- |
+| recyclePage | object[] | post in recycle bin page object|
 | postId  | int      | post id    |
 | topic   | string       | topic of this post    |
 | status_post  | string  | status of post  |
 
 EXAMPLE 
 ``` 
-{ 
-“postId”:"45678",
-“topic”: "Welcome to HELLO WORLD activity",
-“status_post”: “delete”  
-},
 {
-“postId”: 12154,
-“topic”: "KMUTT cover dance",
-“status_post”: “delete”
+  "recyclePage": [
+    {
+      "postId": 45678,
+      "topic": "Welcome to HELLO WORLD activity",
+      "status_post": "delete”"
+    },
+    {
+      "postId": 12154,
+      "topic": "KMUTT cover dance",
+      "status_post": "delete"
+    }
+  ]
 }
 ```
 #### fail
