@@ -23,37 +23,35 @@ RESPONSE
 | userId  | string       | user id of target group from user profile module   |
 
 EXAMPLE 
-``` 
+```
 { 
-       “filterType”:"year",
-       “filterValue”:"1",
-       “targetUser”: [
-          {
-               “userId”: “14342”
-          },
-          {
-               “userId”: “32413”
-          },
-          {
-               “userId”: “12341”
-          },
-          {
-               “userId”: “12141”
-          },
-          {
-               “userId”: “12941”
-          },
-          {
-               “userId”: “13341”
-          },
-          {
-               “userId”: “12351”
-          }
-       ]
+“filterType”:"year",
+“filterValue”:"1",
+“targetUser”: [
+{
+“userId”: “14342”
+},
+{
+“userId”: “32413”
+},
+{
+“userId”: “12341”
+},
+{
+“userId”: “12141”
+},
+{
+“userId”: “12941”
+},
+{
+“userId”: “13341”
+},
+{
+“userId”: “12351”
+}
+]
 } 
 ```
-
-
 #### fail
 `400` (... not found) 
 
@@ -84,15 +82,29 @@ RESPONSE
 EXAMPLE 
 ``` 
 { 
-       approval : [
-          {“userId”: “14342”},
-          {“userId”: “32413”},
-          {“userId”: “12341”},
-          {“userId”: “12141”},
-          {“userId”: “12941”},
-          {“userId”: “13341”},
-          {“userId”: “12351”}
-       ]
+“approval” : [
+{
+“userId”: “14342”
+},
+{
+“userId”: “32413”
+},
+{
+“userId”: “12341”
+},
+{	
+“userId”: “12141”
+},
+{
+“userId”: “12941”
+},
+{
+“userId”: “13341”
+},
+{
+“userId”: “12351”
+}
+]
 }
 ```
 #### fail
@@ -127,12 +139,14 @@ RESPONSE
 
 EXAMPLE 
 ``` 
-{ “userId”: "1" ,
+{ 
+“userId”: "1" ,
 “topic”: "Welcome to HELLO WORLD activity",
 “detail”: "the HELLO WORLD activity is the activity for Year 1 who want to challenge yourself",
 “club”:”SAMO-SIT”,
 “filterType”:"year",
-“filterValue”:"1" } 
+“filterValue”:"1" 
+} 
 ```
 #### fail
 `400` (... not found) 
@@ -164,28 +178,32 @@ RESPONSE
 
 EXAMPLE 
 ``` 
-{ “postId”: 12134,
+{ 
+“postId”: 12134,
 “topic”: "Welcome to HELLO WORLD activity",
 “userId”: "1",
 “club”:”SAMO-SIT”,
 “pin”:true
  },
-{ “postId”: 12144,
+{
+“postId”: 12144,
 “topic”: "KMUTT GAME on 31 Oct - 18 Nov 2022",
 “userId”: "3",
 “club”:”KMUTT student union”,
 “pin”:false
  },
-{ “postId”: 12154,
+{ 
+“postId”: 12154,
 “topic”: "KMUTT cover dance",
 “userId”: "6",
-“club”:”KMUTT student union”
+“club”:”KMUTT student union”,
 “pin”:false
  },
-{ “postId”: 12235,
+{ 
+“postId”: 12235,
 “topic”: "KMUTT FIET festival",
 “userId”: "7",
-“club”:”KMUTT student union”
+“club”:”KMUTT student union”,
 “pin”:false
  },
 ```
@@ -218,25 +236,29 @@ RESPONSE
 
 EXAMPLE 
 ``` 
-{ “postId”: 12134,
+{ 
+“postId”: 12134,
 “topic”: "Welcome to HELLO WORLD activity",
 “userId”: "1",
 “club”:”SAMO-SIT”,
 “status_post”:"approve"
  },
-{ “postId”: 12244,
+{ 
+“postId”: 12244,
 “topic”: "SIT Valentine",
 “userId”: "1",
 “club”:”SAMO-SIT”,
 “status_post”:"waiting for approve"
  },
-{ “postId”: 12554,
+{ 
+“postId”: 12554,
 “topic”: "SIT loykratong",
 “userId”: "1",
 “club”:”SAMO-SIT”,
 “status_post”:"disapprove"
  },
-{ “postId”: 12635,
+{ 
+“postId”: 12635,
 “topic”: "SIT E-sport",
 “userId”: "1",
 “club”:”SAMO-SIT”,
@@ -273,14 +295,16 @@ RESPONSE
 
 EXAMPLE 
 ``` 
-{ “postId”:"45678",
+{ 
+“postId”:"45678",
 “topic”: "Welcome to HELLO WORLD activity",
 “detail”: "the HELLO WORLD activity is the activity for Year 1 who want to challenge yourself",
 “userId”: “15”,
 “club”: “SAMO-SIT”,
 “status_post”: “waiting for approve”  
 },
-{“postId”: 12154,
+{
+“postId”: 12154,
 “topic”: "KMUTT cover dance",
 “detail”: “Welcome to KMUTT cover dance”,
 “userId”: “65”,
@@ -318,11 +342,13 @@ RESPONSE
 
 EXAMPLE 
 ``` 
-{ “postId”:"45678",
+{ 
+“postId”:"45678",
 “topic”: "Welcome to HELLO WORLD activity",
 “status_post”: “delete”  
 },
-{“postId”: 12154,
+{
+“postId”: 12154,
 “topic”: "KMUTT cover dance",
 “status_post”: “delete”
 }
@@ -355,15 +381,18 @@ RESPONSE
 
 EXAMPLE 
 ``` 
-{“postId”:12134,
+{
+“postId”:12134,
 “userId”:”9”,
 “seenAt”:”2022-09-12 16:12:21”
 },
-{“postId”:12134,
+{
+“postId”:12134,
 “userId”:”13”,
 “seenAt”:”2022-09-18 14:10:11”
 },
-{“postId”:12134,
+{
+“postId”:12134,
 “userId”:”55”,
 “seenAt”:”2022-09-19 12:17:01”
 },
@@ -407,11 +436,12 @@ EXAMPLE
 “expiredDate”: "2023-08-30",
 “post_at”:”2022-04-13 12:23:12”,
 “status_post”: “waiting for approve”,
-addLanguage: [
-{ “languageId”: 02 ,
+“addLanguage”: [
+{ 
+“languageId”: 02 ,
 “topic”: "ยินดีตอนรับสู่กิจกรรม  HELLO WORLD",
 “detail”: "กิจกรรม HELLO WORLD เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-},...
+}
 ]
 }
 ```
@@ -435,7 +465,8 @@ RESPONSE
 
 EXAMPLE
 ```
-{ “postId”: “12778”,
+{ 
+“postId”: “12778”,
 “userId”: “64”,
 “languageId”: 01 ,
 “topic”: "Welcome to HELLO WORLD activity",
@@ -445,11 +476,12 @@ EXAMPLE
 “expiredDate”: "2023-08-30",
 “post_at”:”2022-04-13 12:23:12”,
 “status_post”: “waiting for approve”,
-addLanguage: [
-{ “languageId”: 02 ,
+“addLanguage”: [
+{ 
+“languageId”: 02 ,
 “topic”: "ยินดีตอนรับสู่กิจกรรม  HELLO WORLD",
 “detail”: "กิจกรรม HELLO WORLD เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-},...
+}
 ]
 }
 ```
@@ -617,8 +649,10 @@ REQUEST BODY
 
 EXAMPLE
 ```
-{ “postId”: 12345,
-“status”: true }
+{ 
+“postId”: 12345,
+“status”: true 
+}
 ```
 
 #### success 
@@ -634,12 +668,14 @@ RESPONSE
 
 EXAMPLE
 ```
-{ “page_userId”: "38",
+{ 
+“page_userId”: "38",
 “postId”: 12345,
 “topic”: “Welcome to KMUTT”,
 “creator_userId”: “88”,
 “club”: “KMUTT Student Union”
-“status”: true }
+“status”: true
+}
 ```
 
 #### fail
@@ -679,11 +715,12 @@ EXAMPLE
 “filterValue”:"1",
 “expiredDate”: "2023-08-30",
 “post_at”:”2022-04-13 12:23:12”
-addLanguage: [
-{ “languageId”: 02 ,
+“addLanguage”: [
+{ 
+“languageId”: 02 ,
 “topic”: "ยินดีตอนรับสู่กิจกรรม  SIT-Esport",
 “detail”: "กิจกรรม SIT-Esport เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-},...
+}
 ]
 }
 ```
@@ -714,11 +751,12 @@ EXAMPLE
 “filterValue”:"1",
 “expiredDate”: "2023-08-30",
 “post_at”:”2022-04-13 12:23:12”
-addLanguage: [
-{ “languageId”: 02 ,
+“addLanguage”: [
+{ 
+“languageId”: 02 ,
 “topic”: "ยินดีตอนรับสู่กิจกรรม  SIT-Esport",
 “detail”: "กิจกรรม SIT-Esport เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-},...
+}
 ]
 }
 ```
@@ -822,7 +860,9 @@ REQUEST BODY
 
 EXAMPLE
 ```
-{ “postId”: 12345}
+{ 
+“postId”: 12345
+}
 ```
 
 #### success 
@@ -833,11 +873,14 @@ RESPONSE
 
 EXAMPLE
 ```
-{ “postId”: 12345}
+{ 
+“postId”: 12345
+}
 ```
 
 #### fail
 `500` (create ... fail)
 ***
+
 
 
