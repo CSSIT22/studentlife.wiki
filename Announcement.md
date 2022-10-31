@@ -23,7 +23,7 @@ RESPONSE
 | userId  | string       | user id of target group from user profile module   |
 
 EXAMPLE 
-```json
+```yaml
 { 
      “filterType”:"year",
      “filterValue”:"1",
