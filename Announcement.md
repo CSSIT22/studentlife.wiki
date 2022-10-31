@@ -27,13 +27,13 @@ EXAMPLE
 { “filterType”:"year",
 “filterValue”:"1",
 targetUser: [
-> {“userId”: “14342”},
-> {“userId”: “32413”},
-> {“userId”: “12341”},
-> {“userId”: “12141”},
-> {“userId”: “12941”},
-> {“userId”: “13341”},
-> {“userId”: “12351”},
+{“userId”: “14342”},
+{“userId”: “32413”},
+{“userId”: “12341”},
+{“userId”: “12141”},
+{“userId”: “12941”},
+{“userId”: “13341”},
+{“userId”: “12351”},
 ]
 } 
 ```
