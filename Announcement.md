@@ -54,7 +54,7 @@ EXAMPLE
 
 ```
 #### fail
-`400` (... not found) 
+`000` (unknow) 
 
 ***
 
@@ -109,7 +109,7 @@ EXAMPLE
 }
 ```
 #### fail
-`400` (... not found) 
+`000` (unknow) 
 
 ***
 
@@ -150,7 +150,7 @@ EXAMPLE
 }
 ```
 #### fail
-`400` (... not found) 
+`000` (unknow) 
 
 ***
 
@@ -214,7 +214,7 @@ EXAMPLE
 }
 ```
 #### fail
-`400` (... not found)
+`000` (unknow)
 
 ***
 
@@ -277,7 +277,7 @@ EXAMPLE
 }
 ```
 #### fail
-`400` (... not found)
+`000` (unknow)
 
 ***
 ### get approve request in approval page (status post = waiting for approve) 
@@ -329,7 +329,7 @@ EXAMPLE
 }
 ```
 #### fail
-`400` (... not found) 
+`000` (unknow) 
 
 
 
@@ -375,7 +375,7 @@ EXAMPLE
 }
 ```
 #### fail
-`400` (... not found) 
+`000` (unknow)
 
 ***
 
@@ -396,6 +396,7 @@ PARAMS
 RESPONSE
 | Parameter     | Type | Description |
 | ----------- | ----------- |----------- |
+| seenPost | object[] | number of seen post object | 
 | postId    | int      | post id     |
 | userId    | string      | user id who already seen this post     |
 | seenAt    | datetime      | what time user seen this post     |
@@ -403,23 +404,27 @@ RESPONSE
 EXAMPLE 
 ``` 
 {
-“postId”:12134,
-“userId”:”9”,
-“seenAt”:”2022-09-12 16:12:21”
-},
-{
-“postId”:12134,
-“userId”:”13”,
-“seenAt”:”2022-09-18 14:10:11”
-},
-{
-“postId”:12134,
-“userId”:”55”,
-“seenAt”:”2022-09-19 12:17:01”
-},
+  "seenPost": [
+    {
+        "postId":12134,
+        "userId":"9",
+        "seenAt":"2022-09-12 16:12:21"
+        },
+        {
+        "postId":12134,
+        "userId":"13",
+        "seenAt":"2022-09-18 14:10:11"
+        },
+        {
+        "postId":12134,
+        "userId":"55",
+        "seenAt":"2022-09-19 12:17:01"
+        }
+  ]
+}
 ``` 
 #### fail
-`400` (... not found)
+`000` (unknow)
 
 ***
 
@@ -449,22 +454,23 @@ REQUEST BODY
 EXAMPLE
 ```
 {
-“languageId”: 01 ,
-“topic”: "Welcome to HELLO WORLD activity",
-“detail”: "the HELLO WORLD activity is the activity for Year 1 who want to challenge yourself"
-“filterType”:"year",
-“filterValue”:"1",
-“expiredDate”: "2023-08-30",
-“post_at”:”2022-04-13 12:23:12”,
-“status_post”: “waiting for approve”,
-“addLanguage”: [
-{ 
-“languageId”: 02 ,
-“topic”: "ยินดีตอนรับสู่กิจกรรม  HELLO WORLD",
-“detail”: "กิจกรรม HELLO WORLD เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
+  "languageId": 1,
+  "topic": "Welcome to HELLO WORLD activity",
+  "detail": "the HELLO WORLD activity is the activity for Year 1 who want to challenge yourself",
+  "filterType": "year",
+  "filterValue": "1",
+  "expiredDate": "2023-08-30",
+  "post_at": "2022-04-13 12:23:12",
+  "status_post": "waiting for approve",
+  "addLanguage": [
+    {
+      "languageId": 2,
+      "topic": "ยินดีตอนรับสู่กิจกรรม  HELLO WORLD",
+      "detail": "กิจกรรม HELLO WORLD เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
+    }
+  ]
 }
-]
-}
+
 ```
 
 #### success 
@@ -486,29 +492,28 @@ RESPONSE
 
 EXAMPLE
 ```
-{ 
-“postId”: “12778”,
-“userId”: “64”,
-“languageId”: 01 ,
-“topic”: "Welcome to HELLO WORLD activity",
-“detail”: "the HELLO WORLD activity is the activity for Year 1 who want to challenge yourself"
-“filterType”:"year",
-“filterValue”:"1",
-“expiredDate”: "2023-08-30",
-“post_at”:”2022-04-13 12:23:12”,
-“status_post”: “waiting for approve”,
-“addLanguage”: [
-{ 
-“languageId”: 02 ,
-“topic”: "ยินดีตอนรับสู่กิจกรรม  HELLO WORLD",
-“detail”: "กิจกรรม HELLO WORLD เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
+{
+  "languageId": 1,
+  "topic": "Welcome to HELLO WORLD activity",
+  "detail": "the HELLO WORLD activity is the activity for Year 1 who want to challenge yourself",
+  "filterType": "year",
+  "filterValue": "1",
+  "expiredDate": "2023-08-30",
+  "post_at": "2022-04-13 12:23:12",
+  "status_post": "waiting for approve",
+  "addLanguage": [
+    {
+      "languageId": 2,
+      "topic": "ยินดีตอนรับสู่กิจกรรม  HELLO WORLD",
+      "detail": "กิจกรรม HELLO WORLD เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
+    }
+  ]
 }
-]
-}
+
 ```
 
 #### fail
-`500` (create ... fail)
+`000` (unknow)
 
 ***
 ### record click delete on announcement page (remain in DB) put post's info in DeleteAt table 
@@ -529,9 +534,9 @@ REQUEST BODY
 EXAMPLE
 ```
 {
-“postId”: 41237413,
-“status_post”: “delete”
-“delete_time”: “2022-10-27 06:44:22”
+  "postId": 41237413,
+  "status_post": "delete",
+  "delete_time": "2022-10-27 06:44:22"
 }
 ```
 
@@ -547,15 +552,15 @@ RESPONSE
 EXAMPLE
 ```
 {
-“postId”: 41237413,
-“status_post”: “delete”,
-“delete_time”: “2022-10-27 06:44:22”
+  "postId": 41237413,
+  "status_post": "delete",
+  "delete_time": "2022-10-27 06:44:22"
 }
 ```
 
 
 #### fail
-`500` (create ... fail)
+`000` (unknow)
 
 
 
@@ -577,8 +582,8 @@ REQUEST BODY
 EXAMPLE
 ```
 {
-“postId”: 41237413,
-“seen_at”: “2022-10-27 06:44:22”
+  "postId": 41237413,
+  "seen_at": "2022-10-27 06:44:22"
 }
 ```
 
@@ -593,14 +598,14 @@ RESPONSE
 EXAMPLE
 ```
 {
-“postId”: 41237413,
-“seen_at”: “2022-10-27 06:44:22”
+  "postId": 41237413,
+  "seen_at": "2022-10-27 06:44:22"
 }
 ```
 
 
 #### fail
-`500` (create ... fail)
+`000` (unknow)
 
 
 
@@ -622,8 +627,8 @@ REQUEST BODY
 EXAMPLE
 ```
 {
-“postId”: 41237413,
-“approve_time”: “2022-10-27 09:40:22”
+  "postId": 41237413,
+  "approve_time": "2022-10-27 09:40:22"
 }
 ```
 
@@ -639,15 +644,15 @@ RESPONSE
 EXAMPLE
 ```
 {
-“postId”: 41237413,
-“userId”: “65”
-“approve_time”: “2022-10-27 09:40:22”
+  "postId": 41237413,
+  "userId": "65",
+  "approve_time": "2022-10-27 09:40:22"
 }
 ```
 
 
 #### fail
-`500` (create ... fail)
+`000` (unknow)
 
 
 
@@ -670,9 +675,9 @@ REQUEST BODY
 
 EXAMPLE
 ```
-{ 
-“postId”: 12345,
-“status”: true 
+{
+  "postId": 12345,
+  "status": true
 }
 ```
 
@@ -689,18 +694,18 @@ RESPONSE
 
 EXAMPLE
 ```
-{ 
-“page_userId”: "38",
-“postId”: 12345,
-“topic”: “Welcome to KMUTT”,
-“creator_userId”: “88”,
-“club”: “KMUTT Student Union”
-“status”: true
+{
+  "page_userId": "38",
+  "postId": 12345,
+  "topic": "Welcome to KMUTT",
+  "creator_userId": "88",
+  "club": "KMUTT Student Union",
+  "status": true
 }
 ```
 
 #### fail
-`500` (create ... fail)
+`000` (unknow)
 
 ***
 ### update to edit announcement post
@@ -728,21 +733,21 @@ REQUEST BODY
 EXAMPLE
 ```
 {
-“postId”: 41237413
-“languageId”: 01 ,
-“topic”: "Welcome to SIT-Esport activity",
-“detail”: "the SIT-Esport activity is the activity for Year 1 who want to challenge yourself"
-“filterType”:"year",
-“filterValue”:"1",
-“expiredDate”: "2023-08-30",
-“post_at”:”2022-04-13 12:23:12”
-“addLanguage”: [
-{ 
-“languageId”: 02 ,
-“topic”: "ยินดีตอนรับสู่กิจกรรม  SIT-Esport",
-“detail”: "กิจกรรม SIT-Esport เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-}
-]
+  "postId": 41237413,
+  "languageId": 1,
+  "topic": "Welcome to SIT-Esport activity",
+  "detail": "the SIT-Esport activity is the activity for Year 1 who want to challenge yourself",
+  "filterType": "year",
+  "filterValue": "1",
+  "expiredDate": "2023-08-30",
+  "post_a": "2022-04-13 12:23:12",
+  "addLanguage": [
+    {
+      "languageId": 2,
+      "topic": "ยินดีตอนรับสู่กิจกรรม  SIT-Esport",
+      "detail": "กิจกรรม SIT-Esport เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
+    }
+  ]
 }
 ```
 
@@ -764,26 +769,26 @@ RESPONSE
 EXAMPLE
 ```
 {
-“postId”: 41237413
-“languageId”: 01 ,
-“topic”: "Welcome to SIT-Esport activity",
-“detail”: "the SIT-Esport activity is the activity for Year 1 who want to challenge yourself"
-“filterType”:"year",
-“filterValue”:"1",
-“expiredDate”: "2023-08-30",
-“post_at”:”2022-04-13 12:23:12”
-“addLanguage”: [
-{ 
-“languageId”: 02 ,
-“topic”: "ยินดีตอนรับสู่กิจกรรม  SIT-Esport",
-“detail”: "กิจกรรม SIT-Esport เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-}
-]
+  "postId": 41237413,
+  "languageId": 1,
+  "topic": "Welcome to SIT-Esport activity",
+  "detail": "the SIT-Esport activity is the activity for Year 1 who want to challenge yourself",
+  "filterType": "year",
+  "filterValue": "1",
+  "expiredDate": "2023-08-30",
+  "post_a": "2022-04-13 12:23:12",
+  "addLanguage": [
+    {
+      "languageId": 2,
+      "topic": "ยินดีตอนรับสู่กิจกรรม  SIT-Esport",
+      "detail": "กิจกรรม SIT-Esport เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
+    }
+  ]
 }
 ```
 
 #### fail
-`500` (create ... fail)
+`000` (unknow)
 
 
 ***
@@ -803,8 +808,8 @@ REQUEST BODY
 EXAMPLE
 ```
 {
-“postId”: 41237413,
-“status_post”: “delete”
+  "postId": 41237413,
+  "status_post": "delete"
 }
 ```
 
@@ -818,13 +823,13 @@ RESPONSE
 EXAMPLE
 ```
 {
-“postId”: 41237413,
-“status_post”: “delete”
+  "postId": 41237413,
+  "status_post": "delete"
 }
 ```
 
 #### fail
-`500` (create ... fail)
+`000` (unknow)
 ***
 
 ### update status post by approve make decision 
@@ -843,8 +848,8 @@ REQUEST BODY
 EXAMPLE
 ```
 {
-“postId”: 41237413,
-“status_post”: “approve”
+  "postId": 41237413,
+  "status_post": "approve"
 }
 ```
 
@@ -858,13 +863,13 @@ RESPONSE
 EXAMPLE
 ```
 {
-“postId”: 41237413,
-“status_post”: “approve”
+  "postId": 41237413,
+  "status_post": "approve"
 }
 ```
 
 #### fail
-`500` (create ... fail)
+`000` (unknow)
 ***
 
 ### delete announcement post 
@@ -881,8 +886,8 @@ REQUEST BODY
 
 EXAMPLE
 ```
-{ 
-“postId”: 12345
+{
+  "postId": 12345
 }
 ```
 
@@ -894,13 +899,13 @@ RESPONSE
 
 EXAMPLE
 ```
-{ 
-“postId”: 12345
+{
+  "postId": 12345
 }
 ```
 
 #### fail
-`500` (create ... fail)
+`000` (unknow)
 ***
 
 
