@@ -24,7 +24,8 @@ RESPONSE
 
 EXAMPLE 
 ``` 
-{ “filterType”:"year",
+{ 
+“filterType”:"year",
 “filterValue”:"1",
 targetUser: [
 {“userId”: “14342”},
