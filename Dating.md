@@ -1,16 +1,14 @@
-# Using for Dating & Finding Friend's module
-
-## \*\*\*The fail status is not correct yet. We will fix them by today.
+# Dating & Finding Friend Module API
 
 **this path goes under /dating/*****
 
+## Swipe
 ### Navigates to the profile randomization page
-Navigates to the profile randomization page
+Get front and back user
 #### URL
 `GET /`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | front_user_id | String | User id of the user in the front |
@@ -114,7 +112,8 @@ EXAMPLE
 `````
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find the user / interest / faculty / age / gender ) <br>
+`401` ( Unauthorized )
 
 ***
 
@@ -124,7 +123,6 @@ Swipe to the left / Press Skip in the profile randomization page
 `POST /`
 
 #### REQUEST BODY
-REQUEST BODY
 
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
@@ -231,7 +229,10 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to add the data or failed to find the user / interest / faculty / age / gender ) <br>
+`401` ( Unauthorized ) <br>
+`429` ( Too many request ) <br>
+`507` ( Insufficient storage )
 
 ***
 
@@ -241,7 +242,6 @@ Swipe to the right / Press heart in the profile randomization page
 `POST /`
 
 #### REQUEST BODY
-REQUEST BODY
 
 RESPONSE
 | Parameter | Type | Description |
@@ -348,10 +348,12 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to add the data or failed to find the user / interest / faculty / age / gender or failed to add friend ) <br>
+`401` ( Unauthorized ) <br>
+`429` ( Too many request ) <br>
+`507` ( Insufficient storage )
 
 ***
-
 
 ### Navigates to the people that liked you page
 Navigates to the people that liked you page
@@ -359,7 +361,6 @@ Navigates to the people that liked you page
 `GET /likedyou`
 
 #### REQUEST BODY
-REQUEST BODY
 
 Only user_id is used in this case.
 
@@ -422,7 +423,8 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find the user / interest / faculty / age / gender ) <br>
+`401` ( Unauthorized )
 
 ***
 
@@ -432,7 +434,6 @@ Press Skip in the people that liked you page
 `POST /likedyou`
 
 #### REQUEST BODY
-REQUEST BODY
 
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
@@ -507,7 +508,9 @@ EXAMPLE
 `````
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to add the data or failed to find the user / interest / faculty / age / gender ) <br>
+`401` ( Unauthorized ) <br>
+`507` ( Insufficient storage )
 
 ***
 
@@ -517,7 +520,6 @@ Press heart in the people that liked you page
 `POST /likedyou`
 
 #### REQUEST BODY
-REQUEST BODY
 
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
@@ -592,7 +594,9 @@ EXAMPLE
 `````
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to add the data or failed to find the user / interest / faculty / age / gender or failed to add friend ) <br>
+`401` ( Unauthorized ) <br>
+`507` ( Insufficient storage )
 
 ***
 
@@ -602,7 +606,6 @@ Navigates to the people that you liked page
 `GET /youliked`
 
 #### REQUEST BODY
-REQUEST BODY
 
 Only user_id is used in this case.
 
@@ -665,7 +668,8 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find the user / interest / faculty / age / gender ) <br>
+`401` ( Unauthorized )
 
 ***
 
@@ -675,7 +679,6 @@ Navigates to the you are match with page
 `GET /match`
 
 #### REQUEST BODY
-REQUEST BODY
 
 Only user_id is used in this case.
 
@@ -706,7 +709,8 @@ EXAMPLE
 ```
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find the user ) <br>
+`401` ( Unauthorized )
 
 ***
 
@@ -716,7 +720,6 @@ Navigates to the dating option page
 `GET /option`
 
 #### REQUEST BODY
-REQUEST BODY
 
 Only user_id is used in this case.
 
@@ -747,7 +750,8 @@ EXAMPLE
 ```
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find the age min / age max / gender_pref / useAge / faculty_pref ) <br>
+`401` ( Unauthorized )
 
 ***
 
@@ -757,7 +761,6 @@ Submit dating option
 `POST /option`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | age_min | Int | Minimum age preference |
@@ -807,7 +810,9 @@ EXAMPLE
 ```
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find or add the age min / age max / gender_pref / useAge / faculty_pref / hasCompleteSetting ) <br>
+`401` ( Unauthorized ) <br>
+`507` ( Insufficient storage )
 
 ***
 
@@ -817,7 +822,6 @@ Updates dating options in the dating option page
 `PUT /option`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | age_min | Int | Minimum age preference |
@@ -929,7 +933,9 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find or update the age min / age max / gender_pref / useAge / faculty_pref / hasCompleteSetting ) <br>
+`401` ( Unauthorized ) <br>
+`507` ( Insufficient storage )
 
 ***
 
@@ -939,7 +945,6 @@ Get all tag of interest
 `GET /interest`
 
 #### REQUEST BODY
-REQUEST BODY
 
 Only user_id is used in this case.
 
@@ -976,7 +981,8 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find the interest or chosen_interest id/ name ) <br>
+`401` ( Unauthorized )
 
 ***
 
@@ -987,7 +993,6 @@ Sets tags of interest for the first time
 `POST /interest`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | interest_id | Int[] | The user chose 5 tags of interest |
@@ -1094,7 +1099,9 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to add the interest id/ name ) <br>
+`401` ( Unauthorized ) <br>
+`507` ( Insufficient storage )
 
 ***
 
@@ -1105,7 +1112,6 @@ Updates tags of interest
 `PUT /interest`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | interest_id | Int[] | The user chose 5 tags of interest |
@@ -1214,7 +1220,9 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to update the interest id/ name ) <br>
+`401` ( Unauthorized ) <br>
+`507` ( Insufficient storage )
 
 ***
 
@@ -1224,7 +1232,6 @@ Search a word for the interest tag
 `GET /query`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | search_input | String | Search Input |
@@ -1268,7 +1275,8 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`401` ( Unauthorized ) <br>
+`414` ( Query is too long )
 
 ***
 
@@ -1278,7 +1286,6 @@ Navigates to tutorial page / Go back to the first tutorial page
 `GET /tutorial/1`
 
 #### REQUEST BODY
-REQUEST BODY
 
 This page does not require a request from the database.
 
@@ -1289,8 +1296,9 @@ This page does not require a response from the database.
 
 #### fail
 
-`000` ( unknown )
-
+`400` ( Failed to find the image or gif ) <br>
+`401` ( Unauthorized ) <br>
+`404` ( Failed to go to the next page / Failed to come back to this page )
 ***
 
 ### Gets the next tutorial page / Go back to the previous tutorial page (except the first page)
@@ -1299,7 +1307,6 @@ Gets the next tutorial page / Go back to the previous tutorial page (except the 
 `GET /tutorial/:id`
 
 #### REQUEST BODY
-REQUEST BODY
 
 This page does not require a request from the database. Only the .gif image is required.
 
@@ -1310,17 +1317,17 @@ This page does not require a response from the database. Only the .gif image is 
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find the image or gif ) <br>
+`401` ( Unauthorized ) <br>
+`404` ( Failed to go to the next page / Failed to come back to this page )
 
 ***
-
-### Finishes the tutorial page
-Finishes the tutorial page
+### Finishes the tutorial page for the first time
+Finishes the tutorial page for the first time
 #### URL
 `POST /tutorial/:id`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | hasCompleteTutorial | Boolean | User has complete the tutorial |
@@ -1331,6 +1338,48 @@ EXAMPLE
     "hasCompleteTutorial":true
 }
 ```
+
+#### success
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|------:|
+| user_id | String | User id |
+| age_min | Int | Minimum age preference |
+| age_max | Int | Maximum age preference |
+| gender_pref | String | Gender preference |
+| useAge | Boolean | Determine whether you want to use age preference |
+| faculty_pref | String[] | Faculty preference |
+
+EXAMPLE 
+```json
+{
+    "User_id":"2",
+    "age_min":19,
+    "age_max":30,
+    "gender_pref":"m",
+    "useAge":true,
+    "faculty_pref":[
+        "School of Information Technology",
+        "Faculty of Engineering"
+    ]
+}
+```
+
+#### fail
+
+`400` ( Failed to add hasCompleteTutorial ) <br>
+`401` ( Unauthorized ) <br>
+`507` ( Insufficient storage )
+
+***
+### Finishes the tutorial page (Not the first time)
+Finishes the tutorial page (Not the first time)
+#### URL
+`PUT /tutorial/:id`
+
+#### REQUEST BODY
+
+Only user_id is used in this case.
 
 #### success
 RESPONSE
@@ -1421,17 +1470,16 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`401` ( Unauthorized )
 
 ***
-
+## Activity poll
 ### Navigate to the all activity poll page
 Navigate to the all activity poll page
 #### URL
 `GET /poll`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | interest_id | Int[] | Tags of interest ID of the user |
@@ -1495,7 +1543,9 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find the poll id/ poll_user_id/ Fname/ Lname/ header/ place / appoint_at/ poll_text/ participant_min/ participant_max/ isOpen/ create_at/ activity_interest_id ) <br>
+`401` ( Unauthorized ) <br>
+`429` ( Too many elements request )
 
 ***
 
@@ -1505,7 +1555,6 @@ Navigate to the your activity poll page
 `GET /poll/yourpoll`
 
 #### REQUEST BODY
-REQUEST BODY
 
 Only user_id is used in this case.
 
@@ -1513,7 +1562,7 @@ Only user_id is used in this case.
 RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
-| poll | Object[] | Poll object
+| poll | Object[] | Poll object |
 | poll_id | Int | Poll id |
 | poll_user_id | String | Id of user who creates the poll |
 | Fname | String | first name of user who creates the poll |
@@ -1560,7 +1609,9 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find the poll id/ poll_user_id/ Fname/ Lname/ header/ place / appoint_at/ poll_text/ participant_min/ participant_max/ isOpen/ create_at/ activity_interest_id/ applicant_user_id/ isAccepted ) <br>
+`401` ( Unauthorized ) <br>
+`429` ( Too many elements request )
 
 ***
 
@@ -1571,7 +1622,6 @@ Navigate to the applied activity poll page
 `GET /poll/appliedpoll`
 
 #### REQUEST BODY
-REQUEST BODY
 
 Only user_id is used in this case.
 
@@ -1629,7 +1679,9 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find the poll id/ poll_user_id/ Fname/ Lname/ header/ place / appoint_at/ poll_text/ participant_min/ participant_max/ isOpen/ create_at/ activity_interest_id/ applicant_user_id/ isAccepted/ applicant_register_at/ chat room is not found) <br>
+`401` ( Unauthorized ) <br>
+`429` ( Too many elements request )
 
 ***
 
@@ -1641,7 +1693,6 @@ Navigate to the create a poll page
 `GET /poll/create`
 
 #### REQUEST BODY
-REQUEST BODY
 
 Only user_id is used in this case.
 
@@ -1681,17 +1732,17 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find the interest or  favorite_res_id/ name ) <br>
+`401` ( Unauthorized )
 
 ***
 
-### Navigate to your poll
+### Navigate to your poll (only 1)
 Navigate to your poll (only 1)
 #### URL
 `GET /poll/yourpoll/:id`
 
 #### REQUEST BODY
-REQUEST BODY
 
 Only user_id is used in this case.
 
@@ -1744,7 +1795,9 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to find the poll id/ poll_user_id/ Fname/ Lname/ header/ place / appoint_at/ poll_text/ participant_min/ participant_max/ isOpen/ create_at/ activity_interest_id/ applicant_user_id/ isAccepted/ applicant_register_at) <br>
+`401` ( Unauthorized ) <br>
+`403` ( Forbidden )
 
 ***
 
@@ -1754,8 +1807,6 @@ Accept the applicant
 `PUT /poll/yourpoll/:id`
 
 #### REQUEST BODY
-REQUEST BODY
-
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | poll_id | Int | Poll id |
@@ -1819,7 +1870,8 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Failed to update isAccepted / applicant_user_id ) <br>
+`401` ( Unauthorized )
 
 ### Close the poll
 Close the poll
@@ -1827,7 +1879,6 @@ Close the poll
 `PUT /poll/yourpoll/:id`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | poll_id | Int | your poll id |
@@ -1894,7 +1945,8 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Fail to update isOpen/ poll_id ) <br>
+`401` ( Unauthorized )
 
 ***
 
@@ -1904,7 +1956,6 @@ Close the poll and accept all applicants
 `PUT /poll/yourpoll/:id`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | poll_id | Int | your poll id |
@@ -1984,7 +2035,8 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Fail to update isOpen/ isAccepted or fail to find applicant_user_id ) <br>
+`401` ( Unauthorized )
 
 ***
 
@@ -1994,7 +2046,6 @@ Delete the poll
 `DELETE /poll/yourpoll/:id`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | poll_id | Int | your poll id |
@@ -2058,7 +2109,9 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Fail to find poll_id ) <br>
+`401` ( Unauthorized ) <br>
+`405` ( Method not allow API calling DELETE )
 
 ***
 
@@ -2068,7 +2121,6 @@ Create the poll
 `POST /poll/create`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | poll_header | String | The header of the poll |
@@ -2142,7 +2194,9 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Fail to create poll id/ poll_user_id/ Fname/ Lname/ header/ place / appoint_at/ poll_text/ participant_min/ participant_max/ isOpen/ create_at /activity_interest_id) <br>
+`401` ( Unauthorized ) <br>
+`507` ( Insufficient storage )
 
 ***
 
@@ -2152,7 +2206,6 @@ Apply for an activity
 `PUT /poll`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | poll_id | Int | Poll id
@@ -2217,17 +2270,19 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Fail to find poll_id or create isAccepted/ applicant_register_at ) <br>
+`401` ( Unauthorized ) <br>
+`507` ( Insufficient storage )
 
 ***
 
+## Rating
 ### Navigates to the rating page
 Get all the user you are friended with
 #### URL
 `GET /rating`
 
 #### REQUEST BODY
-REQUEST BODY
 
 Only user_id is used in this case.
 
@@ -2261,7 +2316,8 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Fail to find another_user id/ status/ Fname/ Lname/ rate_score ) <br>
+`401` ( Unauthorized )
 
 ***
 
@@ -2271,7 +2327,6 @@ Give that user the rating when the score is currently not been given
 `POST /rating`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | rate_for_user_id | String | The user you will rate for’s user id |
@@ -2316,7 +2371,9 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Fail to find another_user id/ status/ rate_score or fail to add rate_score ) <br>
+`401` ( Unauthorized ) <br>
+`507` ( Insufficient storage )
 
 ***
 
@@ -2326,7 +2383,6 @@ Change the rating of another user
 `PUT /rating`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | rate_for_user_id | String | The user you will rate for’s user id |
@@ -2370,7 +2426,9 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Fail to find another_user id/ status/ rate_score or fail to update rate_score ) <br>
+`401` ( Unauthorized ) <br>
+`507` ( Insufficient storage )
 
 ***
 
@@ -2380,7 +2438,6 @@ Delete the rating of another user
 `DELETE /rating`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | rate_for_user_id | String | The user you will rate for’s user id |
@@ -2424,7 +2481,9 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`400` ( Fail to find another_user id/ status/ rate_score ) <br>
+`401` ( Unauthorized ) <br>
+`405` ( Method not allow API calling DELETE )
 
 ***
 
@@ -2434,7 +2493,6 @@ Get all the user according to the name you search
 `GET /rating/query`
 
 #### REQUEST BODY
-REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | search_input | String | Search Input |
@@ -2476,7 +2534,8 @@ EXAMPLE
 
 #### fail
 
-`000` ( unknown )
+`401` ( Unauthorized ) <br>
+`414` ( Query is too long )
 
 ***
 
