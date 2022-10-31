@@ -37,7 +37,7 @@ EXAMPLE
 {“userId”: “12351”}
 ]
 } 
-```json
+```
 
 #### fail
 `400` (... not found) 
