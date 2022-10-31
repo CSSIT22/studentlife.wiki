@@ -19,24 +19,26 @@ RESPONSE
 | ----------- | ----------- |----------- |
 | filterType  | string       | filter type of this post    |
 | filterValue  | string       | filter value of this post    |
-| userId  | string[]       | user id of target group from user profile module   |
+|targetUser| object[] | target user object
+| userId  | string       | user id of target group from user profile module   |
 
 EXAMPLE 
 ``` 
 { “filterType”:"year",
 “filterValue”:"1",
-target: [
+targetUser: [
 {“userId”: “14342”},
 {“userId”: “32413”},
 {“userId”: “12341”},
 {“userId”: “12141”},
 {“userId”: “12941”},
 {“userId”: “13341”},
-{“userId”: “12351”},... ]
+{“userId”: “12351”},
+]
 } 
 ```
 #### fail
-`000` (unknown) 
+`400` (... not found) 
 
 ***
 
@@ -59,22 +61,25 @@ PARAMS
 RESPONSE
 | Parameter     | Type | Description |
 | ----------- | ----------- |----------- |
-| userId  | string[]       | user id of approval from user profile module   |
+| approval | object[] | approval object|
+| userId  | string      | user id of approval from user profile module   |
 
 EXAMPLE 
 ``` 
-{ approval: [
+{ 
+approval : [
 {“userId”: “14342”},
 {“userId”: “32413”},
 {“userId”: “12341”},
 {“userId”: “12141”},
 {“userId”: “12941”},
 {“userId”: “13341”},
-{“userId”: “12351”},...]
+{“userId”: “12351”}
+]
 }
 ```
 #### fail
-`000` (unknown) 
+`400` (... not found) 
 
 ***
 
@@ -113,7 +118,7 @@ EXAMPLE
 “filterValue”:"1" } 
 ```
 #### fail
-`000` (unknown) 
+`400` (... not found) 
 
 ***
 
@@ -168,7 +173,7 @@ EXAMPLE
  },
 ```
 #### fail
-`000` (unknown) 
+`400` (... not found)
 
 ***
 
@@ -222,7 +227,7 @@ EXAMPLE
  },
 ```
 #### fail
-`000` (unknown) 
+`400` (... not found)
 
 ***
 ### get approve request in approval page (status post = waiting for approve) 
@@ -267,7 +272,7 @@ EXAMPLE
 }
 ```
 #### fail
-`000` (unknown) 
+`400` (... not found) 
 
 
 
@@ -306,7 +311,7 @@ EXAMPLE
 }
 ```
 #### fail
-`000` (unknown) 
+`400` (... not found) 
 
 ***
 
@@ -347,7 +352,7 @@ EXAMPLE
 },
 ``` 
 #### fail
-`000` (unknown) 
+`400` (... not found)
 
 ***
 
@@ -368,7 +373,7 @@ REQUEST BODY
 | filterValue  | string       | filter value of announcement      |
 | expiredDate   | date      | expired date of announcement      |
 | post_at   | int       | add more language       | 
-| addLanguage   | string[]       | add more language       | 
+| addLanguage   | object[]       | more language object    | 
 | status_post | string | status post is waiting for approve |
 
 
@@ -389,7 +394,8 @@ addLanguage: [
 { “languageId”: 02 ,
 “topic”: "ยินดีตอนรับสู่กิจกรรม  HELLO WORLD",
 “detail”: "กิจกรรม HELLO WORLD เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-},... ]
+},...
+]
 }
 ```
 
@@ -406,7 +412,7 @@ RESPONSE
 | filterValue  | string       | filter value of announcement      |
 | expiredDate   | date      | expired date of announcement      |
 | post_at   | int       | add more language       | 
-| addLanguage   | string[]       | add more language       | 
+| addLanguage   | object[]       | more language object     | 
 | status_post | string | status post is waiting for approve |
 
 
@@ -426,12 +432,13 @@ addLanguage: [
 { “languageId”: 02 ,
 “topic”: "ยินดีตอนรับสู่กิจกรรม  HELLO WORLD",
 “detail”: "กิจกรรม HELLO WORLD เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-},... ]
+},...
+]
 }
 ```
 
 #### fail
-`000` (unknown) 
+`500` (create ... fail)
 
 ***
 ### record click delete on announcement page (remain in DB) put post's info in DeleteAt table 
@@ -478,7 +485,7 @@ EXAMPLE
 
 
 #### fail
-`000` (unknown) 
+`500` (create ... fail)
 
 
 
@@ -523,7 +530,7 @@ EXAMPLE
 
 
 #### fail
-`000` (unknown) 
+`500` (create ... fail)
 
 
 
@@ -570,7 +577,7 @@ EXAMPLE
 
 
 #### fail
-`000` (unknown) 
+`500` (create ... fail)
 
 
 
@@ -619,7 +626,7 @@ EXAMPLE
 ```
 
 #### fail
-`000` (unknown) 
+`500` (create ... fail)
 
 ***
 ### update to edit announcement post
@@ -640,7 +647,7 @@ REQUEST BODY
 | filterValue  | string       | filter value of announcement      |
 | expiredDate   | date      | expired date of announcement      |
 | post_at   | int       | add more language       | 
-| addLanguage   | string[]       | add more language       | 
+| addLanguage   | object[]       | more language object      | 
 
 
 
@@ -659,7 +666,8 @@ addLanguage: [
 { “languageId”: 02 ,
 “topic”: "ยินดีตอนรับสู่กิจกรรม  SIT-Esport",
 “detail”: "กิจกรรม SIT-Esport เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-},... ]
+},...
+]
 }
 ```
 
@@ -675,7 +683,7 @@ RESPONSE
 | filterValue  | string       | filter value of announcement      |
 | expiredDate   | date      | expired date of announcement      |
 | post_at   | int       | add more language       | 
-| addLanguage   | string[]       | add more language       | 
+| addLanguage   | object[]       | more language object     | 
 
 
 EXAMPLE
@@ -693,12 +701,13 @@ addLanguage: [
 { “languageId”: 02 ,
 “topic”: "ยินดีตอนรับสู่กิจกรรม  SIT-Esport",
 “detail”: "กิจกรรม SIT-Esport เป็นกิจกรรมสำหรับน้องปีหนึ่งที่ต้องการท้าทายตัวเอง"
-},... ]
+},...
+]
 }
 ```
 
 #### fail
-`000` (unknown) 
+`500` (create ... fail)
 
 
 ***
@@ -739,7 +748,7 @@ EXAMPLE
 ```
 
 #### fail
-`000` (unknown) 
+`500` (create ... fail)
 ***
 
 ### update status post by approve make decision 
@@ -779,7 +788,7 @@ EXAMPLE
 ```
 
 #### fail
-`000` (unknown) 
+`500` (create ... fail)
 ***
 
 ### delete announcement post 
@@ -811,6 +820,7 @@ EXAMPLE
 ```
 
 #### fail
-`000` (unknown) 
+`500` (create ... fail)
 ***
+
 
