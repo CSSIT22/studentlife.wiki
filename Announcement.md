@@ -82,30 +82,30 @@ RESPONSE
 
 EXAMPLE 
 ``` 
-{ 
-“approval” : [
 {
-“userId”: “14342”
-},
-{
-“userId”: “32413”
-},
-{
-“userId”: “12341”
-},
-{	
-“userId”: “12141”
-},
-{
-“userId”: “12941”
-},
-{
-“userId”: “13341”
-},
-{
-“userId”: “12351”
-}
-]
+  "approval": [
+    {
+      "userId": "14342"
+    },
+    {
+      "userId": "32413"
+    },
+    {
+      "userId": "12341"
+    },
+    {
+      "userId": "12141"
+    },
+    {
+      "userId": "12941"
+    },
+    {
+      "userId": "13341"
+    },
+    {
+      "userId": "12351"
+    }
+  ]
 }
 ```
 #### fail
@@ -140,14 +140,14 @@ RESPONSE
 
 EXAMPLE 
 ``` 
-{ 
-“userId”: "1" ,
-“topic”: "Welcome to HELLO WORLD activity",
-“detail”: "the HELLO WORLD activity is the activity for Year 1 who want to challenge yourself",
-“club”:”SAMO-SIT”,
-“filterType”:"year",
-“filterValue”:"1" 
-} 
+{
+  "userId": "1",
+  "topic": "Welcome to HELLO WORLD activity",
+  "detail": "the HELLO WORLD activity is the activity for Year 1 who want to challenge yourself",
+  "club": "SAMO-SIT",
+  "filterType": "year",
+  "filterValue": "1"
+}
 ```
 #### fail
 `400` (... not found) 
