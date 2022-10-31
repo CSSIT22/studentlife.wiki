@@ -6,7 +6,7 @@ get userId that we have to send this announcement post to (target group of this 
 
 #### URL
 `GET /:post-id-to-find-target`
-``
+
 #### query params
 PARAMS
 | Parameter     | Type | Description |
@@ -23,33 +23,33 @@ RESPONSE
 | userId  | string       | user id of target group from user profile module   |
 
 EXAMPLE 
-``` json
+``` 
 { 
-“filterType”:"year",
-“filterValue”:"1",
-“targetUser”: [
-{
-“userId”: “14342”
-},
-{
-“userId”: “32413”
-},
-{
-“userId”: “12341”
-},
-{
-“userId”: “12141”
-},
-{
-“userId”: “12941”
-},
-{
-“userId”: “13341”
-},
-{
-“userId”: “12351”
-}
-]
+       “filterType”:"year",
+       “filterValue”:"1",
+       “targetUser”: [
+          {
+               “userId”: “14342”
+          },
+          {
+               “userId”: “32413”
+          },
+          {
+               “userId”: “12341”
+          },
+          {
+               “userId”: “12141”
+          },
+          {
+               “userId”: “12941”
+          },
+          {
+               “userId”: “13341”
+          },
+          {
+               “userId”: “12351”
+          }
+       ]
 } 
 ```
 
