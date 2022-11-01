@@ -70,17 +70,24 @@ loginDate|`Date`|Date of logging in
 tokenEndDate|`Date`|Life time of that token
 deviceInfo|`Object`|Detail of logged in device
 IP|`String`|IP address of logged in device
+deviceName|`String`|Name of the device
+OS|`String`|Device's Operation System
 
 Example
 ```json
 {
-  "userId": "7foVnXrr_hqdjhb2UjrOr",
+  "token": "7foVnXrr_hqdjhb2UjrOras@w4gs_23sdg2kllah",
   "studentId": "64130500271",
-  "fName": "SORRAWIT",
-  "lName": "KWANJA",
-  "email": "sorrawit.kwan@kmutt.ac.th",
-  "image": null,
-  "student_major": "Computer Science"
+  "loginId": "12334",
+  "loginDetail": {
+    "loginDate": "2022-10-31 15:30:25",
+    "tokenEndDate": "2022-10-31 19:10:25",
+    "deviceInfo": {
+      "IP": "134.45.223.22",
+      "deviceName": "IPhone 14",
+      "OS": "iOS",
+    },
+  }, 
 }
 ```
 
