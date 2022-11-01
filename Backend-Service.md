@@ -12,13 +12,13 @@ Response
 `200` OK Authorized success
 | Parameter | Type | Description |
 |-----------|------|-------------|
-userId|string|`id` of user from database
-studentId|string|st"dent id from university
-fName|string|First name of student
-lName|string|Last name of student
-email|string|Email of student from university
-image|bytes|Image of student profile
-student_major|string|Major of student
+userId|`String`|`id` of user from database
+studentId|`String`|st"dent id from university
+fName|`String`|First name of student
+lName|`String`|Last name of student
+email|`String`|Email of student from university
+image|`Bytes`|Image of student profile
+student_major|`String`|Major of student
 
 Example
 ```json
@@ -37,8 +37,19 @@ Example
 Response
 ###### Status Code
 `401` Authentication fail
-Example
+| Parameter | Type | Description |
+|-----------|------|-------------|
+Error|`Object`|Detail of Error
 
+Example
+```json
+{
+  "Error": {
+    "code": 401,
+    "message": "Authorization failed"
+  }
+}
+```
 
 ## Revoke Token
 
