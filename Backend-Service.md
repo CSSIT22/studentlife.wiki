@@ -136,7 +136,7 @@ Example
 #### Success
 Response
 ###### Status Code
-`200` OK Authorized success
+`200` OK Revoke success
 | Parameter | Type | Description |
 |-----------|------|-------------|
 token|`String`|Token that you want to revoke
