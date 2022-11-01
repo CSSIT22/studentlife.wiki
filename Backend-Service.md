@@ -110,6 +110,7 @@ Example
 #### Fail
 Response
 ###### Status Code
+`400` Failed to `GET` data
 `401` Authentication fail
 | Parameter | Type | Description |
 |-----------|------|-------------|
