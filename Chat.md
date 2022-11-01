@@ -31,6 +31,18 @@ roomid | String | RoomID
 message :"https://open.spotify.com/track/7fyVBKYJYMP42nNr9RFTAT?si=68c70d2b01de4890"}
 ```
 
+## Send message on chat room 
 
+### request
 
+`POST /chat/:roomid`
 
+**body json**
+
+Parameter | Type | Description
+-- | -- | --
+message | String | massage
+
+### response 
+
+add massage to massage table in database
