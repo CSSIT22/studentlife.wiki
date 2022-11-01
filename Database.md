@@ -46,12 +46,6 @@ erDiagram
   }
 
 
-  Friend {
-    Boolean status
-    DateTime date  
-  }
-
-
   Report {
     Int limit
     String reason
@@ -82,8 +76,6 @@ erDiagram
     Role o|--|| User_profile : "studentRole"
     Follow o{--|| User_profile : "follower"
     Follow o{--|| User_profile : "following"
-    Friend o{--|| User_profile : "friends"
-    Friend o{--|| User_profile : "friendsWith"
     Report o{--|| User_profile : "reporter"
     Report o{--|| User_profile : "reporting"
     Block_Friend o{--|| User_profile : "blocker"
