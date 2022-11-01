@@ -55,7 +55,8 @@ Example
 
 ## Revoke Token
 
-`GET /revoke`
+#### URL
+`GET /tokens`
 #### Success
 Response
 ###### Status Code
@@ -111,6 +112,7 @@ Example
 Response
 ###### Status Code
 `400` Failed to `GET` data
+
 `401` Authentication fail
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -128,7 +130,45 @@ Example
 }
 ```
 
-`DELETE /revoke/:id`
+#### URL
+`DELETE /revokeTokens`
+
+#### Success
+Response
+###### Status Code
+`200` OK Authorized success
+| Parameter | Type | Description |
+|-----------|------|-------------|
+token|`String`|Token that you want to revoke
+
+Example
+```json
+{
+  "token": "dgjklahoeghw9go2h3e809hdvoj2ef2ef2_weufh@w89f"
+}
+```
+
+#### Fail
+Response
+###### Status Code
+`400` Failed to revoke token
+
+`401` Authentication fail
+| Parameter | Type | Description |
+|-----------|------|-------------|
+Error|`Object`|Detail of Error
+code|`Int`|HTTP code
+message|`String`|Error message
+
+Example
+```json
+{
+  "Error": {
+    "code": 401,
+    "message": "Authorization failed"
+  }
+}
+```
 
 ## Word Report
 
