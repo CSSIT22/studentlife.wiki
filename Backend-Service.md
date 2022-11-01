@@ -13,7 +13,7 @@ Response
 | Parameter | Type | Description |
 |-----------|------|-------------|
 userId|string|`id` of user from database
-studentId|string|student id from university
+studentId|string|st"dent id from university
 fName|string|First name of student
 lName|string|Last name of student
 email|string|Email of student from university
@@ -23,13 +23,13 @@ student_major|string|Major of student
 Example
 ```json
 {
-  userId: '7foVnXrr_hqdjhb2UjrOr',
-  studentId: '64130500271',
-  fName: 'SORRAWIT',
-  lName: 'KWANJA',
-  email: 'sorrawit.kwan@kmutt.ac.th',
-  image: null,
-  student_major: 'Computer Science'
+  "userId": "7foVnXrr_hqdjhb2UjrOr",
+  "studentId": "64130500271",
+  "fName": "SORRAWIT",
+  "lName": "KWANJA",
+  "email": "sorrawit.kwan@kmutt.ac.th",
+  "image": null,
+  "student_major": "Computer Science"
 }
 ```
 
