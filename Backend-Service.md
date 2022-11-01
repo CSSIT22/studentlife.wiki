@@ -13,7 +13,7 @@ Response
 | Parameter | Type | Description |
 |-----------|------|-------------|
 userId|`String`|`id` of user from database
-studentId|`String`|st"dent id from university
+studentId|`String`|Student id from university
 fName|`String`|First name of student
 lName|`String`|Last name of student
 email|`String`|Email of student from university
@@ -56,8 +56,55 @@ Example
 ## Revoke Token
 
 `GET /revoke`
+#### Success
+Response
+###### Status Code
+`200` OK Request success
+| Parameter | Type | Description |
+|-----------|------|-------------|
+token|`String`|token (session) of that user's device
+studentId|`String`|Student id from university
+loginId|`String`|loginId of that token (session)
+loginDetail|`Object`|Detail of that login
+loginDate|`Date`|Date of logging in
+tokenEndDate|`Date`|Life time of that token
+deviceInfo|`Object`|Detail of logged in device
+IP|`String`|IP address of logged in device
 
-`DELETE /rekoke/:id`
+Example
+```json
+{
+  "userId": "7foVnXrr_hqdjhb2UjrOr",
+  "studentId": "64130500271",
+  "fName": "SORRAWIT",
+  "lName": "KWANJA",
+  "email": "sorrawit.kwan@kmutt.ac.th",
+  "image": null,
+  "student_major": "Computer Science"
+}
+```
+
+#### Fail
+Response
+###### Status Code
+`401` Authentication fail
+| Parameter | Type | Description |
+|-----------|------|-------------|
+Error|`Object`|Detail of Error
+code|`Int`|HTTP code
+message|`String`|Error message
+
+Example
+```json
+{
+  "Error": {
+    "code": 401,
+    "message": "Authorization failed"
+  }
+}
+```
+
+`DELETE /revoke/:id`
 
 ## Word Report
 
