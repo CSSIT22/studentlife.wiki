@@ -12,13 +12,13 @@ Response
 `200` OK Authorized success
 | Parameter | Type | Description |
 |-----------|------|-------------|
-userId|test|test
-studentId|test|test
-fName|test|test
-lName|test|test
-email|test|test
-image|test|test
-student_major|test|test
+userId|string|`id` of user from database
+studentId|string|student id from university
+fName|string|First name of student
+lName|string|Last name of student
+email|string|Email of student from university
+image|bytes|Image of student profile
+student_major|string|Major of student
 
 Example
 
