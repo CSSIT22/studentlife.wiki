@@ -40,6 +40,8 @@ Response
 | Parameter | Type | Description |
 |-----------|------|-------------|
 Error|`Object`|Detail of Error
+code|`Int`|HTTP code
+message|`String`|Error message
 
 Example
 ```json
