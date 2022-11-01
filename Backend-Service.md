@@ -75,20 +75,36 @@ OS|`String`|Device's Operation System
 
 Example
 ```json
-{
-  "token": "7foVnXrr_hqdjhb2UjrOras@w4gs_23sdg2kllah",
-  "studentId": "64130500271",
-  "loginId": "12334",
-  "loginDetail": {
-    "loginDate": "2022-10-31 15:30:25",
-    "tokenEndDate": "2022-10-31 19:10:25",
-    "deviceInfo": {
-      "IP": "134.45.223.22",
-      "deviceName": "IPhone 14",
-      "OS": "iOS",
-    },
-  }, 
-}
+[
+  {
+    "token": "7foVnXrr_hqdjhb2UjrOras@w4gs_23sdg2kllah",
+    "studentId": "64130500271",
+    "loginId": "12334",
+    "loginDetail": {
+      "loginDate": "2022-10-31 15:30:25",
+      "tokenEndDate": "2022-10-31 19:10:25",
+      "deviceInfo": {
+        "IP": "134.45.223.22",
+        "deviceName": "IPhone 14",
+        "OS": "iOS"
+      }
+    }
+  },
+  {
+    "token": "sOras@w4gs_23sdg2kldfsdfsdfsdfw3efiopjoislah",
+    "studentId": "64130500272",
+    "loginId": "23455",
+    "loginDetail": {
+      "loginDate": "2022-12-31 15:30:25",
+      "tokenEndDate": "2022-12-31 19:10:25",
+      "deviceInfo": {
+        "IP": "154.45.123.12",
+        "deviceName": "IPhone 10",
+        "OS": "iOS"
+      }
+    }
+  },
+]
 ```
 
 #### Fail
