@@ -70,6 +70,55 @@ erDiagram
     DateTime date  
   }
 
+
+  Student_Post {
+    String postId
+    DateTime date
+    Int score
+    Boolean seen  
+  }
+
+
+  Following_Rating {
+    String followingId
+    Int score  
+  }
+
+
+  Post_Body {
+    String text  
+  }
+
+
+  Image_Container {
+    String imgId
+    String imageAddress  
+  }
+
+
+  Video_Container {
+    String vidId
+    String vidAddress  
+  }
+
+
+  Student_Reacted {
+    String emoteId  
+  }
+
+
+  Student_Comment {
+    String comment
+    DateTime cmTime  
+  }
+
+
+  Repost {
+    String newPostId
+    String newUserId
+    DateTime newPostTime  
+  }
+
     User_profile o{--|| Major : "studentMajor"
     Detail o|--|| User_profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -82,4 +131,14 @@ erDiagram
     Block_Friend o{--|| User_profile : "blocking"
     EXP o|--|| User_profile : "student"
     Action_to_XP o|--|| EXP : "xpGain"
+    Student_Post o{--|| User_profile : "postOwner"
+    Following_Rating o{--|| User_profile : "scoreGiver"
+    Post_Body o|--|| Student_Post : "bodyOf"
+    Image_Container o{--|| Student_Post : "postImage"
+    Video_Container o{--|| Student_Post : "postVid"
+    Student_Reacted o{--|| User_profile : "user"
+    Student_Reacted o{--|| Student_Post : "post"
+    Student_Comment o{--|| User_profile : "user"
+    Student_Comment o{--|| Student_Post : "post"
+    Repost o{--|| Student_Post : "originalPost"
  ```
