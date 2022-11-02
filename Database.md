@@ -140,6 +140,55 @@ erDiagram
   
   }
 
+
+  User_Noti_Object {
+  
+  }
+
+
+  Noti_Object {
+    String notiObjectId
+    DateTime date
+    Boolean isRead
+    String url  
+  }
+
+
+  Template {
+    String templateId
+    String template  
+  }
+
+
+  Value {
+    String valueId
+    String value  
+  }
+
+
+  Module {
+    String moduleId
+    String moduleName  
+  }
+
+
+  Noti_Type {
+    String notiTypeId
+    String notiType
+    String notiTypeName
+    String notiTypeDesc  
+  }
+
+
+  Noti_Setting_Email {
+  
+  }
+
+
+  Noti_Setting_App {
+  
+  }
+
     User_profile o{--|| Major : "studentMajor"
     Detail o|--|| User_profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -170,4 +219,13 @@ erDiagram
     Hide_Post o{--|| Student_Post : "hided"
     Hide_Comment o{--|| User_profile : "hider"
     Hide_Comment o{--|| Student_Comment : "hided"
+    User_Noti_Object o{--|| Noti_Object : "notiObject"
+    User_Noti_Object o{--|| User_profile : "user"
+    Noti_Object o{--|| Template : "template"
+    Noti_Object o{--|| Module : "module"
+    Value o{--|| Noti_Object : "valueOf"
+    Noti_Setting_Email o|--|| User_profile : "userSetting"
+    Noti_Setting_Email o|--|| Noti_Type : "notiSetting"
+    Noti_Setting_App o|--|| User_profile : "userSetting"
+    Noti_Setting_App o|--|| Noti_Type : "notiSetting"
  ```
