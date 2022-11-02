@@ -191,7 +191,7 @@ Example
 #### Fail
 Response
 ###### Status Code
-`400` Failed to revoke token
+`400` Failed to report
 
 `401` Authentication fail
 | Parameter | Type | Description |
