@@ -46,7 +46,7 @@ erDiagram
   }
 
 
-  Report {
+  User_Report {
     Int limit
     String reason
     DateTime date  
@@ -73,7 +73,7 @@ erDiagram
 
   Student_Post {
     String postId
-    DateTime date
+    DateTime lastEdit
     Int score
     Boolean seen  
   }
@@ -108,6 +108,7 @@ erDiagram
 
 
   Student_Comment {
+    String commentId
     String comment
     DateTime cmTime  
   }
@@ -119,14 +120,34 @@ erDiagram
     DateTime newPostTime  
   }
 
+
+  Post_Report {
+    String reason  
+  }
+
+
+  Comment_Report {
+    String reason  
+  }
+
+
+  Hide_Post {
+  
+  }
+
+
+  Hide_Comment {
+  
+  }
+
     User_profile o{--|| Major : "studentMajor"
     Detail o|--|| User_profile : "student"
     Major o{--|| Faculty : "majorFaculty"
     Role o|--|| User_profile : "studentRole"
     Follow o{--|| User_profile : "follower"
     Follow o{--|| User_profile : "following"
-    Report o{--|| User_profile : "reporter"
-    Report o{--|| User_profile : "reporting"
+    User_Report o{--|| User_profile : "reporter"
+    User_Report o{--|| User_profile : "reporting"
     Block_Friend o{--|| User_profile : "blocker"
     Block_Friend o{--|| User_profile : "blocking"
     EXP o|--|| User_profile : "student"
@@ -141,4 +162,12 @@ erDiagram
     Student_Comment o{--|| User_profile : "commenter"
     Student_Comment o{--|| Student_Post : "commentOn"
     Repost o{--|| Student_Post : "originalPost"
+    Post_Report o{--|| User_profile : "reporter"
+    Post_Report o{--|| Student_Post : "reported"
+    Comment_Report o{--|| User_profile : "reporter"
+    Comment_Report o{--|| Student_Comment : "reported"
+    Hide_Post o{--|| User_profile : "hider"
+    Hide_Post o{--|| Student_Post : "hided"
+    Hide_Comment o{--|| User_profile : "hider"
+    Hide_Comment o{--|| Student_Comment : "hided"
  ```
