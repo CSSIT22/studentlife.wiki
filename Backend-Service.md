@@ -53,7 +53,7 @@ Example
 }
 ```
 
-## Revoke Token
+## Get Token
 
 #### URL
 `GET /tokens`
@@ -130,6 +130,7 @@ Example
 }
 ```
 
+## Revoke Token
 #### URL
 `DELETE /revokeTokens`
 
