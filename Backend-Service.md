@@ -176,10 +176,16 @@ Example
 #### Success
 Response
 ###### Status Code
-`200` OK Revoke success
+`200` OK Report success
 | Parameter | Type | Description |
 |-----------|------|-------------|
-token|`String`|Token that you want to revoke
+wordReportId|`String`|tes
+word|`String`|tes
+userId|`String`|tes
+reportDetail|`Object`|tes
+roomId|`String`|tes
+wordReportReason|`String`|tes
+reportDate|`Date`|tes
 
 Example
 ```json
