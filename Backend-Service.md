@@ -179,18 +179,25 @@ Response
 `200` OK Report success
 | Parameter | Type | Description |
 |-----------|------|-------------|
-wordReportId|`String`|tes
-word|`String`|tes
-userId|`String`|tes
-reportDetail|`Object`|tes
-roomId|`String`|tes
-wordReportReason|`String`|tes
-reportDate|`Date`|tes
+wordReportId|`String`|`id` of that report
+word|`String`|The word that got report
+userId|`String`|`id` of user who reported the word
+reportDetail|`Object`|Detail of the report
+roomId|`String`|The `id` of the room that report
+wordReportReason|`String`|Description of reason why the word got reported
+reportDate|`Date`|The date of reporting
 
 Example
 ```json
 {
-  "token": "dgjklahoeghw9go2h3e809hdvoj2ef2ef2_weufh@w89f"
+  "wordReportId": "dgjklahoeghw9go2h3e809hdvoj2ef2ef2_weufh@w89f",
+  "word": "ตู่",
+  "userId": "sdjklgwoeighoivshjiogpjwei0psehgk@sdxcjgh_",
+  "reportDetail": {
+    "roomId": "sdguoh892hf08wdh28jsdfpsodf_123",
+    "wordReportReason": "Rude",
+    "reportDate": "2022-12-31 15:30:25"
+  },
 }
 ```
 
