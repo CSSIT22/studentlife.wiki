@@ -136,9 +136,9 @@ erDiagram
     Post_Body o|--|| Student_Post : "bodyOf"
     Image_Container o{--|| Student_Post : "postImage"
     Video_Container o{--|| Student_Post : "postVid"
-    Student_Reacted o{--|| User_profile : "user"
-    Student_Reacted o{--|| Student_Post : "post"
-    Student_Comment o{--|| User_profile : "user"
-    Student_Comment o{--|| Student_Post : "post"
+    Student_Reacted o{--|| User_profile : "reacter"
+    Student_Reacted o{--|| Student_Post : "reactOn"
+    Student_Comment o{--|| User_profile : "commenter"
+    Student_Comment o{--|| Student_Post : "commentOn"
     Repost o{--|| Student_Post : "originalPost"
  ```
