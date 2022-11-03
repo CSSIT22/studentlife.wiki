@@ -285,6 +285,64 @@ erDiagram
     DateTime date  
   }
 
+
+  Announcement {
+    String postId
+    Int languageId
+    String annTopic
+    String annDetail
+    Int filterId
+    DateTime annCreated
+    DateTime annExpired
+    Boolean isApprove  
+  }
+
+
+  Announcement_Filter {
+    Int filterId
+    String filterType
+    String value  
+  }
+
+
+  Announcement_Language {
+    Int languageId
+    String language  
+  }
+
+
+  Post_To_Language {
+  
+  }
+
+
+  Announcement_Post {
+    Int statusId
+    String status  
+  }
+
+
+  Announcement_Delete {
+    Int delId
+    String postId
+    DateTime deleteAt  
+  }
+
+
+  Announcement_Pin {
+    Boolean status  
+  }
+
+
+  Announcement_Seen {
+    DateTime seenAt  
+  }
+
+
+  Announcement_Approve {
+    DateTime approveTime  
+  }
+
     User_Profile o{--|| Major : "studentMajor"
     Detail o|--|| User_Profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -339,4 +397,14 @@ erDiagram
     Task_Check o{--|| User_Profile : "userCheck"
     Task_History o{--|| Task : "editTask"
     Task_History o|--|| User_Profile : "editor"
+    Announcement o{--|| User_Profile : "annCreator"
+    Post_To_Language o{--|| Announcement : "post"
+    Post_To_Language o{--|| Announcement_Language : "language"
+    Announcement_Post o|--|| Announcement : "announcement"
+    Announcement_Pin o{--|| Announcement : "post"
+    Announcement_Pin o{--|| User_Profile : "user"
+    Announcement_Seen o{--|| Announcement : "post"
+    Announcement_Seen o{--|| User_Profile : "user"
+    Announcement_Approve o{--|| User_Profile : "approvedBy"
+    Announcement_Approve o|--|| Announcement : "postApprove"
  ```
