@@ -1229,7 +1229,7 @@ EXAMPLE
 ### Search for the interest tag
 Search a word for the interest tag
 #### URL
-`GET /query`
+`GET /interest/query`
 
 #### REQUEST BODY
 | Parameter | Type | Description |
