@@ -2277,10 +2277,13 @@ EXAMPLE
 ***
 
 ## Rating
+
+**this path goes under /rating/*****
+
 ### Navigates to the rating page
 Get all the user you are friended with
 #### URL
-`GET /rating`
+`GET /`
 
 #### REQUEST BODY
 
@@ -2324,7 +2327,7 @@ EXAMPLE
 ### Gives the rating
 Give that user the rating when the score is currently not been given
 #### URL
-`POST /rating`
+`POST /`
 
 #### REQUEST BODY
 | Parameter | Type | Description |
@@ -2380,7 +2383,7 @@ EXAMPLE
 ### Changes the rating
 Change the rating of another user 
 #### URL
-`PUT /rating`
+`PUT /`
 
 #### REQUEST BODY
 | Parameter | Type | Description |
@@ -2435,7 +2438,7 @@ EXAMPLE
 ### Deletes the rating
 Delete the rating of another user 
 #### URL
-`DELETE /rating`
+`DELETE /`
 
 #### REQUEST BODY
 | Parameter | Type | Description |
@@ -2490,7 +2493,7 @@ EXAMPLE
 ### Use search function to get the name
 Get all the user according to the name you search
 #### URL
-`GET /rating/query`
+`GET /query`
 
 #### REQUEST BODY
 | Parameter | Type | Description |
