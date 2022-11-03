@@ -1,7 +1,7 @@
 Here is our ER diagram 
 ```mermaid
 erDiagram
-  User_profile {
+  User_Profile {
     String userId
     String studentId
     String fName
@@ -22,13 +22,13 @@ erDiagram
 
 
   Major {
-    String majorId
+    Int majorId
     String majorName  
   }
 
 
   Faculty {
-    String facultyId
+    Int facultyId
     String facultyName  
   }
 
@@ -86,6 +86,7 @@ erDiagram
 
 
   Post_Body {
+    String bodyId
     String text  
   }
 
@@ -103,6 +104,11 @@ erDiagram
 
 
   Student_Reacted {
+  
+  }
+
+
+  Emote_Collection {
     String emoteId  
   }
 
@@ -189,43 +195,101 @@ erDiagram
   
   }
 
-    User_profile o{--|| Major : "studentMajor"
-    Detail o|--|| User_profile : "student"
+
+  Timetable {
+    String tableId
+    String eventId  
+  }
+
+
+  Event {
+    String eventId
+    String eventName
+    DateTime stTime
+    DateTime endTime
+    String eventTypeId
+    String descId  
+  }
+
+
+  Event_Place {
+    String placeId
+    String building
+    String room  
+  }
+
+
+  Description {
+    String desc  
+  }
+
+
+  Event_Type {
+    String eventTypeId
+    String eventType  
+  }
+
+
+  Course {
+    String courseId
+    String courseName
+    String lecturer  
+  }
+
+
+  Assignment {
+    String assignmentId
+    String assignmentName  
+  }
+
+
+  Schedule_Alert {
+    String alertId  
+  }
+
+    User_Profile o{--|| Major : "studentMajor"
+    Detail o|--|| User_Profile : "student"
     Major o{--|| Faculty : "majorFaculty"
-    Role o|--|| User_profile : "studentRole"
-    Follow o{--|| User_profile : "follower"
-    Follow o{--|| User_profile : "following"
-    User_Report o{--|| User_profile : "reporter"
-    User_Report o{--|| User_profile : "reporting"
-    Block_Friend o{--|| User_profile : "blocker"
-    Block_Friend o{--|| User_profile : "blocking"
-    EXP o|--|| User_profile : "student"
+    Role o|--|| User_Profile : "studentRole"
+    Follow o{--|| User_Profile : "follower"
+    Follow o{--|| User_Profile : "following"
+    User_Report o{--|| User_Profile : "reporter"
+    User_Report o{--|| User_Profile : "reporting"
+    Block_Friend o{--|| User_Profile : "blocker"
+    Block_Friend o{--|| User_Profile : "blocking"
+    EXP o|--|| User_Profile : "student"
     Action_to_XP o|--|| EXP : "xpGain"
-    Student_Post o{--|| User_profile : "postOwner"
-    Following_Rating o{--|| User_profile : "scoreGiver"
+    Student_Post o{--|| User_Profile : "postOwner"
+    Following_Rating o{--|| User_Profile : "scoreGiver"
     Post_Body o|--|| Student_Post : "bodyOf"
     Image_Container o{--|| Student_Post : "postImage"
     Video_Container o{--|| Student_Post : "postVid"
-    Student_Reacted o{--|| User_profile : "reacter"
+    Student_Reacted o{--|| User_Profile : "reacter"
     Student_Reacted o{--|| Student_Post : "reactOn"
-    Student_Comment o{--|| User_profile : "commenter"
+    Student_Reacted o{--|| Emote_Collection : "emotes"
+    Student_Comment o{--|| User_Profile : "commenter"
     Student_Comment o{--|| Student_Post : "commentOn"
     Repost o{--|| Student_Post : "originalPost"
-    Post_Report o{--|| User_profile : "reporter"
+    Post_Report o{--|| User_Profile : "reporter"
     Post_Report o{--|| Student_Post : "reported"
-    Comment_Report o{--|| User_profile : "reporter"
+    Comment_Report o{--|| User_Profile : "reporter"
     Comment_Report o{--|| Student_Comment : "reported"
-    Hide_Post o{--|| User_profile : "hider"
+    Hide_Post o{--|| User_Profile : "hider"
     Hide_Post o{--|| Student_Post : "hided"
-    Hide_Comment o{--|| User_profile : "hider"
+    Hide_Comment o{--|| User_Profile : "hider"
     Hide_Comment o{--|| Student_Comment : "hided"
     User_Noti_Object o{--|| Noti_Object : "notiObject"
-    User_Noti_Object o{--|| User_profile : "user"
+    User_Noti_Object o{--|| User_Profile : "user"
     Noti_Object o{--|| Template : "template"
     Noti_Object o{--|| Module : "module"
     Value o{--|| Noti_Object : "valueOf"
-    Noti_Setting_Email o|--|| User_profile : "userSetting"
+    Noti_Setting_Email o|--|| User_Profile : "userSetting"
     Noti_Setting_Email o|--|| Noti_Type : "notiSetting"
-    Noti_Setting_App o|--|| User_profile : "userSetting"
+    Noti_Setting_App o|--|| User_Profile : "userSetting"
     Noti_Setting_App o|--|| Noti_Type : "notiSetting"
+    Timetable o{--|| User_Profile : "tableUser"
+    Event o{--|| Event_Place : "hostAt"
+    Description o|--|| Event : "descOf"
+    Assignment o{--|| Course : "assignmentOfCourse"
+    Schedule_Alert o|--|| Event : "eventAlert"
  ```
