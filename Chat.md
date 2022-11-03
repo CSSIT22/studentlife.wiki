@@ -46,3 +46,69 @@ message | String | massage
 ### response 
 
 add massage to massage table in database
+
+## Delete massage from room chat 
+
+### request
+
+`POST /chat/:roomid`
+
+**body json**
+
+Parameter | Type | Description
+-- | -- | --
+message | String | massage
+
+### response 
+
+delete massage to massage table in database
+
+## Send message on chat room 
+
+### request
+
+`DELETE /chat/:roomid`
+
+**body json**
+
+Parameter | Type | Description
+-- | -- | --
+message | String | massage
+
+### response 
+
+delete massage to massage table in database
+
+## Delete Room chat 
+
+### request
+
+`DELETE /chat/:roomid`
+
+**params**
+
+Parameter | Type | Description
+-- | -- | --
+RoomID | String | RoomID
+
+### response 
+
+Delete room from database
+
+## Update property room
+
+### request
+
+`POST /chat/:roomid`
+
+**body json**
+
+Parameter | Type | Description
+-- | -- | --
+color | String | color theme
+userID | String | userID
+nickname | String | new user nickName
+
+### response 
+
+Update chat property
