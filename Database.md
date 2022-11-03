@@ -410,6 +410,76 @@ erDiagram
     String qrGen  
   }
 
+
+  Dating_Options {
+    Int ageMin
+    Int ageMax
+    String genderPref
+    Boolean useAge  
+  }
+
+
+  Faculty_Pref {
+    String facultyPref  
+  }
+
+
+  Card_Queue {
+    String userId  
+  }
+
+
+  User_Rating {
+    Int score  
+  }
+
+
+  Heart_History {
+    DateTime heartedAt
+    Boolean isSkipped  
+  }
+
+
+  Interest {
+    Int interestId
+    String interestName  
+  }
+
+
+  User_Interest {
+  
+  }
+
+
+  Dating_Enroll {
+    Boolean hasCompleteTutorial
+    Boolean hasCompleteSetting  
+  }
+
+
+  Activity_Poll {
+    String pollId
+    String pollName
+    String pollPlace
+    DateTime pollAppointAt
+    String pollText
+    Int participantMin
+    Int participantMax
+    Boolean isOpen
+    DateTime pollcreated  
+  }
+
+
+  Poll_Applicant {
+    Boolean isAccepted
+    DateTime registerTime  
+  }
+
+
+  Poll_Interest {
+  
+  }
+
     User_Profile o{--|| Major : "studentMajor"
     Detail o|--|| User_Profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -481,4 +551,20 @@ erDiagram
     Chat_Group o|--|| Chat_Room : "room"
     Message o{--|| Chat_Room : "messageInRoom"
     Chat_Quote o{--|| Chat_Room : "quoteFor"
+    Dating_Options o|--|| User_Profile : "user"
+    Faculty_Pref o{--|| Dating_Options : "user"
+    Card_Queue o{--|| User_Profile : "frontUser"
+    Card_Queue o{--|| User_Profile : "backUser"
+    User_Rating o{--|| User_Profile : "scoreGiver"
+    User_Rating o{--|| User_Profile : "scoreReceiver"
+    Heart_History o{--|| User_Profile : "heartGiver"
+    Heart_History o{--|| User_Profile : "heartReceiver"
+    User_Interest o{--|| User_Profile : "user"
+    User_Interest o{--|| Interest : "interest"
+    Dating_Enroll o|--|| User_Profile : "userDating"
+    Activity_Poll o{--|| User_Profile : "pollCreator"
+    Poll_Applicant o{--|| User_Profile : "user"
+    Poll_Applicant o{--|| Activity_Poll : "poll"
+    Poll_Interest o{--|| Activity_Poll : "pollInterest"
+    Poll_Interest o{--|| Interest : "interest"
  ```
