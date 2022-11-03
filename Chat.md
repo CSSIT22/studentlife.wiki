@@ -99,7 +99,7 @@ Delete room from database
 
 ### request
 
-`POST /chat/:roomid`
+`PUT /chat/:roomid`
 
 **body json**
 
@@ -108,6 +108,7 @@ Parameter | Type | Description
 color | String | color theme
 userID | String | userID
 nickname | String | new user nickName
+RoomID | String | RoomID
 
 ### response 
 
