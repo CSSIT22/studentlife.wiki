@@ -243,8 +243,46 @@ erDiagram
   }
 
 
-  Schedule_Alert {
-    String alertId  
+  Task {
+    String taskId
+    String taskName
+    String taskDesc
+    DateTime created
+    DateTime due
+    String taskType  
+  }
+
+
+  Task_Folder {
+    String folderId
+    String folderName  
+  }
+
+
+  Task_Group {
+    String groupId
+    String groupName  
+  }
+
+
+  User_To_Group {
+  
+  }
+
+
+  Task_Track {
+    String trackingId
+    Float percentage  
+  }
+
+
+  Task_Check {
+    Boolean isCheck  
+  }
+
+
+  Task_History {
+    DateTime date  
   }
 
     User_Profile o{--|| Major : "studentMajor"
@@ -291,5 +329,14 @@ erDiagram
     Event o{--|| Event_Place : "hostAt"
     Description o|--|| Event : "descOf"
     Assignment o{--|| Course : "assignmentOfCourse"
-    Schedule_Alert o|--|| Event : "eventAlert"
+    Task o{--|| User_Profile : "taskOfUser"
+    Task o{--|| Task_Folder : "inFolder"
+    Task o{--|| Task_Group : "inGroup"
+    User_To_Group o{--|| User_Profile : "user"
+    User_To_Group o{--|| Task_Group : "group"
+    Task_Track o|--|| User_Profile : "userTask"
+    Task_Check o|--|| Task : "taskCheck"
+    Task_Check o{--|| User_Profile : "userCheck"
+    Task_History o{--|| Task : "editTask"
+    Task_History o|--|| User_Profile : "editor"
  ```
