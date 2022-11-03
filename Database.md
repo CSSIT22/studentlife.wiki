@@ -53,7 +53,7 @@ erDiagram
   }
 
 
-  Block_Friend {
+  User_Blocked {
     Boolean status  
   }
 
@@ -343,6 +343,73 @@ erDiagram
     DateTime approveTime  
   }
 
+
+  Chat_User {
+    String username  
+  }
+
+
+  Chat_Room {
+    String roomId
+    String roomName
+    String chatColor
+    DateTime created
+    DateTime deleted
+    Room_Type roomType  
+  }
+
+
+  User_To_Room {
+    String nickname  
+  }
+
+
+  Chat_Group {
+    DateTime joined
+    DateTime lefted
+    String groupImg  
+  }
+
+
+  Message {
+    String messageId
+    String senderId
+    Message_Type messageType
+    DateTime created
+    Boolean isRead  
+  }
+
+
+  Chat_Quote {
+    Int quoteId
+    String userId
+    DateTime created
+    String text  
+  }
+
+
+  Chat_Sticker {
+    Int stickerId
+    String stickerName
+    String stickerLink  
+  }
+
+
+  Chat_Restaurant {
+    Int rKey
+    String restaurantId
+    String restaurantName  
+  }
+
+
+  Chat_Transaction {
+    Int tKey
+    Int transactionId
+    String payerId
+    String receiverId
+    String qrGen  
+  }
+
     User_Profile o{--|| Major : "studentMajor"
     Detail o|--|| User_Profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -351,8 +418,8 @@ erDiagram
     Follow o{--|| User_Profile : "following"
     User_Report o{--|| User_Profile : "reporter"
     User_Report o{--|| User_Profile : "reporting"
-    Block_Friend o{--|| User_Profile : "blocker"
-    Block_Friend o{--|| User_Profile : "blocking"
+    User_Blocked o{--|| User_Profile : "blocker"
+    User_Blocked o{--|| User_Profile : "blocking"
     EXP o|--|| User_Profile : "student"
     Action_to_XP o|--|| EXP : "xpGain"
     Student_Post o{--|| User_Profile : "postOwner"
@@ -407,4 +474,11 @@ erDiagram
     Announcement_Seen o{--|| User_Profile : "user"
     Announcement_Approve o{--|| User_Profile : "approvedBy"
     Announcement_Approve o|--|| Announcement : "postApprove"
+    Chat_User o|--|| User_Profile : "cUserToUser"
+    Chat_Room o{--|| User_Profile : "User_Profile"
+    User_To_Room o{--|| User_Profile : "user"
+    User_To_Room o{--|| Chat_Room : "room"
+    Chat_Group o|--|| Chat_Room : "room"
+    Message o{--|| Chat_Room : "messageInRoom"
+    Chat_Quote o{--|| Chat_Room : "quoteFor"
  ```
