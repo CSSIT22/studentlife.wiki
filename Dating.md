@@ -1283,7 +1283,7 @@ EXAMPLE
 ### Navigates to tutorial page / Go back to the first tutorial page
 Navigates to tutorial page / Go back to the first tutorial page
 #### URL
-`GET /tutorial/1`
+`GET /tutorial/welcome`
 
 #### REQUEST BODY
 
@@ -1325,7 +1325,7 @@ This page does not require a response from the database. Only the .gif image is 
 ### Finishes the tutorial page for the first time
 Finishes the tutorial page for the first time
 #### URL
-`POST /tutorial/:id`
+`POST /tutorial/:name`
 
 #### REQUEST BODY
 | Parameter | Type | Description |
