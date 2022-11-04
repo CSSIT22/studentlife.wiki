@@ -1068,6 +1068,46 @@ erDiagram
     DateTime lastUpdated  
   }
 
+
+  ShortLink_Quota {
+    Int remaining  
+  }
+
+
+  ShortLink {
+    String slId
+    String originalLink
+    String shortenLink
+    String password
+    DateTime expired  
+  }
+
+
+  ShortLink_Permission {
+    ShortLink_Permission_Type permType  
+  }
+
+
+  ShortLink_Permission_User {
+    Int permId  
+  }
+
+
+  ShortLink_Permission_Major {
+    Int permId  
+  }
+
+
+  ShortLink_Permission_Faculty {
+    Int permId  
+  }
+
+
+  ShortLink_Delete_Link {
+    String slId
+    DateTime deletedAt  
+  }
+
     User_Profile o{--|| Major : "studentMajor"
     Detail o|--|| User_Profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -1269,4 +1309,13 @@ erDiagram
     Question_Answer_Comment o{--|| User_Profile : "commentor"
     Question_Modvote o{--|| Question : "voteFor"
     Question_Modvote o{--|| User_Profile : "voteBy"
+    ShortLink_Quota o|--|| User_Profile : "user"
+    ShortLink o{--|| User_Profile : "linkCreator"
+    ShortLink_Permission o|--|| ShortLink : "permOf"
+    ShortLink_Permission_User o{--|| ShortLink : "sl"
+    ShortLink_Permission_User o{--|| User_Profile : "user"
+    ShortLink_Permission_Major o{--|| ShortLink : "sl"
+    ShortLink_Permission_Major o{--|| Major : "major"
+    ShortLink_Permission_Faculty o{--|| ShortLink : "sl"
+    ShortLink_Permission_Faculty o{--|| Faculty : "faculty"
  ```
