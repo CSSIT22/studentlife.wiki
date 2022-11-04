@@ -1108,6 +1108,90 @@ erDiagram
     DateTime deletedAt  
   }
 
+
+  Analytic_User_Access {
+    Boolean isGenUserReport
+    Boolean isGenOverallReport
+    Boolean isGenModuleReport
+    Boolean isViewModuleReport  
+  }
+
+
+  Analytic_Report {
+    Int reportId  
+  }
+
+
+  Analytic_Report_Module {
+    String moduleName
+    DateTime reportTime
+    Int unAuthorizedView
+    Int authorizedView
+    Int periodHours
+    Int totalRequest
+    Int userActive
+    String mostCountry  
+  }
+
+
+  Analytic_View {
+    String viewId
+    DateTime time
+    String url
+    String module
+    String location
+    String ip
+    String externalPlatform  
+  }
+
+
+  Analytic_External_Platform {
+    String epName
+    DateTime created  
+  }
+
+
+  Analytic_User_Report {
+    String reportId
+    DateTime reportedAt
+    Int timeActive
+    Int usedTimePerDay
+    Int totalRequest
+    DateTime start
+    DateTime end  
+  }
+
+
+  Analytic_View_In_User_Report {
+  
+  }
+
+
+  Analytic_Request {
+    String reqId
+    String userId
+    String module
+    DateTime time
+    String body
+    String ip
+    String deviceName
+    String location
+    String status  
+  }
+
+
+  Analytic_Device {
+    Int devId
+    String devName
+    String devOS
+    DateTime created  
+  }
+
+
+  Analytic_Request_In_User_Report {
+  
+  }
+
     User_Profile o{--|| Major : "studentMajor"
     Detail o|--|| User_Profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -1318,4 +1402,14 @@ erDiagram
     ShortLink_Permission_Major o{--|| Major : "major"
     ShortLink_Permission_Faculty o{--|| ShortLink : "sl"
     ShortLink_Permission_Faculty o{--|| Faculty : "faculty"
+    Analytic_User_Access o|--|| User_Profile : "user"
+    Analytic_Report_Module o{--|| User_Profile : "genBy"
+    Analytic_Report_Module o{--|| Analytic_Report : "moduleOf"
+    Analytic_External_Platform o|--|| Analytic_Device : "platformOf"
+    Analytic_User_Report o{--|| User_Profile : "genBy"
+    Analytic_View_In_User_Report o{--|| Analytic_User_Report : "userreport"
+    Analytic_View_In_User_Report o{--|| Analytic_View : "view"
+    Analytic_Device o{--|| Analytic_Request : "deviceOf"
+    Analytic_Request_In_User_Report o{--|| Analytic_Request : "request"
+    Analytic_Request_In_User_Report o{--|| Analytic_View : "view"
  ```
