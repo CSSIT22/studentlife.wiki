@@ -486,7 +486,8 @@ erDiagram
     String communityName
     String communityOwnerId
     String communityDesc
-    Boolean communityPrivacy  
+    Boolean communityPrivacy
+    Bytes communityPhoto  
   }
 
 
@@ -590,6 +591,63 @@ erDiagram
 
   Direct_Access {
     String daId  
+  }
+
+
+  User_Back {
+    String userId
+    String token  
+  }
+
+
+  Login_Info {
+    String loginId  
+  }
+
+
+  Login_Detail {
+    DateTime loginDate
+    DateTime tokenExpired
+    String deviceInfo
+    String ip  
+  }
+
+
+  Logout_Info {
+    String logoutId  
+  }
+
+
+  Logout_Detail {
+    DateTime logoutDate
+    String deviceInfo
+    String ip  
+  }
+
+
+  Ban_Status {
+    String banId
+    String reason
+    Int instance
+    DateTime banFrom
+    DateTime banTo  
+  }
+
+
+  wordReport {
+    String word  
+  }
+
+
+  wordReportDetail {
+    String reason
+    DateTime reportedAt  
+  }
+
+
+  Filtered_Word {
+    Int wordReportId
+    String word  
   }
 
     User_Profile o{--|| Major : "studentMajor"
@@ -705,6 +763,14 @@ erDiagram
     Major_Access o{--|| File_Access : "mFileAccessId"
     Major_Access o{--|| Major : "haveAccess"
     Direct_Access o{--|| File_Access : "dFileAccessId"
-    Direct_Access o{--|| User_Profile : "sender"
-    Direct_Access o{--|| User_Profile : "receiver"
+    Direct_Access o{--|| User_Profile : "haveAccess"
+    Login_Info o{--|| User_Back : "login"
+    Login_Detail o|--|| Login_Info : "detailOf"
+    Logout_Info o{--|| User_Back : "logout"
+    Logout_Detail o|--|| Logout_Info : "detailOf"
+    Ban_Status o{--|| User_Profile : "user"
+    wordReport o{--|| User_Profile : "reporter"
+    wordReport o{--|| Filtered_Word : "reportedWord"
+    wordReportDetail o|--|| wordReport : "detailOf"
+    wordReportDetail o{--|| Chat_Room : "reportFrom"
  ```
