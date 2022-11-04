@@ -518,7 +518,7 @@ erDiagram
 
 
   Community_Post {
-  
+    Boolean isPinned  
   }
 
 
@@ -917,6 +917,84 @@ erDiagram
     DateTime seenAt  
   }
 
+
+  SReview_Shop {
+    String shopId
+    String shopName
+    String shopType
+    String open
+    String close
+    String phoneNo
+    String address
+    String latitude
+    String longitude
+    Float aveRating
+    Int reviewReceived  
+  }
+
+
+  SReview_Shop_Image {
+    Int imageId
+    String image  
+  }
+
+
+  SReview_Review {
+    String reviewId  
+  }
+
+
+  SReview_Shop_Review {
+    DateTime reviewedAt
+    String text
+    Int rating
+    Int likeReceived  
+  }
+
+
+  SReview_Restaurant_Review {
+    DateTime reviewedAt
+    String text
+    Int rating
+    Int likeReceived  
+  }
+
+
+  SReview_Review_Image {
+    Int imageId
+    String image  
+  }
+
+
+  SReview_Comment {
+    Int commentId
+    String userId
+    String text
+    DateTime commentedAt
+    Int likeReceived  
+  }
+
+
+  SReview_Shop_Review_Like {
+  
+  }
+
+
+  SReview_Restaurant_Review_Like {
+  
+  }
+
+
+  SReview_Comment_Like {
+  
+  }
+
+
+  SReview_Suggestion {
+    Int suggestId
+    String suggestion  
+  }
+
     User_Profile o{--|| Major : "studentMajor"
     Detail o|--|| User_Profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -1088,4 +1166,20 @@ erDiagram
     Restaurant_Favorite_By_User o{--|| Restaurant : "restaurant"
     Restaurant_Seen_By_User o{--|| User_Profile : "user"
     Restaurant_Seen_By_User o{--|| Restaurant : "restaurant"
+    SReview_Shop_Image o{--|| SReview_Shop : "imageOf"
+    SReview_Shop_Review o|--|| SReview_Review : "review"
+    SReview_Shop_Review o{--|| SReview_Shop : "reviewOf"
+    SReview_Shop_Review o{--|| User_Profile : "reviewBy"
+    SReview_Restaurant_Review o|--|| SReview_Review : "review"
+    SReview_Restaurant_Review o{--|| Restaurant : "reviewOf"
+    SReview_Restaurant_Review o{--|| User_Profile : "reviewBy"
+    SReview_Review_Image o{--|| SReview_Review : "imageOf"
+    SReview_Comment o{--|| SReview_Review : "commentOf"
+    SReview_Shop_Review_Like o{--|| SReview_Shop_Review : "shopReview"
+    SReview_Shop_Review_Like o{--|| User_Profile : "user"
+    SReview_Restaurant_Review_Like o{--|| SReview_Restaurant_Review : "restaurantReview"
+    SReview_Restaurant_Review_Like o{--|| User_Profile : "user"
+    SReview_Comment_Like o{--|| SReview_Comment : "comment"
+    SReview_Comment_Like o{--|| User_Profile : "user"
+    SReview_Suggestion o{--|| User_Profile : "user"
  ```
