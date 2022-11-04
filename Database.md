@@ -113,7 +113,7 @@ erDiagram
   }
 
 
-  Student_Comment {
+  Post_Comment {
     String commentId
     String comment
     DateTime cmTime  
@@ -480,6 +480,118 @@ erDiagram
   
   }
 
+
+  Community {
+    String communityId
+    String communityName
+    String communityOwnerId
+    String communityDesc
+    Boolean communityPrivacy  
+  }
+
+
+  Community_User {
+    DateTime joined  
+  }
+
+
+  Community_Blacklist {
+    DateTime since  
+  }
+
+
+  Community_Role {
+  
+  }
+
+
+  Community_Tag {
+  
+  }
+
+
+  Tag {
+    Int tagId
+    String tagName
+    String tagDesc  
+  }
+
+
+  Community_Post {
+  
+  }
+
+
+  Community_File {
+  
+  }
+
+
+  File_Info {
+    String fileId
+    String fileName
+    String fileSender
+    String sendType
+    String fileDesc
+    DateTime fileExpired  
+  }
+
+
+  User_Show_File {
+  
+  }
+
+
+  File_Comment {
+    String commentId
+    String commentText
+    DateTime commentedAt  
+  }
+
+
+  Folder {
+    String folderId
+    String folderName  
+  }
+
+
+  Sub_Folder {
+    String sFolderId
+    String sFolderName  
+  }
+
+
+  File_In_Folder {
+  
+  }
+
+
+  File_Access {
+    String accessId
+    String fileId
+    String accessType  
+  }
+
+
+  Everyone_Access {
+    String eaId  
+  }
+
+
+  Community_Access {
+    String caId  
+  }
+
+
+  Major_Access {
+    String maId  
+  }
+
+
+  Direct_Access {
+    String daId  
+  }
+
     User_Profile o{--|| Major : "studentMajor"
     Detail o|--|| User_Profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -500,17 +612,17 @@ erDiagram
     Student_Reacted o{--|| User_Profile : "reacter"
     Student_Reacted o{--|| Student_Post : "reactOn"
     Student_Reacted o{--|| Emote_Collection : "emotes"
-    Student_Comment o{--|| User_Profile : "commenter"
-    Student_Comment o{--|| Student_Post : "commentOn"
+    Post_Comment o{--|| User_Profile : "commenter"
+    Post_Comment o{--|| Student_Post : "commentOn"
     Repost o{--|| Student_Post : "originalPost"
     Post_Report o{--|| User_Profile : "reporter"
     Post_Report o{--|| Student_Post : "reported"
     Comment_Report o{--|| User_Profile : "reporter"
-    Comment_Report o{--|| Student_Comment : "reported"
+    Comment_Report o{--|| Post_Comment : "reported"
     Hide_Post o{--|| User_Profile : "hider"
     Hide_Post o{--|| Student_Post : "hided"
     Hide_Comment o{--|| User_Profile : "hider"
-    Hide_Comment o{--|| Student_Comment : "hided"
+    Hide_Comment o{--|| Post_Comment : "hided"
     User_Noti_Object o{--|| Noti_Object : "notiObject"
     User_Noti_Object o{--|| User_Profile : "user"
     Noti_Object o{--|| Template : "template"
@@ -567,4 +679,32 @@ erDiagram
     Poll_Applicant o{--|| Activity_Poll : "poll"
     Poll_Interest o{--|| Activity_Poll : "pollInterest"
     Poll_Interest o{--|| Interest : "interest"
+    Community_User o{--|| User_Profile : "user"
+    Community_User o{--|| Community : "community"
+    Community_Blacklist o{--|| User_Profile : "user"
+    Community_Blacklist o{--|| Community : "community"
+    Community_Role o{--|| User_Profile : "user"
+    Community_Role o{--|| Community : "community"
+    Community_Role o{--|| Role : "role"
+    Community_Tag o{--|| Community : "community"
+    Community_Tag o{--|| Tag : "tag"
+    Community_Post o|--|| Student_Post : "post"
+    Community_Post o{--|| Community : "community"
+    Community_File o|--|| File_Info : "file"
+    Community_File o{--|| Community : "community"
+    User_Show_File o{--|| User_Profile : "user"
+    User_Show_File o{--|| File_Info : "file"
+    File_Comment o{--|| File_Info : "commentOn"
+    File_Comment o{--|| User_Profile : "commentor"
+    Sub_Folder o{--|| Folder : "parentFolder"
+    File_In_Folder o{--|| File_Info : "file"
+    File_In_Folder o{--|| Sub_Folder : "folder"
+    Everyone_Access o{--|| File_Access : "eaFileAccessId"
+    Community_Access o{--|| File_Access : "cFileAccessId"
+    Community_Access o{--|| Community : "haveAccess"
+    Major_Access o{--|| File_Access : "mFileAccessId"
+    Major_Access o{--|| Major : "haveAccess"
+    Direct_Access o{--|| File_Access : "dFileAccessId"
+    Direct_Access o{--|| User_Profile : "sender"
+    Direct_Access o{--|| User_Profile : "receiver"
  ```
