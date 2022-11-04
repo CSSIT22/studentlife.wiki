@@ -995,6 +995,79 @@ erDiagram
     String suggestion  
   }
 
+
+  Question {
+    String qId
+    DateTime created
+    DateTime lastUpdated
+    String qTitle
+    String qDesc
+    Int voteCount  
+  }
+
+
+  Question_Setting {
+    Boolean isAnonymous  
+  }
+
+
+  Question_Tag {
+    Int tagId  
+  }
+
+
+  Question_Default_Tag {
+    Int tagKey
+    Int tagId
+    String tagName  
+  }
+
+
+  Question_Embed_File {
+    String fileName
+    String link  
+  }
+
+
+  Question_Comment {
+    Int commentId
+    DateTime created
+    DateTime lastUpdated
+    String comment  
+  }
+
+
+  Question_Answer {
+    String answerId
+    DateTime created
+    DateTime lastUpdated
+    String qTitle
+    String qDesc
+    Int voteCount  
+  }
+
+
+  Question_Answer_Embed_File {
+    String fileName
+    String link  
+  }
+
+
+  Question_Answer_Comment {
+    Int commentId
+    DateTime created
+    DateTime lastUpdated
+    String comment  
+  }
+
+
+  Question_Modvote {
+    Int voteId
+    Boolean isUp
+    Boolean isDown
+    DateTime lastUpdated  
+  }
+
     User_Profile o{--|| Major : "studentMajor"
     Detail o|--|| User_Profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -1182,4 +1255,18 @@ erDiagram
     SReview_Comment_Like o{--|| SReview_Comment : "comment"
     SReview_Comment_Like o{--|| User_Profile : "user"
     SReview_Suggestion o{--|| User_Profile : "user"
+    Question o{--|| User_Profile : "qCreator"
+    Question_Setting o|--|| User_Profile : "user"
+    Question_Tag o{--|| Question : "tagOf"
+    Question_Tag o|--|| Question_Default_Tag : "tagIs"
+    Question_Embed_File o|--|| Question : "fileOf"
+    Question_Comment o{--|| Question : "commentOf"
+    Question_Comment o{--|| User_Profile : "commentor"
+    Question_Answer o{--|| User_Profile : "aCreator"
+    Question_Answer o{--|| Question : "answerOf"
+    Question_Answer_Embed_File o|--|| Question_Answer : "fileOf"
+    Question_Answer_Comment o{--|| Question_Answer : "commentOf"
+    Question_Answer_Comment o{--|| User_Profile : "commentor"
+    Question_Modvote o{--|| Question : "voteFor"
+    Question_Modvote o{--|| User_Profile : "voteBy"
  ```
