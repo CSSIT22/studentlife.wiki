@@ -650,6 +650,58 @@ erDiagram
     String word  
   }
 
+
+  Sn_Head {
+    String snId
+    DateTime created
+    Boolean isPublic
+    String snName
+    String snDesc
+    String snLink
+    Int votes  
+  }
+
+
+  Sn_Votedetail {
+    Int voteId
+    Vote_Type voteType  
+  }
+
+
+  Sn_Comment {
+    String commentId
+    String comment
+    DateTime commentedAt  
+  }
+
+
+  Sn_Fav {
+    Int favId  
+  }
+
+
+  Sn_Recent {
+    Int recentId
+    DateTime viewedAt  
+  }
+
+
+  Sn_Access {
+    Int accessId  
+  }
+
+
+  Sn_Library {
+    Int libId
+    String libName
+    String userId  
+  }
+
+
+  Sn_In_Library {
+    Int inLibId  
+  }
+
     User_Profile o{--|| Major : "studentMajor"
     Detail o|--|| User_Profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -773,4 +825,18 @@ erDiagram
     wordReport o{--|| Filtered_Word : "reportedWord"
     wordReportDetail o|--|| wordReport : "detailOf"
     wordReportDetail o{--|| Chat_Room : "reportFrom"
+    Sn_Head o{--|| Course : "course"
+    Sn_Head o{--|| User_Profile : "owner"
+    Sn_Votedetail o{--|| User_Profile : "votedBy"
+    Sn_Votedetail o{--|| Sn_Head : "voteTo"
+    Sn_Comment o{--|| Sn_Head : "commentOn"
+    Sn_Comment o{--|| User_Profile : "commentor"
+    Sn_Fav o{--|| Sn_Head : "shortNote"
+    Sn_Fav o{--|| User_Profile : "favBy"
+    Sn_Recent o{--|| Sn_Head : "shortNote"
+    Sn_Recent o{--|| User_Profile : "recentViewBy"
+    Sn_Access o{--|| Sn_Head : "shortNote"
+    Sn_Access o{--|| User_Profile : "accessBy"
+    Sn_In_Library o{--|| Sn_Library : "lib"
+    Sn_In_Library o{--|| Sn_Head : "sn"
  ```
