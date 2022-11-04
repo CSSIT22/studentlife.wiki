@@ -863,6 +863,60 @@ erDiagram
     String image  
   }
 
+
+  Restaurant {
+    String resId
+    String resName
+    DateTime lastupdated
+    Int likes
+    Boolean isSeen  
+  }
+
+
+  Restaurant_Detail {
+    String phoneNo
+    String website
+    String location
+    String vicinity
+    Float latitude
+    Float longitude  
+  }
+
+
+  Restaurant_Image {
+    Int imageId
+    String image  
+  }
+
+
+  Restaurant_Open {
+    Int openId
+    DateTime open
+    Int day  
+  }
+
+
+  Restaurant_Close {
+    Int closeId
+    DateTime close
+    Int day  
+  }
+
+
+  Restaurant_Like_By_User {
+  
+  }
+
+
+  Restaurant_Favorite_By_User {
+  
+  }
+
+
+  Restaurant_Seen_By_User {
+    DateTime seenAt  
+  }
+
     User_Profile o{--|| Major : "studentMajor"
     Detail o|--|| User_Profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -1024,4 +1078,14 @@ erDiagram
     Shop_Cart o{--|| Shop_Product : "product"
     Shop_Product_Review o{--|| User_Profile : "user"
     Shop_Product_Review o{--|| Shop_Product : "product"
+    Restaurant_Detail o|--|| Restaurant : "detailOf"
+    Restaurant_Image o{--|| Restaurant : "imageOf"
+    Restaurant_Open o{--|| Restaurant : "openOf"
+    Restaurant_Close o{--|| Restaurant : "openOf"
+    Restaurant_Like_By_User o{--|| User_Profile : "user"
+    Restaurant_Like_By_User o{--|| Restaurant : "restaurant"
+    Restaurant_Favorite_By_User o{--|| User_Profile : "user"
+    Restaurant_Favorite_By_User o{--|| Restaurant : "restaurant"
+    Restaurant_Seen_By_User o{--|| User_Profile : "user"
+    Restaurant_Seen_By_User o{--|| Restaurant : "restaurant"
  ```
