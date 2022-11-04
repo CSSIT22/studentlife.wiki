@@ -58,8 +58,8 @@ EXAMPLE
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
 | user_id | STRING | user id |
-| Fname | STRING | Your first name |
-| Lname | STRING | Your last name |
+| back_Fname | STRING | Your first name |
+| back_Lname | STRING | Your last name |
 
 EXAMPLE
 ```json
@@ -75,7 +75,7 @@ EXAMPLE
 
 ```
 
-##Create Task
+##Task Page
 #### URL
 `GET /`
 
