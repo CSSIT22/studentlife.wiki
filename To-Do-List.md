@@ -17,9 +17,10 @@ EXAMPLE
 ```json
 {
     "task_id":"1",
+    "isCheck":"no"
     "task_id":"2",
     "isCheck":"yes"
-    "percentage":"40"
+    "percentage":"50"
 }
 
 ```
@@ -133,11 +134,14 @@ EXAMPLE
 {
     "Folder_name":"CSC210",
     "task_id":"1",
+    "isCheck":"no"
     "task_id":"2",
+    "isCheck":"yes"
     "task_id":"3",
+    "isCheck":"yes"
     "task_id":"4",
     "isCheck":"yes"
-    "percentage":"40"
+    "percentage":"75"
 }
 
 ```
