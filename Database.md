@@ -404,7 +404,6 @@ erDiagram
 
   Chat_Transaction {
     Int tKey
-    Int transactionId
     String payerId
     String receiverId
     String qrGen  
@@ -702,6 +701,168 @@ erDiagram
     Int inLibId  
   }
 
+
+  Transaction {
+    String transId
+    Int payMethodId
+    Float subTotalPrice
+    Int pointUse
+    Float totalPrice
+    Int payTypeId  
+  }
+
+
+  Transaction_Detail {
+    String transDesc
+    DateTime transCreated
+    String transStatus
+    Boolean isShip
+    Int errId  
+  }
+
+
+  Transaction_Error {
+    Int errKey
+    Int errId
+    String errDesc  
+  }
+
+
+  Transaction_Paymethod {
+    Int payMethodId
+    String tokenId  
+  }
+
+
+  Credit_Card {
+    String ccId
+    String holderName
+    String country
+    String bank
+    String cvc
+    String last4
+    DateTime cardExpired  
+  }
+
+
+  E_Banking {
+    String bkId
+    String holderName
+    String holderType
+    String bank
+    String country
+    String currency  
+  }
+
+
+  QR {
+    String qrSourceId
+    String qr
+    DateTime expired  
+  }
+
+
+  Transaction_Paytype {
+    Int payTypeId
+    Payment_Type typeOfTrans  
+  }
+
+
+  Kmutt_Point {
+    String kpId  
+  }
+
+
+  Kmutt_Point_History {
+    Int pointsReceived
+    Int pointsSpent
+    DateTime pointTransactionAt  
+  }
+
+
+  Shop_Order {
+    String orderId
+    String userId
+    Float totalPrice
+    Float totalDeliveryFees
+    String shipping
+    DateTime orderPlaced
+    String orderStatus  
+  }
+
+
+  Shop_Coupon {
+    String couponCode
+    String couponDesc
+    Float discount
+    DateTime validFrom
+    DateTime validTill
+    Float minimumSpend
+    Int productId
+    Int quota  
+  }
+
+
+  User_Coupon {
+  
+  }
+
+
+  Shop_Product {
+    Int productId
+    String productName
+    String productDesc
+    String productColor
+    String productSize
+    Float productPrice
+    Int productStock
+    String brandName
+    Float deliveryFees
+    BigInt views  
+  }
+
+
+  Shop_Categories {
+    Int categoryId
+    String categoryName
+    String image  
+  }
+
+
+  Shop_Contact {
+    Int contactId
+    String contactPerson
+    String phoneNo
+    String address
+    String lineId  
+  }
+
+
+  Shop_Product_Images {
+    Int piId
+    String image  
+  }
+
+
+  Shop_Order_Product {
+    Int quantity  
+  }
+
+
+  Shop_Cart {
+    Int quantity  
+  }
+
+
+  Shop_Product_Review {
+    Int reviewId
+    String reviewName
+    String reviewDesc
+    Int reviewRating
+    DateTime reviewAt
+    String image  
+  }
+
     User_Profile o{--|| Major : "studentMajor"
     Detail o|--|| User_Profile : "student"
     Major o{--|| Faculty : "majorFaculty"
@@ -773,6 +934,7 @@ erDiagram
     Chat_Group o|--|| Chat_Room : "room"
     Message o{--|| Chat_Room : "messageInRoom"
     Chat_Quote o{--|| Chat_Room : "quoteFor"
+    Chat_Transaction o|--|| Transaction : "transaction"
     Dating_Options o|--|| User_Profile : "user"
     Faculty_Pref o{--|| Dating_Options : "user"
     Card_Queue o{--|| User_Profile : "frontUser"
@@ -839,4 +1001,27 @@ erDiagram
     Sn_Access o{--|| User_Profile : "accessBy"
     Sn_In_Library o{--|| Sn_Library : "lib"
     Sn_In_Library o{--|| Sn_Head : "sn"
+    Transaction o{--|| User_Profile : "payer"
+    Transaction_Detail o|--|| Transaction : "detailOf"
+    Transaction_Detail o|--|| Transaction_Error : "haveError"
+    Credit_Card o|--|| Transaction_Paymethod : "payMethod"
+    E_Banking o|--|| Transaction_Paymethod : "payMethod"
+    QR o|--|| Transaction_Paymethod : "payMethod"
+    Transaction_Paytype o|--|| Transaction : "transType"
+    Kmutt_Point o|--|| User_Profile : "userPoint"
+    Kmutt_Point_History o|--|| Transaction : "pointHistoryFrom"
+    Kmutt_Point_History o{--|| Kmutt_Point : "pointHistoryOf"
+    Shop_Order o|--|| Transaction : "transaction"
+    Shop_Order o|--|| User_Coupon : "useCoupon"
+    User_Coupon o{--|| User_Profile : "user"
+    User_Coupon o{--|| Shop_Coupon : "coupon"
+    Shop_Product o{--|| Shop_Categories : "inCategory"
+    Shop_Product o{--|| Shop_Contact : "contactTo"
+    Shop_Product_Images o{--|| Shop_Product : "imageOf"
+    Shop_Order_Product o{--|| Shop_Order : "order"
+    Shop_Order_Product o{--|| Shop_Product : "product"
+    Shop_Cart o{--|| User_Profile : "user"
+    Shop_Cart o{--|| Shop_Product : "product"
+    Shop_Product_Review o{--|| User_Profile : "user"
+    Shop_Product_Review o{--|| Shop_Product : "product"
  ```
