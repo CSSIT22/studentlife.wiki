@@ -2,23 +2,23 @@
 
 **this path goes under /todolist/*****
 
-## Swipe
-### Navigates to the profile randomization page
-Get front and back user
 #### URL
 `GET /`
 
 #### REQUEST BODY
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
-| front_user_id | String | User id of the user in the front |
-| back_user_id | String | User id of the user in the back |
+| task_id | INT | task id of any task |
+| percentage | INT | User id of the user in the back |
+| isCheck | BOOLEAN | check that finish or fail |
 
 EXAMPLE
 ```json
 {
-    "front_user_id":"1",
-    "back_user_id":"3"
+    "task_id":"1",
+"task_id":"1",
+    "percentage":"40"
+    "isCheck":"yes"
 }
 
 ```
