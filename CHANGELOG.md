@@ -1,11 +1,15 @@
 # This is the Changelog of this project.
 ### Note
-if there is a change on ```Dependency```, we need to run ```npm install``` to install the new dependency.
+* if there is a change on ```Dependency```, ```npm install``` is needed install the new dependency.
+* if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
 ## 5/11/2022
 #### Dependency 
  - [Added] @chakra-ui/icon (Frontend)
  - [Added] Axios (Frontend)
+
+### Database
+ - [Added] Finished the first draft of prisma.schema 
 
 ## 4/11/2022
 #### Components
