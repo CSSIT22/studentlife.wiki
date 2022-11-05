@@ -1,1 +1,0 @@
-## This is the Log of announcement
