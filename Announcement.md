@@ -62,7 +62,7 @@ EXAMPLE
 get userId of approval
 
 #### URL
-`GET /:role_name&:origanization_name`
+`GET /approval/:role_name&:origanization_name`
 
 
 #### query params
@@ -222,7 +222,7 @@ EXAMPLE
 get all announcement that user created using user id
 
 #### URL
-`GET /:user-id-of-creator`
+`GET /history/:user-id-of-creator`
 
 #### query params
 PARAMS
@@ -284,7 +284,7 @@ EXAMPLE
 get post that have status post = waiting for approve
 
 #### URL
-`GET /:post-id&:status-post`
+`GET /approval/:post-id&:status-post`
 
 #### query params
 PARAMS
@@ -339,7 +339,7 @@ EXAMPLE
 get announcement on recycle bin using user id
 
 #### URL
-`GET /:user-id&:status-post`
+`GET /recyclebin/:user-id&:status-post`
 
 #### query params
 PARAMS
@@ -614,7 +614,7 @@ EXAMPLE
 when approval approved the post it will collect info in approval_post
 
 #### URL
-`POST /approval-post`
+`POST /approval/approvalDetail`
 
 #### REQUEST BODY
 REQUEST BODY
@@ -712,7 +712,7 @@ EXAMPLE
 when user edit the announcement post
 
 #### URL
-`PUT /edit`
+`PUT /history/edit`
 
 #### REQUEST BODY
 REQUEST BODY
@@ -793,10 +793,10 @@ EXAMPLE
 
 ***
 ### update status post by creator click delete post  (remain in DB) 
-when user delete announcement post, it will store in DB 3 days
+when user delete announcement post(status:approve) on history page, it will store in DB 3 days(on recyclbin page)
 
 #### URL
-`PUT /status-post-by-creator`
+`PUT /history/status-post-by-creator`
 
 #### REQUEST BODY
 REQUEST BODY
@@ -836,7 +836,7 @@ EXAMPLE
 when user make decision that they want to approve or disapprove
 
 #### URL
-`PUT /status-post-by-creator`
+`PUT /approval/status-post-by-creator`
 
 #### REQUEST BODY
 REQUEST BODY
@@ -876,7 +876,7 @@ EXAMPLE
 delete announcement post that creator delete after it remains 3 days in DB
 
 #### URL
-`DELETE /post`
+`DELETE /recyclebin/post`
 
 #### REQUEST BODY
 REQUEST BODY
