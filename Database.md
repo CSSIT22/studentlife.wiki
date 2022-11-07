@@ -22,13 +22,13 @@ erDiagram
 
 
   Major {
-    Int majorId
+    String majorId
     String majorName  
   }
 
 
   Faculty {
-    Int facultyId
+    String facultyId
     String facultyName  
   }
 
