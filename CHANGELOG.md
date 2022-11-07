@@ -6,6 +6,8 @@
 ## 7/11/2022
 #### Database 
  - [Fixed] majorId & facultyId change datatype from Int to String
+ - [Fixed] Change the way Role works for Announcement and Schedule module
+ - [Added] Seperate Role table for Community module
 
 ## 6/11/2022
 #### Dependency 
