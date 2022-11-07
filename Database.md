@@ -34,9 +34,14 @@ erDiagram
 
 
   Role {
-    String club
-    String rank
-    DateTime expire_date  
+    String roleId
+    Role_Type roleName
+    DateTime expired  
+  }
+
+
+  User_To_Role {
+  
   }
 
 
@@ -495,13 +500,14 @@ erDiagram
   }
 
 
-  Community_Blacklist {
-    DateTime since  
+  Community_Role {
+    String roleId
+    CRole_Type roleName  
   }
 
 
-  Community_Role {
-  
+  Community_Blacklist {
+    DateTime since  
   }
 
 
@@ -1195,7 +1201,8 @@ erDiagram
     User_Profile o{--|| Major : "studentMajor"
     Detail o|--|| User_Profile : "student"
     Major o{--|| Faculty : "majorFaculty"
-    Role o|--|| User_Profile : "studentRole"
+    User_To_Role o{--|| User_Profile : "user"
+    User_To_Role o{--|| Role : "role"
     Follow o{--|| User_Profile : "follower"
     Follow o{--|| User_Profile : "following"
     User_Report o{--|| User_Profile : "reporter"
@@ -1282,11 +1289,9 @@ erDiagram
     Poll_Interest o{--|| Interest : "interest"
     Community_User o{--|| User_Profile : "user"
     Community_User o{--|| Community : "community"
+    Community_User o|--|| Community_Role : "role"
     Community_Blacklist o{--|| User_Profile : "user"
     Community_Blacklist o{--|| Community : "community"
-    Community_Role o{--|| User_Profile : "user"
-    Community_Role o{--|| Community : "community"
-    Community_Role o{--|| Role : "role"
     Community_Tag o{--|| Community : "community"
     Community_Tag o{--|| Tag : "tag"
     Community_Post o|--|| Student_Post : "post"
