@@ -13,9 +13,7 @@ users can shorten the link by use this features.
 
 Parameter | Type | Description
 -- | -- | --
-User_ID| String | User_ID
-Link_URL| String | link URL
-SALink_URL| String | Save link URL
+SHLink_URL| String | Shortlink URL
 <!--EndFragment-->
 </body>
 </html>
@@ -23,9 +21,7 @@ SALink_URL| String | Save link URL
 Example
 ```
 {
-User_ID:"2"
-Link_URL:"https://www.youtube.com/watch?v=A3GJkEKBhhQ"
-SALink_URL:"null"
+SHLink_URL:"https://www.youtube.com/watch?v=A3GJkEKBhhQ"
 }
 ```
 #### Success
@@ -53,6 +49,80 @@ SALink_URL:"https://watchJ-pan50"
 #### fail
 `400` Create Shortlink Fail
 
+### Get Shortlink History
+View the Shortlink history that users create by using user_id
+`GET /shortlink`
+#### Request 
+<html>
+<body>
+<!--StartFragment-->
+
+Parameter | Type | Description
+-- | -- | --
+User_ID| String | User_ID
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+```
+{
+User_ID:"2"
+}
+```
+#### Success
+<html>
+<body>
+<!--StartFragment-->
+
+Parameter | Type | Description
+-- | -- | --
+SHLink_ID| int | Shortlink_ID
+User_ID| String | User_ID
+ShortenLink| String | Already shorten link
+ExpiredDate| Datetime| Expire date (MM/DD/YY)
+<!--EndFragment-->
+</body>
+</html>
+ 
+Example
+```
+{
+SHLink_ID:"1"
+User_ID:"2"
+SALink_URL:"https://watchJ-pan50"
+}
+```
+#### fail
+`400` Create Shortlink Fail
+
+
+
+### Delete link from Shortlink
+
+`Delete /shortlink`
+#### Request 
+<html>
+<body>
+<!--StartFragment-->
+
+Parameter | Type | Description
+-- | -- | --
+SHLink_ID| int | Shortlink_ID
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+```
+{
+SHLink_ID: "1"
+}
+```
+#### Success
+RESPONSE `204` Successfully deleted
+#### fail
+`400` Delete Failed
 
 ### Savelink
 users can add links that they want to collect in Savelink 
@@ -65,7 +135,6 @@ users can add links that they want to collect in Savelink
 
 Parameter | Type | Description
 -- | -- | --
-SALink_ID| int | Savelink_ID
 User_ID| String | User_ID
 SALink_URL| String | Save link URL
 <!--EndFragment-->
@@ -75,7 +144,6 @@ SALink_URL| String | Save link URL
 Example
 ```
 {
-SALink_ID:"1"
 User_ID:"2"
 SALink_URL:"https://www.youtube.com/watch?v=A3GJkEKBhhQ"
 }
@@ -112,3 +180,30 @@ History_ID:"3"
 ```
 #### fail
 `400`  Savelink Fail
+
+
+### Delete link from Savelink
+
+`Delete /savelink`
+#### Request 
+<html>
+<body>
+<!--StartFragment-->
+
+Parameter | Type | Description
+-- | -- | --
+SALink_ID| int | Savelink_ID
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+```
+{
+SALink_ID: "1"
+}
+```
+#### Success
+RESPONSE `204` Successfully deleted
+#### fail
+`400` Delete Failed
