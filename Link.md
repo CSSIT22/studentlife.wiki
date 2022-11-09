@@ -49,8 +49,174 @@ SALink_URL:"https://watchJ-pan50"
 #### fail
 `400` Create Shortlink Fail
 
+### Shortlink Password
+Shortlink with Password
+
+`Post /password`
+### Request
+<html>
+<body>
+<!--StartFragment-->
+
+Parameter | Type | Description
+-- | -- | --
+SHLink_ID| int | Shortlink_ID
+Password| String| Password that user create
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+```
+{
+SHLink_ID:"1"
+Password:"1234"
+}
+```
+#### Success
+<html>
+<body>
+<!--StartFragment-->
+
+Parameter | Type | Description
+-- | -- | --
+SHLink_ID| int | Shortlink_ID
+ShortenLink| String | Already shorten link
+Lock| boolean | lock shortlink (need password to access the link) 
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+```
+{
+SHLink_ID:"1"
+ShortenLink:""https://watchJ-pan50""
+Lock:"true"
+}
+```
+
+`400` Create Shortlink Fail
+
+### Shortlink Unblock
+Shortlink that can unblock sites
+
+`Post /unblock`
+### Request
+<html>
+<body>
+<!--StartFragment-->
+
+Parameter | Type | Description
+-- | -- | --
+SHLink_ID| int | Shortlink_ID
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+```
+{
+SHLink_ID:"2"
+}
+```
+#### Success
+<html>
+<body>
+<!--StartFragment-->
+
+Parameter | Type | Description
+-- | -- | --
+SHLink_ID| int | Shortlink_ID
+ShortenLink| String | Already shorten link
+Unblock| boolean | unblock the site 
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+```
+{
+SHLink_ID:"2"
+ShortenLink:""https://watchJ-pan50""
+Unblock:true
+}
+```
+
+`400` Create Shortlink Fail
+
+### Shortlink Permission
+Shortlink that need permission to access
+
+`Post /password`
+### Request
+<html>
+<body>
+<!--StartFragment-->
+
+Parameter | Type | Description
+-- | -- | --
+User_ID | int | User_ID
+SHLink_ID| int | Shortlink_ID
+Permission_ID| int| Permission_ID
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+```
+{
+SHLink_ID:"3"
+Permission_ID:"1"
+}
+```
+#### Success
+<html>
+<body>
+<!--StartFragment-->
+
+Parameter | Type | Description
+-- | -- | --
+SHLink_ID| int | Shortlink_ID
+ShortenLink| String | Already shorten link
+Major| String | Major
+Faculty| String | Faculty
+Year | int | Year
+User_ID | String | User_ID
+<!--EndFragment-->
+</body>
+</html>
+
+Example(Shortlink Access)
+```
+{
+SHLink_ID:"3"
+ShortenLink:"https://watchJ-pan50"
+Major:"null"
+Faculty:"CS"
+Year:"null"
+User_ID:"null"
+}
+```
+Example(User Access)
+```
+{
+SHLink_ID:"3"
+ShortenLink:"https://watchJ-pan50"
+Major:"null"
+Faculty:"null"
+Year:"null"
+User_ID:"5"
+User_ID:"5"
+}
+```
+
+
+`400` Create Shortlink Fail
+
 ### Get Shortlink History
 View the Shortlink history that users create by using user_id
+
 `GET /shortlink`
 #### Request 
 <html>
