@@ -451,8 +451,9 @@ SALink_URL:"https://www.youtube.com/watch?v=A3GJkEKBhhQ"
 
 Parameter | Type | Description
 -- | -- | --
-SALink_ID| int | Savelink_ID
 User_ID| String | User_ID
+Savelink|Object[]|Savelinklist
+SALink_ID| int | Savelink_ID
 SALink_Title| String | Save link Title
 SALink_URL| String | Save link URL
 SALink_image | Bytes | Save link image
