@@ -13,10 +13,7 @@ Parameter | Type | Description
 -- | -- | --
 SALink_ID| int | Savelink_ID
 User_ID| String | User_ID
-SALink_Title| String | Save link Title
 SALink_URL| String | Save link URL
-SALink_image | Bytes | Save link image
-SALink_Addtime| Datetime| link Addtime (YYYY-MM-DD)
 History_ID| String| User's History link
 <!--EndFragment-->
 </body>
