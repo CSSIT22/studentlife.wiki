@@ -3,6 +3,14 @@
 * if there is a change on ```Dependency```, ```npm install``` is needed install the new dependency.
 * if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
+## 9/11/2022
+### Dependency
+ - [Added] react-tinder-card (Frontend)
+ - [Added] lottie-react (Frontend)
+
+### Component
+ - [Added] add Notitable to NavBar
+
 ## 7/11/2022
 #### Database 
  - [Fixed] majorId & facultyId change datatype from Int to String
