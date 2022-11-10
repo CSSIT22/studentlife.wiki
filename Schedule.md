@@ -6,7 +6,7 @@ Reference from Google Calendar API
 https://developers.google.com/calendar/api/v3/reference
 ACL = access control list
 
-#### Schedule Homepage
+### Schedule Homepage
 This is the schedule homepage which we call ‘calendar page’
 
 #### URL
@@ -31,7 +31,7 @@ Example
 
 
 
-#### Timetable 
+### Timetable 
 This page is show event of the one day
 
 #### URL
@@ -55,7 +55,7 @@ Example
 }
 ```
 
-#### Add event
+### Add event
 user create new event
 
 #### URL
@@ -135,7 +135,7 @@ Example
     }
 }
 ```
-#### Edit event
+### Edit event
 user edit event
 
 #### URL
@@ -229,7 +229,7 @@ Example
 
 
 
-#### Show Event
+### Show Event
 get event that user create
 
 #### URL
@@ -291,7 +291,7 @@ Example
 }
 ```
 
-#### Delete event
+### Delete event
 delete the selected event
 
 #### URL
