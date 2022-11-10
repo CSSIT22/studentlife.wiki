@@ -6,13 +6,13 @@ Reference from Google Calendar API
 https://developers.google.com/calendar/api/v3/reference
 ACL = access control list
 
-###Schedule Homepage
+#### Schedule Homepage
 This is the schedule homepage which we call ‘calendar page’
 
 #### URL
 `GET /`
 
-####REQUEST BODY
+#### REQUEST BODY
 Parameter | Type | Description
 |----------|:-------------:|:------|
 calendar_id | String | calendar for every user (each user will each have a calendar id)
@@ -31,7 +31,7 @@ Example
 
 
 
-###Timetable 
+#### Timetable 
 This page is show event of the one day
 
 #### URL
@@ -55,13 +55,13 @@ Example
 }
 ```
 
-####Add event
+#### Add event
 user create new event
 
 #### URL
 `POST/addnewevent`
 
-####REQUEST BODY
+#### REQUEST BODY
 Parameter|Type|Description
 |----------|:-------------:|:------|
 name| String | Event’s name
@@ -135,13 +135,13 @@ Example
     }
 }
 ```
-###Edit event
+#### Edit event
 user edit event
 
 #### URL
 `POST/edit`
 
-####REQUEST BODY
+#### REQUEST BODY
 Parameter|Type|Description
 name| String | Event’s name
 description| String|Event’ description
@@ -229,16 +229,16 @@ Example
 
 
 
-###Show Event
+#### Show Event
 get event that user create
 
-####URL
+#### URL
 `GET/ showevent`
 
-####REQUEST BODY
+#### REQUEST BODY
 No request body
 
-####Success
+#### Success
 Response
 
 ##### Status code
@@ -269,7 +269,7 @@ Example
       }
 }
 ```
-###Fail
+### Fail
 Response
 
 ##### Status Code
@@ -291,7 +291,7 @@ Example
 }
 ```
 
-### Delete event
+#### Delete event
 delete the selected event
 
 #### URL
@@ -303,7 +303,7 @@ No request body
 #### Success
 Response
 
-#####Status Code
+##### Status Code
 ‘200’ delete event success
 
 | Parameter | Type | Description |
@@ -319,7 +319,7 @@ Example
       “message”:”Delete event success”
       }
 
-### Fail
+#### Fail
 ‘404’ selected event not found
 
 | Parameter | Type | Description |
