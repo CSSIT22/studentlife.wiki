@@ -4,11 +4,11 @@
 * if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
 ## 9/11/2022
-### Dependency
+#### Dependency
  - [Added] react-tinder-card (Frontend)
  - [Added] lottie-react (Frontend)
 
-### Component
+#### Component
  - [Added] add Notitable to NavBar
 
 #### Database 
@@ -29,7 +29,7 @@
  - [Added] @chakra-ui/icon (Frontend)
  - [Added] Axios (Frontend)
 
-### Database
+#### Database
  - [Added] Finished the first draft of prisma.schema 
 
 ## 4/11/2022
