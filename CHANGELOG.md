@@ -11,6 +11,9 @@
 ### Component
  - [Added] add Notitable to NavBar
 
+#### Database 
+ - [Added] add ANNOUNCEMENT_APPROVER for Role_Type
+
 ## 7/11/2022
 #### Database 
  - [Fixed] majorId & facultyId change datatype from Int to String
