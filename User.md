@@ -180,9 +180,45 @@ EXAMPLE
 
 # EXPSystem
 #### URL ###
-`WIP`
+`PUT /`
 
 #### REQUEST BODY ####
-`WIP`
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|user_id|String|user_id
+|curentXP|Int|Curent EXP you have
+|level|Int|how many levels do you have
+
+EXAMPLE
+```
+{ 
+ user_id : "1",
+ currentXP: "100/500",
+ level: "15",
+}
+```
+#### success ####
+RESPONSE
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|user_id|String|user_id
+|curentXP|Int|Curent EXP you have
+|level|Int|how many levels do you have
+|actionType|String|action that user done
+|actionXp|Int|convert action to EXP
+|DateTime|date|Time that the action has been done
+EXAMPLE
+```
+{ 
+ user_id : "1",
+ currentXP: "100/500",
+ level: "15",
+ actionType: "write a review",
+ actionXp: "30"
+ DateTime: "01-01-2023 18:02:59"
+}
+```
+#### fail ####
+`400` (Failed create review)
 
 ***
