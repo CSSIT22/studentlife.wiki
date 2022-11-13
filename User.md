@@ -207,6 +207,7 @@ RESPONSE
 |actionType|String|action that user done
 |actionXp|Int|convert action to EXP
 |DateTime|date|Time that the action has been done
+
 EXAMPLE
 ```
 { 
