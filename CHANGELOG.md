@@ -3,6 +3,46 @@
 * if there is a change on ```Dependency```, ```npm install``` is needed install the new dependency.
 * if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
+## 13/11/2022
+#### Database 
+ - [Removed] status (Follow)
+ - [Removed] limit (User_Report)
+ - [Added] date (User_Block)
+ - [Remove] status (User_Block)
+ - [Fixed] EXP and Action_To_XP relation become 1-n
+ - [Fixed] Combine Follow and Following_Rating
+ - [Remove] bodyId (Post_Body)
+ - [Fixed] Emote_Collection
+ - [Added] relation from newUserId (Repost) to User_Profile
+ - [Added] cuid type to notiObjectId, templateId, valueId, moduleId, notiTypeId
+ - [Fixed] remove Description and move desc to Event
+ - [Fixed] Course and Assignment
+ - [Fixed] use userId as PK (Task_Track)
+ - [Remove] statusId (Announcement_Post), delId (Announcement_Delete)
+ - [Fixed] rename cUserId to userId (Chat_User)
+ - [Remove] User_ProfileUserId relation in Chat_Room
+ - [Fixed] repoint relation in User_To_Room from User_Profile to Chat_User
+ - [Added] relation from senderId (Message) to Chat_User
+ - [Added] relation from userId (Chat_Quote) to Chat_User
+ - [Added] RESTAURANT, TRANSACTION to Message_Type
+ - [Fixed] relation in Card_Queue
+ - [Added] relation from communityOwner (Community) to User_Profile
+ - [Added] relation from fileSender (File_Info) to User_Profile
+ - [Added] Access_Type (enum) for File_Access
+ - [Added] File_History
+ - [Added] relation from userId (User_Back) to User_Profile
+ - [Fixed] Word_Report, Word_Report_Detail table name case
+ - [Remove] favId (Sn_Fav), recentId (Sn_Recent), accessId (Sn_Access)
+ - [Remove] inLibId (Sn_In_Library)
+ - [Remove] @unique from errId (Transaction_Error)
+ - [Remove] payTypeId (Transaction, Transaction_Paytype)
+ - [Added] point (Kmutt_Point)
+ - [Added] relation from productId (Shop_Coupon) to Shop_Product
+ - [Remove] qTitle, qDesc (Question_Answer)
+ - [Added] text (Question_Answer)
+ - [Fixed] Analytic_Report missing column
+ - [Added] onDelete: Cascade (Login_Info, Login_Detail, Logout_Info, Logout_Detail)
+
 ## 9/11/2022
 #### Dependency
  - [Added] react-tinder-card (Frontend)
