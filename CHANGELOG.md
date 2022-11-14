@@ -3,6 +3,10 @@
 * if there is a change on ```Dependency```, ```npm install``` is needed install the new dependency.
 * if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
+## 14/11/2022
+### Database
+ - [Fixed] FK for User_Back, Login_Info, Login_Detail, Logout_Info, Logout_Detail
+
 ## 13/11/2022
 #### Database 
  - [Removed] status (Follow)
