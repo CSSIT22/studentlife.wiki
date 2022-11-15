@@ -562,53 +562,6 @@ EXAMPLE
 #### fail
 `000` (unknow)
 
-
-
-***
-### record info in seen_post  
-when user click to read detail(first time) it will record info in seen_post
-
-#### URL
-`POST /record-seen`
-
-#### REQUEST BODY
-REQUEST BODY
-| Parameter     | Type | Description |
-| ----------- | ----------- |----------- |
-| postId      | int      | post id     |
-| seen_at      | datetime      | datetime when the user see this post     |
-
-
-EXAMPLE
-```
-{
-  "postId": 41237413,
-  "seen_at": "2022-10-27 06:44:22"
-}
-```
-
-#### success 
-RESPONSE
-| Parameter     | Type | Description |
-| ----------- | ----------- |----------- |
-| postId      | int      | post id     |
-| seen_at      | datetime      | datetime when the user see this post     |
-
-
-EXAMPLE
-```
-{
-  "postId": 41237413,
-  "seen_at": "2022-10-27 06:44:22"
-}
-```
-
-
-#### fail
-`000` (unknow)
-
-
-
 ***
 ### record approve post in approval_post
 when approval approved the post it will collect info in approval_post
