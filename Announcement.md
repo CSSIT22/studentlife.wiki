@@ -379,55 +379,6 @@ EXAMPLE
 
 ***
 
-
-### get seen 
-get number of seen post using post id
-
-#### URL
-`GET /:post-id`
-
-#### query params
-PARAMS
-| Parameter     | Type | Description |
-| ----------- | ----------- |----------- |
-| postId     | int       | post id     |
-
-#### success
-RESPONSE
-| Parameter     | Type | Description |
-| ----------- | ----------- |----------- |
-| seenPost | object[] | number of seen post object | 
-| postId    | int      | post id     |
-| userId    | string      | user id who already seen this post     |
-| seenAt    | datetime      | what time user seen this post     |
-
-EXAMPLE 
-``` 
-{
-  "seenPost": [
-    {
-        "postId":12134,
-        "userId":"9",
-        "seenAt":"2022-09-12 16:12:21"
-        },
-        {
-        "postId":12134,
-        "userId":"13",
-        "seenAt":"2022-09-18 14:10:11"
-        },
-        {
-        "postId":12134,
-        "userId":"55",
-        "seenAt":"2022-09-19 12:17:01"
-        }
-  ]
-}
-``` 
-#### fail
-`000` (unknow)
-
-***
-
 ### create new announcement
 create new announcement
 
