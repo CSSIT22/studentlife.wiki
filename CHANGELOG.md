@@ -3,6 +3,10 @@
 * if there is a change on ```Dependency```, ```npm install``` is needed install the new dependency.
 * if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
+## 16/11/2022
+### Database
+ - [Added] Attribute for datatype String, Decimal and Float
+
 ## 15/11/2022
 ### Database
  - [Fixed] datatype for all the JSON in Analytic Module
