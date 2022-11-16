@@ -290,7 +290,6 @@ get post that have status post = waiting for approve
 PARAMS
 | Parameter     | Type | Description |
 | ----------- | ----------- |----------- |
-| postId     | int       | post id     |
 | status_post  | string      | status post = waiting for approve  |
 
 #### success
