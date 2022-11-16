@@ -223,3 +223,23 @@ Example
 }
 ```
 
+## Logout
+`GET /logout`
+#### Success
+Response
+###### Status Code
+`200` OK Report success
+| Parameter | Type | Description |
+|-----------|------|-------------|
+boolean | boolean | return `true` if logout success
+
+#### Fail
+Response
+###### Status Code
+`400` Failed to report
+
+`500` These is an error in logout
+
+```
+
+
