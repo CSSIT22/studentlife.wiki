@@ -3,6 +3,15 @@
 * if there is a change on ```Dependency```, ```npm install``` is needed install the new dependency.
 * if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
+## 17/11/2022
+### Database
+ - [Removed] notiTypeName in Noti_Type table
+ - [Fixed] change DateTime to Date for annExpired in Announcement
+ - [Fixed] move annTopic, annDetail from Announcement to Post_To_Language
+ - [Removed] languageId from Announcement
+ - [Added] relation from userId (SReview_Comment) to User_Profile
+ - [Added] Interaction for onDelete
+
 ## 16/11/2022
 ### Database
  - [Added] Attribute for datatype String, Decimal and Float
