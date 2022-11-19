@@ -9,6 +9,11 @@
  - [Fixed] npm audit fix --force
  - [ADD] SOCKET.IO (BACKEND) authenticated by jwt token Authorization header ( we can get token using ```[GET]``` ```/auth/sockettoken``` in backend )
  - [ADD] socket.io-client (FRONTEND)
+
+### Database
+ - [Added] Post_On_Page for Annnouncement module
+ - [Fixed] DateTime format to try prevent null
+
 ## 17/11/2022
 ### Database
  - [Removed] notiTypeName in Noti_Type table
