@@ -7,7 +7,7 @@
 ### Dependency
  - [UPDATE] update chakra-ui to version 2.4.1
  - [Fixed] npm audit fix --force
- - [ADD] SOCKET.IO (BACKEND) authenticated by jwt token Authorization header ( we can get token using [GET] /auth/sockettoken in backend )
+ - [ADD] SOCKET.IO (BACKEND) authenticated by jwt token Authorization header ( we can get token using ```[GET]``` ```/auth/sockettoken``` in backend )
  - [ADD] socket.io-client (FRONTEND)
 ## 17/11/2022
 ### Database
