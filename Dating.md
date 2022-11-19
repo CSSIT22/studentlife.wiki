@@ -942,7 +942,7 @@ EXAMPLE
 ### Navigate to the interest page
 Get all tag of interest
 #### URL
-`GET /interest`
+`GET /interests`
 
 #### REQUEST BODY
 
@@ -952,28 +952,28 @@ Only user_id is used in this case.
 RESPONSE
 | Parameter | Type | Description |
 |----------|:-------------:|------:|
-| User_id | String | User id |
-| interest | Object[] | Interest object |
-| interest_id | Int | All tags of interest id |
-| interest_name | String | All tags of interest name |
-| chosen_interest | Object[] | Chosen Interest object |
-| chosen_interest_id | Int | Chosen tags of interest id |
-| chosen_interest_name | String | Chosen tags of interest name |
+| userId | String | User id |
+| allInterests | Object[] | Interest object |
+| interestId | Int | All tags of interest id |
+| interestName | String | All tags of interest name |
+| chosenInterests | Object[] | Chosen Interest object |
+| interestId | Int | Chosen tags of interest id |
+| interestName | String | Chosen tags of interest name |
 
 EXAMPLE 
 ```json
 {
-    "User_id":"2",
-    "Interest":[
+    "userId":"2",
+    "allInterests":[
         {
-            "interest_id":1,
-            "interest_name":"Computer"
+            "interestId":1,
+            "interestName":"Computer"
         }
     ],
-    "chosen_interest":[
+    "chosenInterests":[
         {
-            "chosen_interest_id":2,
-            "chosen_interest_name":"Animal"
+            "interestId":2,
+            "interestName":"Animal"
         }
     ]
 }
