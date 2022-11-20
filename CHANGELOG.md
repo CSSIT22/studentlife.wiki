@@ -3,6 +3,11 @@
 * if there is a change on ```Dependency```, ```npm install``` is needed install the new dependency.
 * if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
+## 20/11/2022
+### Database
+ - [Fixed] Missing roomId (Activity_Poll)
+ - [Fixed] Change created (Sn_Head) from DateTime to Date
+
 ## 19/11/2022
 ### Dependency
  - [UPDATE] update chakra-ui to version 2.4.1
