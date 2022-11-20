@@ -6,7 +6,6 @@
 ## 20/11/2022
 ### Database
  - [Fixed] Missing roomId (Activity_Poll)
- - [Fixed] Change created (Sn_Head) from DateTime to Date
 
 ## 19/11/2022
 ### Dependency
