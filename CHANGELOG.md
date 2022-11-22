@@ -3,6 +3,15 @@
 * if there is a change on ```Dependency```, ```npm install``` is needed install the new dependency.
 * if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
+## 21/11/2022
+### Database
+ - [Added] status (Community_User)
+ - [Remove] Noti_Setting_Email and Noti_Setting_App
+ - [Fixed] Change Noti_Type to enum
+ - [Fixed] Change Modules to enum
+ - [Fixed] Change Template to enum
+ - [] Schema dropped, Delete every migration file before this.
+
 ## 20/11/2022
 ### Database
  - [Fixed] Missing roomId (Activity_Poll)
