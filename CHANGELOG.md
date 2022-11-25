@@ -3,6 +3,12 @@
 * if there is a change on ```Dependency```, ```npm install``` is needed install the new dependency.
 * if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
+## 25/11/2022
+### Databaes
+ - [Fixed] PK for Sn_In_Library
+ - [Fixed] filterId (Announcement_Filter)
+ - [Added] userId (Task_Folder)
+
 ## 22/11/2022
 ### Database
  - [Removed] Chat_User
