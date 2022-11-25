@@ -3,6 +3,10 @@
 * if there is a change on ```Dependency```, ```npm install``` is needed install the new dependency.
 * if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
+## 26/11/2022
+### Databaes
+ - [Fixed] change PK for Ban_Status to userId and reason
+
 ## 25/11/2022
 ### Databaes
  - [Fixed] PK for Sn_In_Library
