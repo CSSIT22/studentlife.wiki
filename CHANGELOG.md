@@ -4,11 +4,14 @@
 * if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
 ## 26/11/2022
-### Databaes
+### Database
  - [Fixed] change PK for Ban_Status to userId and reason
+ - [Added] zone (Restaurant, SReview_Shop)
+ - [Removed] view (Shop_Product)
+ - [Fixed] change filter relation from 1-1 to 1-n (Announcement)
 
 ## 25/11/2022
-### Databaes
+### Database
  - [Fixed] PK for Sn_In_Library
  - [Fixed] filterId (Announcement_Filter)
  - [Added] userId (Task_Folder)
