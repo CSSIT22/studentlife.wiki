@@ -9,6 +9,10 @@
  - [Added] zone (Restaurant, SReview_Shop)
  - [Removed] view (Shop_Product)
  - [Fixed] change filter relation from 1-1 to 1-n (Announcement)
+ - [Removed] Transaction_Paytype, MESSAGE (Payment_Type), Kmutt_Point_History, Kmutt_Point, errId (Transaction_Detail), tokenId (Transaction_Paymethod)
+ - [Added] crId, ebId, qrId (Transaction_Paymethod)
+ - [Fixed] roleId (Community_User) relation from 1-1 to 1-n
+ - [Fixed] isRead from Noti_Object to User_Noti_Object
 
 ## 25/11/2022
 ### Database
