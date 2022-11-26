@@ -13,6 +13,7 @@
  - [Added] crId, ebId, qrId (Transaction_Paymethod)
  - [Fixed] roleId (Community_User) relation from 1-1 to 1-n
  - [Fixed] isRead from Noti_Object to User_Noti_Object
+ - [Added] userId (Noti_Object)
 
 ## 25/11/2022
 ### Database
