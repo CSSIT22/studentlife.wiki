@@ -68,6 +68,7 @@ name| String | Event’s name
 description| String|Event’ description
 starttime|DateTime|Event start time
 endtime|DateTime|Event end time
+completeForm| Boolean | User has completed the form to add event
 
 Example
 ```
@@ -76,6 +77,7 @@ name: “Shortest path”
 description: “Find shortest path”
 startTime: “11:00”,
 endTime: “23:59”
+"completeForm":true
 }
 ```
 #### Success
@@ -298,8 +300,14 @@ delete the selected event
 ‘DELETE/ event”
 
 #### Request Body
-No request body
+| Parameter | Type | Description |
+|----------|:-------------:|:------|
+|isDeleted|Boolean| Set the value to True
 
+Example
+{ 
+      "isDeleted":true
+}
 #### Success
 Response
 
