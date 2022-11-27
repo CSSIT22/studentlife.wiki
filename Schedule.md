@@ -145,10 +145,11 @@ user edit event
 
 #### REQUEST BODY
 Parameter|Type|Description
+|----------|:-------------:|:------|
 name| String | Event’s name
-description| String|Event’ description
-starttime|DateTime|Event start time
-endtime|DateTime|Event end time
+description| String |Event’ description
+starttime| DateTime |Event start time
+endtime| DateTime |Event end time
 
 Example
 ```
