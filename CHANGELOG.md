@@ -3,6 +3,12 @@
 * if there is a change on ```Dependency```, ```npm install``` is needed install the new dependency.
 * if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
+## 27/11/2022
+### Database
+ - [Removed] Transaction_Paymethod
+ - [Removed] E_Banking (Transaction Module)
+ - [Added] Transaction_Paymethod (enum)
+
 ## 26/11/2022
 ### Database
  - [Fixed] change PK for Ban_Status to userId and reason
