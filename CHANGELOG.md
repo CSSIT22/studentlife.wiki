@@ -3,6 +3,14 @@
 * if there is a change on ```Dependency```, ```npm install``` is needed install the new dependency.
 * if there is a change on ```Database```, ```npm run db:gen``` is needed to generate the database type to database.
 
+## 28/11/2022
+### Database
+ - [Removed] Post_Body
+ - [Added] body (Student_Post)
+ - [Added] default value for score, seen (Student_Post)
+ - [Removed] isSeen (Restaurant)
+ - [Added] isLike, updatedAt (Restaurant_Like_By_User)
+
 ## 27/11/2022
 ### Database
  - [Removed] Transaction_Paymethod
